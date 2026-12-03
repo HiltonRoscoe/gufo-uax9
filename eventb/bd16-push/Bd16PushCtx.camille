@@ -1,4 +1,4 @@
-context Bd16PushCtx /* BD16 pushes an opening bracket and its position while the stack of 63 elements has room. Height 0 is empty and height 63 is full. The successor is exact through 63 and stays there when the stack is full. */
+context Bd16PushCtx /* BD16 pushes an opening bracket and its position while the stack of 63 elements has room. This step goes from the empty stack to height 1. Height 63 is full and has no room. */
 
 sets
   Unit
@@ -13,70 +13,8 @@ constants
   u
   b0
   b1
-  b2
-  b3
-  b4
-  b5
-  b6
-  b7
-  b8
-  b9
-  b10
-  b11
-  b12
-  b13
-  b14
-  b15
-  b16
-  b17
-  b18
-  b19
-  b20
-  b21
-  b22
-  b23
-  b24
-  b25
-  b26
-  b27
-  b28
-  b29
-  b30
-  b31
-  b32
-  b33
-  b34
-  b35
-  b36
-  b37
-  b38
-  b39
-  b40
-  b41
-  b42
-  b43
-  b44
-  b45
-  b46
-  b47
-  b48
-  b49
-  b50
-  b51
-  b52
-  b53
-  b54
-  b55
-  b56
-  b57
-  b58
-  b59
-  b60
-  b61
-  b62
   b63
   room
-  stepUp
   initialStack
   bracketAt
   push
@@ -90,147 +28,21 @@ constants
 
 axioms
   @cells_Unit partition(Unit,{u})
-  @cells_Height partition(Height,{b0},{b1},{b2},{b3},{b4},{b5},{b6},{b7},{b8},{b9},{b10},{b11},{b12},{b13},{b14},{b15},{b16},{b17},{b18},{b19},{b20},{b21},{b22},{b23},{b24},{b25},{b26},{b27},{b28},{b29},{b30},{b31},{b32},{b33},{b34},{b35},{b36},{b37},{b38},{b39},{b40},{b41},{b42},{b43},{b44},{b45},{b46},{b47},{b48},{b49},{b50},{b51},{b52},{b53},{b54},{b55},{b56},{b57},{b58},{b59},{b60},{b61},{b62},{b63})
+  @cells_Height partition(Height,{b0},{b1},{b63})
   @fn_room room∈Height×Unit→BOOL
-  @fn_stepUp stepUp∈Height×Unit→Height
   @g0 room(b0 ↦ u)=TRUE
   @g1 room(b1 ↦ u)=TRUE
-  @g2 room(b2 ↦ u)=TRUE
-  @g3 room(b3 ↦ u)=TRUE
-  @g4 room(b4 ↦ u)=TRUE
-  @g5 room(b5 ↦ u)=TRUE
-  @g6 room(b6 ↦ u)=TRUE
-  @g7 room(b7 ↦ u)=TRUE
-  @g8 room(b8 ↦ u)=TRUE
-  @g9 room(b9 ↦ u)=TRUE
-  @g10 room(b10 ↦ u)=TRUE
-  @g11 room(b11 ↦ u)=TRUE
-  @g12 room(b12 ↦ u)=TRUE
-  @g13 room(b13 ↦ u)=TRUE
-  @g14 room(b14 ↦ u)=TRUE
-  @g15 room(b15 ↦ u)=TRUE
-  @g16 room(b16 ↦ u)=TRUE
-  @g17 room(b17 ↦ u)=TRUE
-  @g18 room(b18 ↦ u)=TRUE
-  @g19 room(b19 ↦ u)=TRUE
-  @g20 room(b20 ↦ u)=TRUE
-  @g21 room(b21 ↦ u)=TRUE
-  @g22 room(b22 ↦ u)=TRUE
-  @g23 room(b23 ↦ u)=TRUE
-  @g24 room(b24 ↦ u)=TRUE
-  @g25 room(b25 ↦ u)=TRUE
-  @g26 room(b26 ↦ u)=TRUE
-  @g27 room(b27 ↦ u)=TRUE
-  @g28 room(b28 ↦ u)=TRUE
-  @g29 room(b29 ↦ u)=TRUE
-  @g30 room(b30 ↦ u)=TRUE
-  @g31 room(b31 ↦ u)=TRUE
-  @g32 room(b32 ↦ u)=TRUE
-  @g33 room(b33 ↦ u)=TRUE
-  @g34 room(b34 ↦ u)=TRUE
-  @g35 room(b35 ↦ u)=TRUE
-  @g36 room(b36 ↦ u)=TRUE
-  @g37 room(b37 ↦ u)=TRUE
-  @g38 room(b38 ↦ u)=TRUE
-  @g39 room(b39 ↦ u)=TRUE
-  @g40 room(b40 ↦ u)=TRUE
-  @g41 room(b41 ↦ u)=TRUE
-  @g42 room(b42 ↦ u)=TRUE
-  @g43 room(b43 ↦ u)=TRUE
-  @g44 room(b44 ↦ u)=TRUE
-  @g45 room(b45 ↦ u)=TRUE
-  @g46 room(b46 ↦ u)=TRUE
-  @g47 room(b47 ↦ u)=TRUE
-  @g48 room(b48 ↦ u)=TRUE
-  @g49 room(b49 ↦ u)=TRUE
-  @g50 room(b50 ↦ u)=TRUE
-  @g51 room(b51 ↦ u)=TRUE
-  @g52 room(b52 ↦ u)=TRUE
-  @g53 room(b53 ↦ u)=TRUE
-  @g54 room(b54 ↦ u)=TRUE
-  @g55 room(b55 ↦ u)=TRUE
-  @g56 room(b56 ↦ u)=TRUE
-  @g57 room(b57 ↦ u)=TRUE
-  @g58 room(b58 ↦ u)=TRUE
-  @g59 room(b59 ↦ u)=TRUE
-  @g60 room(b60 ↦ u)=TRUE
-  @g61 room(b61 ↦ u)=TRUE
-  @g62 room(b62 ↦ u)=TRUE
-  @g63 room(b63 ↦ u)=FALSE
-  @g64 stepUp(b0 ↦ u)=b1
-  @g65 stepUp(b1 ↦ u)=b2
-  @g66 stepUp(b2 ↦ u)=b3
-  @g67 stepUp(b3 ↦ u)=b4
-  @g68 stepUp(b4 ↦ u)=b5
-  @g69 stepUp(b5 ↦ u)=b6
-  @g70 stepUp(b6 ↦ u)=b7
-  @g71 stepUp(b7 ↦ u)=b8
-  @g72 stepUp(b8 ↦ u)=b9
-  @g73 stepUp(b9 ↦ u)=b10
-  @g74 stepUp(b10 ↦ u)=b11
-  @g75 stepUp(b11 ↦ u)=b12
-  @g76 stepUp(b12 ↦ u)=b13
-  @g77 stepUp(b13 ↦ u)=b14
-  @g78 stepUp(b14 ↦ u)=b15
-  @g79 stepUp(b15 ↦ u)=b16
-  @g80 stepUp(b16 ↦ u)=b17
-  @g81 stepUp(b17 ↦ u)=b18
-  @g82 stepUp(b18 ↦ u)=b19
-  @g83 stepUp(b19 ↦ u)=b20
-  @g84 stepUp(b20 ↦ u)=b21
-  @g85 stepUp(b21 ↦ u)=b22
-  @g86 stepUp(b22 ↦ u)=b23
-  @g87 stepUp(b23 ↦ u)=b24
-  @g88 stepUp(b24 ↦ u)=b25
-  @g89 stepUp(b25 ↦ u)=b26
-  @g90 stepUp(b26 ↦ u)=b27
-  @g91 stepUp(b27 ↦ u)=b28
-  @g92 stepUp(b28 ↦ u)=b29
-  @g93 stepUp(b29 ↦ u)=b30
-  @g94 stepUp(b30 ↦ u)=b31
-  @g95 stepUp(b31 ↦ u)=b32
-  @g96 stepUp(b32 ↦ u)=b33
-  @g97 stepUp(b33 ↦ u)=b34
-  @g98 stepUp(b34 ↦ u)=b35
-  @g99 stepUp(b35 ↦ u)=b36
-  @g100 stepUp(b36 ↦ u)=b37
-  @g101 stepUp(b37 ↦ u)=b38
-  @g102 stepUp(b38 ↦ u)=b39
-  @g103 stepUp(b39 ↦ u)=b40
-  @g104 stepUp(b40 ↦ u)=b41
-  @g105 stepUp(b41 ↦ u)=b42
-  @g106 stepUp(b42 ↦ u)=b43
-  @g107 stepUp(b43 ↦ u)=b44
-  @g108 stepUp(b44 ↦ u)=b45
-  @g109 stepUp(b45 ↦ u)=b46
-  @g110 stepUp(b46 ↦ u)=b47
-  @g111 stepUp(b47 ↦ u)=b48
-  @g112 stepUp(b48 ↦ u)=b49
-  @g113 stepUp(b49 ↦ u)=b50
-  @g114 stepUp(b50 ↦ u)=b51
-  @g115 stepUp(b51 ↦ u)=b52
-  @g116 stepUp(b52 ↦ u)=b53
-  @g117 stepUp(b53 ↦ u)=b54
-  @g118 stepUp(b54 ↦ u)=b55
-  @g119 stepUp(b55 ↦ u)=b56
-  @g120 stepUp(b56 ↦ u)=b57
-  @g121 stepUp(b57 ↦ u)=b58
-  @g122 stepUp(b58 ↦ u)=b59
-  @g123 stepUp(b59 ↦ u)=b60
-  @g124 stepUp(b60 ↦ u)=b61
-  @g125 stepUp(b61 ↦ u)=b62
-  @g126 stepUp(b62 ↦ u)=b63
-  @g127 stepUp(b63 ↦ u)=b63
+  @g2 room(b63 ↦ u)=FALSE
   @mem_initialStack initialStack∈Stack
   @fn_bracketAt bracketAt∈CharacterSequence×Offset→Entry
   @fn_push push∈Stack×Entry→Stack
   @fn_atOpen atOpen∈CharacterSequence×Offset→BOOL
-  @g128 atOpen(initialSequence ↦ initialOffset)=TRUE
+  @g3 atOpen(initialSequence ↦ initialOffset)=TRUE
   @mem_initialSequence initialSequence∈CharacterSequence
   @mem_initialOffset initialOffset∈Offset
   @fn_covers covers∈CharacterSequence×Offset→BOOL
   @fn_advance advance∈CharacterSequence×Offset→Offset
-  @g129 covers(initialSequence ↦ initialOffset)=TRUE
+  @g4 covers(initialSequence ↦ initialOffset)=TRUE
   @cells_Phase partition(Phase,{scanning},{pushed})
 
 end

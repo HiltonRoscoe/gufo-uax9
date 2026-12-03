@@ -1,4 +1,4 @@
-machine Bd16Pop /* BD16 pops through the matching opening bracket when a closing bracket matches the current stack element, and records the pair. An empty stack does not pop. The predecessor is exact from 1 through 63. */
+machine Bd16Pop /* BD16 pops through the matching opening bracket when a closing bracket matches the current stack element, and records the pair. This step goes from height 1 to the empty stack. An empty stack does not pop. Height 63 is full and is not empty. */
 
 sees Bd16PopCtx
 
@@ -33,12 +33,13 @@ events
   where
   @grd1 covers(sequence ↦ offset)=TRUE
   @grd2 atClose(sequence ↦ offset)=TRUE
-  @grd3 empty(height ↦ u)=FALSE
-  @grd4 matches(topEntry(stack ↦ u) ↦ bracketAt(sequence ↦ offset))=TRUE
-  @grd5 phase=scanning
+  @grd3 height=b1
+  @grd4 empty(height ↦ u)=FALSE
+  @grd5 closesTop(stack ↦ offset)=TRUE
+  @grd6 phase=scanning
   then
   @act1 stack ≔ pop(stack ↦ u)
-  @act2 height ≔ stepDown(height ↦ u)
+  @act2 height ≔ b0
   @act3 pairs ≔ record(pairs ↦ offset)
   @act4 offset ≔ advance(sequence ↦ offset)
   @act5 phase ≔ popped

@@ -32,7 +32,7 @@ events
   @grd2 phase=scanning
   then
   @act1 phase ≔ copied
-  @act2 charLevel ≔ levelOf(topEntry(stack ↦ u) ↦ u)
+  @act2 charLevel ≔ topLevel(stack ↦ u)
   @act3 offset ≔ advance(sequence ↦ offset)
   end
 

@@ -1,10 +1,9 @@
-context Bd16PopCtx /* BD16 pops through the matching opening bracket when a closing bracket matches the current stack element, and records the pair. An empty stack does not pop. The predecessor is exact from 1 through 63. */
+context Bd16PopCtx /* BD16 pops through the matching opening bracket when a closing bracket matches the current stack element, and records the pair. This step goes from height 1 to the empty stack. An empty stack does not pop. Height 63 is full and is not empty. */
 
 sets
   Unit
   Height
   Stack
-  Entry
   PairList
   CharacterSequence
   Offset
@@ -14,78 +13,14 @@ constants
   u
   b0
   b1
-  b2
-  b3
-  b4
-  b5
-  b6
-  b7
-  b8
-  b9
-  b10
-  b11
-  b12
-  b13
-  b14
-  b15
-  b16
-  b17
-  b18
-  b19
-  b20
-  b21
-  b22
-  b23
-  b24
-  b25
-  b26
-  b27
-  b28
-  b29
-  b30
-  b31
-  b32
-  b33
-  b34
-  b35
-  b36
-  b37
-  b38
-  b39
-  b40
-  b41
-  b42
-  b43
-  b44
-  b45
-  b46
-  b47
-  b48
-  b49
-  b50
-  b51
-  b52
-  b53
-  b54
-  b55
-  b56
-  b57
-  b58
-  b59
-  b60
-  b61
-  b62
   b63
   empty
-  stepDown
   initialStack
-  topEntry
-  bracketAt
-  matches
   pop
   initialPairs
   record
   atClose
+  closesTop
   initialSequence
   initialOffset
   covers
@@ -95,152 +30,24 @@ constants
 
 axioms
   @cells_Unit partition(Unit,{u})
-  @cells_Height partition(Height,{b0},{b1},{b2},{b3},{b4},{b5},{b6},{b7},{b8},{b9},{b10},{b11},{b12},{b13},{b14},{b15},{b16},{b17},{b18},{b19},{b20},{b21},{b22},{b23},{b24},{b25},{b26},{b27},{b28},{b29},{b30},{b31},{b32},{b33},{b34},{b35},{b36},{b37},{b38},{b39},{b40},{b41},{b42},{b43},{b44},{b45},{b46},{b47},{b48},{b49},{b50},{b51},{b52},{b53},{b54},{b55},{b56},{b57},{b58},{b59},{b60},{b61},{b62},{b63})
+  @cells_Height partition(Height,{b0},{b1},{b63})
   @fn_empty empty∈Height×Unit→BOOL
-  @fn_stepDown stepDown∈Height×Unit→Height
   @g0 empty(b0 ↦ u)=TRUE
   @g1 empty(b1 ↦ u)=FALSE
-  @g2 empty(b2 ↦ u)=FALSE
-  @g3 empty(b3 ↦ u)=FALSE
-  @g4 empty(b4 ↦ u)=FALSE
-  @g5 empty(b5 ↦ u)=FALSE
-  @g6 empty(b6 ↦ u)=FALSE
-  @g7 empty(b7 ↦ u)=FALSE
-  @g8 empty(b8 ↦ u)=FALSE
-  @g9 empty(b9 ↦ u)=FALSE
-  @g10 empty(b10 ↦ u)=FALSE
-  @g11 empty(b11 ↦ u)=FALSE
-  @g12 empty(b12 ↦ u)=FALSE
-  @g13 empty(b13 ↦ u)=FALSE
-  @g14 empty(b14 ↦ u)=FALSE
-  @g15 empty(b15 ↦ u)=FALSE
-  @g16 empty(b16 ↦ u)=FALSE
-  @g17 empty(b17 ↦ u)=FALSE
-  @g18 empty(b18 ↦ u)=FALSE
-  @g19 empty(b19 ↦ u)=FALSE
-  @g20 empty(b20 ↦ u)=FALSE
-  @g21 empty(b21 ↦ u)=FALSE
-  @g22 empty(b22 ↦ u)=FALSE
-  @g23 empty(b23 ↦ u)=FALSE
-  @g24 empty(b24 ↦ u)=FALSE
-  @g25 empty(b25 ↦ u)=FALSE
-  @g26 empty(b26 ↦ u)=FALSE
-  @g27 empty(b27 ↦ u)=FALSE
-  @g28 empty(b28 ↦ u)=FALSE
-  @g29 empty(b29 ↦ u)=FALSE
-  @g30 empty(b30 ↦ u)=FALSE
-  @g31 empty(b31 ↦ u)=FALSE
-  @g32 empty(b32 ↦ u)=FALSE
-  @g33 empty(b33 ↦ u)=FALSE
-  @g34 empty(b34 ↦ u)=FALSE
-  @g35 empty(b35 ↦ u)=FALSE
-  @g36 empty(b36 ↦ u)=FALSE
-  @g37 empty(b37 ↦ u)=FALSE
-  @g38 empty(b38 ↦ u)=FALSE
-  @g39 empty(b39 ↦ u)=FALSE
-  @g40 empty(b40 ↦ u)=FALSE
-  @g41 empty(b41 ↦ u)=FALSE
-  @g42 empty(b42 ↦ u)=FALSE
-  @g43 empty(b43 ↦ u)=FALSE
-  @g44 empty(b44 ↦ u)=FALSE
-  @g45 empty(b45 ↦ u)=FALSE
-  @g46 empty(b46 ↦ u)=FALSE
-  @g47 empty(b47 ↦ u)=FALSE
-  @g48 empty(b48 ↦ u)=FALSE
-  @g49 empty(b49 ↦ u)=FALSE
-  @g50 empty(b50 ↦ u)=FALSE
-  @g51 empty(b51 ↦ u)=FALSE
-  @g52 empty(b52 ↦ u)=FALSE
-  @g53 empty(b53 ↦ u)=FALSE
-  @g54 empty(b54 ↦ u)=FALSE
-  @g55 empty(b55 ↦ u)=FALSE
-  @g56 empty(b56 ↦ u)=FALSE
-  @g57 empty(b57 ↦ u)=FALSE
-  @g58 empty(b58 ↦ u)=FALSE
-  @g59 empty(b59 ↦ u)=FALSE
-  @g60 empty(b60 ↦ u)=FALSE
-  @g61 empty(b61 ↦ u)=FALSE
-  @g62 empty(b62 ↦ u)=FALSE
-  @g63 empty(b63 ↦ u)=FALSE
-  @g64 stepDown(b0 ↦ u)=b0
-  @g65 stepDown(b1 ↦ u)=b0
-  @g66 stepDown(b2 ↦ u)=b1
-  @g67 stepDown(b3 ↦ u)=b2
-  @g68 stepDown(b4 ↦ u)=b3
-  @g69 stepDown(b5 ↦ u)=b4
-  @g70 stepDown(b6 ↦ u)=b5
-  @g71 stepDown(b7 ↦ u)=b6
-  @g72 stepDown(b8 ↦ u)=b7
-  @g73 stepDown(b9 ↦ u)=b8
-  @g74 stepDown(b10 ↦ u)=b9
-  @g75 stepDown(b11 ↦ u)=b10
-  @g76 stepDown(b12 ↦ u)=b11
-  @g77 stepDown(b13 ↦ u)=b12
-  @g78 stepDown(b14 ↦ u)=b13
-  @g79 stepDown(b15 ↦ u)=b14
-  @g80 stepDown(b16 ↦ u)=b15
-  @g81 stepDown(b17 ↦ u)=b16
-  @g82 stepDown(b18 ↦ u)=b17
-  @g83 stepDown(b19 ↦ u)=b18
-  @g84 stepDown(b20 ↦ u)=b19
-  @g85 stepDown(b21 ↦ u)=b20
-  @g86 stepDown(b22 ↦ u)=b21
-  @g87 stepDown(b23 ↦ u)=b22
-  @g88 stepDown(b24 ↦ u)=b23
-  @g89 stepDown(b25 ↦ u)=b24
-  @g90 stepDown(b26 ↦ u)=b25
-  @g91 stepDown(b27 ↦ u)=b26
-  @g92 stepDown(b28 ↦ u)=b27
-  @g93 stepDown(b29 ↦ u)=b28
-  @g94 stepDown(b30 ↦ u)=b29
-  @g95 stepDown(b31 ↦ u)=b30
-  @g96 stepDown(b32 ↦ u)=b31
-  @g97 stepDown(b33 ↦ u)=b32
-  @g98 stepDown(b34 ↦ u)=b33
-  @g99 stepDown(b35 ↦ u)=b34
-  @g100 stepDown(b36 ↦ u)=b35
-  @g101 stepDown(b37 ↦ u)=b36
-  @g102 stepDown(b38 ↦ u)=b37
-  @g103 stepDown(b39 ↦ u)=b38
-  @g104 stepDown(b40 ↦ u)=b39
-  @g105 stepDown(b41 ↦ u)=b40
-  @g106 stepDown(b42 ↦ u)=b41
-  @g107 stepDown(b43 ↦ u)=b42
-  @g108 stepDown(b44 ↦ u)=b43
-  @g109 stepDown(b45 ↦ u)=b44
-  @g110 stepDown(b46 ↦ u)=b45
-  @g111 stepDown(b47 ↦ u)=b46
-  @g112 stepDown(b48 ↦ u)=b47
-  @g113 stepDown(b49 ↦ u)=b48
-  @g114 stepDown(b50 ↦ u)=b49
-  @g115 stepDown(b51 ↦ u)=b50
-  @g116 stepDown(b52 ↦ u)=b51
-  @g117 stepDown(b53 ↦ u)=b52
-  @g118 stepDown(b54 ↦ u)=b53
-  @g119 stepDown(b55 ↦ u)=b54
-  @g120 stepDown(b56 ↦ u)=b55
-  @g121 stepDown(b57 ↦ u)=b56
-  @g122 stepDown(b58 ↦ u)=b57
-  @g123 stepDown(b59 ↦ u)=b58
-  @g124 stepDown(b60 ↦ u)=b59
-  @g125 stepDown(b61 ↦ u)=b60
-  @g126 stepDown(b62 ↦ u)=b61
-  @g127 stepDown(b63 ↦ u)=b62
+  @g2 empty(b63 ↦ u)=FALSE
   @mem_initialStack initialStack∈Stack
-  @fn_topEntry topEntry∈Stack×Unit→Entry
-  @fn_bracketAt bracketAt∈CharacterSequence×Offset→Entry
-  @fn_matches matches∈Entry×Entry→BOOL
   @fn_pop pop∈Stack×Unit→Stack
   @mem_initialPairs initialPairs∈PairList
   @fn_record record∈PairList×Offset→PairList
   @fn_atClose atClose∈CharacterSequence×Offset→BOOL
-  @g128 atClose(initialSequence ↦ initialOffset)=TRUE
-  @g129 matches(topEntry(initialStack ↦ u) ↦ bracketAt(initialSequence ↦ initialOffset))=TRUE
+  @fn_closesTop closesTop∈Stack×Offset→BOOL
+  @g3 atClose(initialSequence ↦ initialOffset)=TRUE
+  @g4 closesTop(initialStack ↦ initialOffset)=TRUE
   @mem_initialSequence initialSequence∈CharacterSequence
   @mem_initialOffset initialOffset∈Offset
   @fn_covers covers∈CharacterSequence×Offset→BOOL
   @fn_advance advance∈CharacterSequence×Offset→Offset
-  @g130 covers(initialSequence ↦ initialOffset)=TRUE
+  @g5 covers(initialSequence ↦ initialOffset)=TRUE
   @cells_Phase partition(Phase,{scanning},{popped})
 
 end

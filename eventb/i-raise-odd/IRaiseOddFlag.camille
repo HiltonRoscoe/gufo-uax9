@@ -1,0 +1,47 @@
+machine IRaiseOddFlag /* I2 raises an odd embedding level by one for L, EN, or AN. At level 1 an L becomes level 2. The character is the sequence at the offset. */
+
+refines IRaiseOdd
+
+sees IRaiseOddCtx
+
+variables
+  sequence
+  offset
+  phase
+  level
+  done
+
+invariants
+  @typing_sequence sequence∈CharacterSequence
+  @typing_offset offset∈Offset
+  @typing_phase phase∈Phase
+  @typing_level level∈Level
+  @typing_done done∈BOOL
+  @glue phase=raised⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_sequence sequence ≔ initialSequence
+  @init_offset offset ≔ initialOffset
+  @init_phase phase ≔ pending
+  @init_level level ≔ l1
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  refines occur
+  where
+  @grd1 covers(sequence ↦ offset)=TRUE
+  @grd2 phase=pending
+  @grd3 level=l1
+  @grd4 parityOf(level ↦ u)=odd
+  @grd5 charAt(sequence ↦ offset)=typeL
+  then
+  @act1 phase ≔ raised
+  @act2 level ≔ l2
+  @act3 offset ≔ advance(sequence ↦ offset)
+  @act_done done ≔ TRUE
+  end
+
+end

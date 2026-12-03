@@ -1,4 +1,4 @@
-machine L2PassFlag /* L2 reverses each contiguous sequence at the cursor's level or higher, then steps the cursor to the next lower level. The predecessor is tabulated from 126 down through 0, so a level that is not present in the line is still a step. Level 1, the lowest odd level, is still reversed. */
+machine L2PassFlag /* L2 reverses each contiguous sequence at the cursor's level or higher, then steps the cursor to the next lower level. On levels 0, 1, and 2 the downward step is 2 to 1, 1 to 0, and 0 stays. Level 1, the lowest odd level, is still reversed. The same predecessor is the rule above level 2. */
 
 refines L2Pass
 

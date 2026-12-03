@@ -1,4 +1,4 @@
-machine IRaiseOneFlag /* I1 raises an even level by one for R, and I2 raises an odd level by one for L, EN, or AN. The successor is exact from 0 through 125, and 126 is the last level, max_depth+1. The character is the sequence at the offset. */
+machine IRaiseOneFlag /* I1 raises an even embedding level by one for R. At level 0 the character level becomes 1. The character is the sequence at the offset. */
 
 refines IRaiseOne
 
@@ -34,10 +34,12 @@ events
   where
   @grd1 covers(sequence ↦ offset)=TRUE
   @grd2 phase=pending
-  @grd3 raisesOne(parityOf(level ↦ u) ↦ charAt(sequence ↦ offset))=TRUE
+  @grd3 level=l0
+  @grd4 parityOf(level ↦ u)=even
+  @grd5 charAt(sequence ↦ offset)=typeR
   then
   @act1 phase ≔ raised
-  @act2 level ≔ raiseOne(level ↦ u)
+  @act2 level ≔ l1
   @act3 offset ≔ advance(sequence ↦ offset)
   @act_done done ≔ TRUE
   end

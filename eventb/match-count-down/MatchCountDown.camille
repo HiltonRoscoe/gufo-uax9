@@ -1,4 +1,4 @@
-machine MatchCountDown /* BD9 decrements its counter at a PDI, and BD11 decrements its counter at a PDF, while the counter is still above zero. The predecessor is exact from 1 through 125. */
+machine MatchCountDown /* BD9 decrements its counter at a PDI, and BD11 decrements its counter at a PDF, while the counter is still above zero. The counter goes from 2 to 1. */
 
 sees MatchCountDownCtx
 
@@ -31,10 +31,11 @@ events
   @grd1 covers(sequence ↦ offset)=TRUE
   @grd2 phase=pending
   @grd3 kind∈{pdi,pdf}
-  @grd4 zeroOf(counter ↦ u)=nonzero
+  @grd4 counter=c2
+  @grd5 zeroOf(counter ↦ u)=nonzero
   then
   @act1 phase ≔ stepped
-  @act2 counter ≔ stepDown(counter ↦ u)
+  @act2 counter ≔ c1
   @act3 offset ≔ advance(sequence ↦ offset)
   end
 

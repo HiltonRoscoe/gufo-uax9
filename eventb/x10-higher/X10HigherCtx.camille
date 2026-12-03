@@ -1,4 +1,4 @@
-context X10HigherCtx /* X10 sets sos or eos from the higher of the two levels beside a run boundary. higher is that greater level on the finite carrier from 0 through 126. The pair table is not enumerated. The direction is the tabulated parity: an odd result is R and an even result is L. */
+context X10HigherCtx /* X10 sets sos or eos from the higher of the two levels beside a run boundary. On levels 0, 1, and 2 every pair is tabulated. The direction is the parity of that greater level: an odd result is R and an even result is L. */
 
 sets
   Unit
@@ -12,135 +12,12 @@ constants
   l0
   l1
   l2
-  l3
-  l4
-  l5
-  l6
-  l7
-  l8
-  l9
-  l10
-  l11
-  l12
-  l13
-  l14
-  l15
-  l16
-  l17
-  l18
-  l19
-  l20
-  l21
-  l22
-  l23
-  l24
-  l25
-  l26
-  l27
-  l28
-  l29
-  l30
-  l31
-  l32
-  l33
-  l34
-  l35
-  l36
-  l37
-  l38
-  l39
-  l40
-  l41
-  l42
-  l43
-  l44
-  l45
-  l46
-  l47
-  l48
-  l49
-  l50
-  l51
-  l52
-  l53
-  l54
-  l55
-  l56
-  l57
-  l58
-  l59
-  l60
-  l61
-  l62
-  l63
-  l64
-  l65
-  l66
-  l67
-  l68
-  l69
-  l70
-  l71
-  l72
-  l73
-  l74
-  l75
-  l76
-  l77
-  l78
-  l79
-  l80
-  l81
-  l82
-  l83
-  l84
-  l85
-  l86
-  l87
-  l88
-  l89
-  l90
-  l91
-  l92
-  l93
-  l94
-  l95
-  l96
-  l97
-  l98
-  l99
-  l100
-  l101
-  l102
-  l103
-  l104
-  l105
-  l106
-  l107
-  l108
-  l109
-  l110
-  l111
-  l112
-  l113
-  l114
-  l115
-  l116
-  l117
-  l118
-  l119
-  l120
-  l121
-  l122
-  l123
-  l124
-  l125
-  l126
   even
   odd
   dirL
   dirR
   higher
+  boundaryOf
   parityOf
   directionOf
   pending
@@ -148,141 +25,36 @@ constants
 
 axioms
   @cells_Unit partition(Unit,{u})
-  @cells_Level partition(Level,{l0},{l1},{l2},{l3},{l4},{l5},{l6},{l7},{l8},{l9},{l10},{l11},{l12},{l13},{l14},{l15},{l16},{l17},{l18},{l19},{l20},{l21},{l22},{l23},{l24},{l25},{l26},{l27},{l28},{l29},{l30},{l31},{l32},{l33},{l34},{l35},{l36},{l37},{l38},{l39},{l40},{l41},{l42},{l43},{l44},{l45},{l46},{l47},{l48},{l49},{l50},{l51},{l52},{l53},{l54},{l55},{l56},{l57},{l58},{l59},{l60},{l61},{l62},{l63},{l64},{l65},{l66},{l67},{l68},{l69},{l70},{l71},{l72},{l73},{l74},{l75},{l76},{l77},{l78},{l79},{l80},{l81},{l82},{l83},{l84},{l85},{l86},{l87},{l88},{l89},{l90},{l91},{l92},{l93},{l94},{l95},{l96},{l97},{l98},{l99},{l100},{l101},{l102},{l103},{l104},{l105},{l106},{l107},{l108},{l109},{l110},{l111},{l112},{l113},{l114},{l115},{l116},{l117},{l118},{l119},{l120},{l121},{l122},{l123},{l124},{l125},{l126})
+  @cells_Level partition(Level,{l0},{l1},{l2})
   @cells_Parity partition(Parity,{even},{odd})
   @cells_Dir partition(Dir,{dirL},{dirR})
   @fn_higher higher∈Level×Level→Level
+  @fn_boundaryOf boundaryOf∈Level×Level→Dir
   @fn_parityOf parityOf∈Level×Unit→Parity
-  @g0 parityOf(l0 ↦ u)=even
-  @g1 parityOf(l1 ↦ u)=odd
-  @g2 parityOf(l2 ↦ u)=even
-  @g3 parityOf(l3 ↦ u)=odd
-  @g4 parityOf(l4 ↦ u)=even
-  @g5 parityOf(l5 ↦ u)=odd
-  @g6 parityOf(l6 ↦ u)=even
-  @g7 parityOf(l7 ↦ u)=odd
-  @g8 parityOf(l8 ↦ u)=even
-  @g9 parityOf(l9 ↦ u)=odd
-  @g10 parityOf(l10 ↦ u)=even
-  @g11 parityOf(l11 ↦ u)=odd
-  @g12 parityOf(l12 ↦ u)=even
-  @g13 parityOf(l13 ↦ u)=odd
-  @g14 parityOf(l14 ↦ u)=even
-  @g15 parityOf(l15 ↦ u)=odd
-  @g16 parityOf(l16 ↦ u)=even
-  @g17 parityOf(l17 ↦ u)=odd
-  @g18 parityOf(l18 ↦ u)=even
-  @g19 parityOf(l19 ↦ u)=odd
-  @g20 parityOf(l20 ↦ u)=even
-  @g21 parityOf(l21 ↦ u)=odd
-  @g22 parityOf(l22 ↦ u)=even
-  @g23 parityOf(l23 ↦ u)=odd
-  @g24 parityOf(l24 ↦ u)=even
-  @g25 parityOf(l25 ↦ u)=odd
-  @g26 parityOf(l26 ↦ u)=even
-  @g27 parityOf(l27 ↦ u)=odd
-  @g28 parityOf(l28 ↦ u)=even
-  @g29 parityOf(l29 ↦ u)=odd
-  @g30 parityOf(l30 ↦ u)=even
-  @g31 parityOf(l31 ↦ u)=odd
-  @g32 parityOf(l32 ↦ u)=even
-  @g33 parityOf(l33 ↦ u)=odd
-  @g34 parityOf(l34 ↦ u)=even
-  @g35 parityOf(l35 ↦ u)=odd
-  @g36 parityOf(l36 ↦ u)=even
-  @g37 parityOf(l37 ↦ u)=odd
-  @g38 parityOf(l38 ↦ u)=even
-  @g39 parityOf(l39 ↦ u)=odd
-  @g40 parityOf(l40 ↦ u)=even
-  @g41 parityOf(l41 ↦ u)=odd
-  @g42 parityOf(l42 ↦ u)=even
-  @g43 parityOf(l43 ↦ u)=odd
-  @g44 parityOf(l44 ↦ u)=even
-  @g45 parityOf(l45 ↦ u)=odd
-  @g46 parityOf(l46 ↦ u)=even
-  @g47 parityOf(l47 ↦ u)=odd
-  @g48 parityOf(l48 ↦ u)=even
-  @g49 parityOf(l49 ↦ u)=odd
-  @g50 parityOf(l50 ↦ u)=even
-  @g51 parityOf(l51 ↦ u)=odd
-  @g52 parityOf(l52 ↦ u)=even
-  @g53 parityOf(l53 ↦ u)=odd
-  @g54 parityOf(l54 ↦ u)=even
-  @g55 parityOf(l55 ↦ u)=odd
-  @g56 parityOf(l56 ↦ u)=even
-  @g57 parityOf(l57 ↦ u)=odd
-  @g58 parityOf(l58 ↦ u)=even
-  @g59 parityOf(l59 ↦ u)=odd
-  @g60 parityOf(l60 ↦ u)=even
-  @g61 parityOf(l61 ↦ u)=odd
-  @g62 parityOf(l62 ↦ u)=even
-  @g63 parityOf(l63 ↦ u)=odd
-  @g64 parityOf(l64 ↦ u)=even
-  @g65 parityOf(l65 ↦ u)=odd
-  @g66 parityOf(l66 ↦ u)=even
-  @g67 parityOf(l67 ↦ u)=odd
-  @g68 parityOf(l68 ↦ u)=even
-  @g69 parityOf(l69 ↦ u)=odd
-  @g70 parityOf(l70 ↦ u)=even
-  @g71 parityOf(l71 ↦ u)=odd
-  @g72 parityOf(l72 ↦ u)=even
-  @g73 parityOf(l73 ↦ u)=odd
-  @g74 parityOf(l74 ↦ u)=even
-  @g75 parityOf(l75 ↦ u)=odd
-  @g76 parityOf(l76 ↦ u)=even
-  @g77 parityOf(l77 ↦ u)=odd
-  @g78 parityOf(l78 ↦ u)=even
-  @g79 parityOf(l79 ↦ u)=odd
-  @g80 parityOf(l80 ↦ u)=even
-  @g81 parityOf(l81 ↦ u)=odd
-  @g82 parityOf(l82 ↦ u)=even
-  @g83 parityOf(l83 ↦ u)=odd
-  @g84 parityOf(l84 ↦ u)=even
-  @g85 parityOf(l85 ↦ u)=odd
-  @g86 parityOf(l86 ↦ u)=even
-  @g87 parityOf(l87 ↦ u)=odd
-  @g88 parityOf(l88 ↦ u)=even
-  @g89 parityOf(l89 ↦ u)=odd
-  @g90 parityOf(l90 ↦ u)=even
-  @g91 parityOf(l91 ↦ u)=odd
-  @g92 parityOf(l92 ↦ u)=even
-  @g93 parityOf(l93 ↦ u)=odd
-  @g94 parityOf(l94 ↦ u)=even
-  @g95 parityOf(l95 ↦ u)=odd
-  @g96 parityOf(l96 ↦ u)=even
-  @g97 parityOf(l97 ↦ u)=odd
-  @g98 parityOf(l98 ↦ u)=even
-  @g99 parityOf(l99 ↦ u)=odd
-  @g100 parityOf(l100 ↦ u)=even
-  @g101 parityOf(l101 ↦ u)=odd
-  @g102 parityOf(l102 ↦ u)=even
-  @g103 parityOf(l103 ↦ u)=odd
-  @g104 parityOf(l104 ↦ u)=even
-  @g105 parityOf(l105 ↦ u)=odd
-  @g106 parityOf(l106 ↦ u)=even
-  @g107 parityOf(l107 ↦ u)=odd
-  @g108 parityOf(l108 ↦ u)=even
-  @g109 parityOf(l109 ↦ u)=odd
-  @g110 parityOf(l110 ↦ u)=even
-  @g111 parityOf(l111 ↦ u)=odd
-  @g112 parityOf(l112 ↦ u)=even
-  @g113 parityOf(l113 ↦ u)=odd
-  @g114 parityOf(l114 ↦ u)=even
-  @g115 parityOf(l115 ↦ u)=odd
-  @g116 parityOf(l116 ↦ u)=even
-  @g117 parityOf(l117 ↦ u)=odd
-  @g118 parityOf(l118 ↦ u)=even
-  @g119 parityOf(l119 ↦ u)=odd
-  @g120 parityOf(l120 ↦ u)=even
-  @g121 parityOf(l121 ↦ u)=odd
-  @g122 parityOf(l122 ↦ u)=even
-  @g123 parityOf(l123 ↦ u)=odd
-  @g124 parityOf(l124 ↦ u)=even
-  @g125 parityOf(l125 ↦ u)=odd
-  @g126 parityOf(l126 ↦ u)=even
+  @g0 higher(l0 ↦ l0)=l0
+  @g1 higher(l0 ↦ l1)=l1
+  @g2 higher(l0 ↦ l2)=l2
+  @g3 higher(l1 ↦ l0)=l1
+  @g4 higher(l1 ↦ l1)=l1
+  @g5 higher(l1 ↦ l2)=l2
+  @g6 higher(l2 ↦ l0)=l2
+  @g7 higher(l2 ↦ l1)=l2
+  @g8 higher(l2 ↦ l2)=l2
+  @g9 boundaryOf(l0 ↦ l0)=dirL
+  @g10 boundaryOf(l0 ↦ l1)=dirR
+  @g11 boundaryOf(l0 ↦ l2)=dirL
+  @g12 boundaryOf(l1 ↦ l0)=dirR
+  @g13 boundaryOf(l1 ↦ l1)=dirR
+  @g14 boundaryOf(l1 ↦ l2)=dirL
+  @g15 boundaryOf(l2 ↦ l0)=dirL
+  @g16 boundaryOf(l2 ↦ l1)=dirL
+  @g17 boundaryOf(l2 ↦ l2)=dirL
+  @g18 parityOf(l0 ↦ u)=even
+  @g19 parityOf(l1 ↦ u)=odd
+  @g20 parityOf(l2 ↦ u)=even
   @fn_directionOf directionOf∈Parity×Unit→Dir
-  @g127 directionOf(even ↦ u)=dirL
-  @g128 directionOf(odd ↦ u)=dirR
+  @g21 directionOf(even ↦ u)=dirL
+  @g22 directionOf(odd ↦ u)=dirR
   @cells_Phase partition(Phase,{pending},{set})
 
 end

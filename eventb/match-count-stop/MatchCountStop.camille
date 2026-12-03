@@ -1,4 +1,4 @@
-machine MatchCountStop /* BD9 and BD11 stop at the PDI or PDF that brings the counter from one to zero. That character is the match. The predecessor table sends c1 to c0. */
+machine MatchCountStop /* BD9 and BD11 stop at the PDI or PDF that brings the counter from one to zero. That character is the match. The counter goes from 1 to 0. */
 
 sees MatchCountStopCtx
 
@@ -30,7 +30,7 @@ events
   where
   @grd1 covers(sequence ↦ offset)=TRUE
   @grd2 kind∈{pdi,pdf}
-  @grd3 stepDown(counter ↦ u)=c0
+  @grd3 counter=c1
   @grd4 phase=pending
   then
   @act1 counter ≔ c0

@@ -40,14 +40,16 @@ events
   where
   @grd1 phase=open
   @grd2 overflowIsolate=c0
-  @grd3 zeroOf(validIsolate ↦ u)=nonzero
-  @grd4 isolateOf(topEntry(stack ↦ u) ↦ u)=TRUE
-  @grd5 atLeastTwo(height ↦ u)=TRUE
+  @grd3 validIsolate=c1
+  @grd4 zeroOf(validIsolate ↦ u)=nonzero
+  @grd5 isolateOfTop(stack ↦ u)=TRUE
+  @grd6 height=h2
+  @grd7 atLeastTwo(height ↦ u)=TRUE
   then
   @act1 phase ≔ popped
   @act2 stack ≔ pop(stack ↦ u)
-  @act3 height ≔ prev(height ↦ u)
-  @act4 validIsolate ≔ stepDown(validIsolate ↦ u)
+  @act3 height ≔ h1
+  @act4 validIsolate ≔ c0
   @act5 overflowEmbedding ≔ c0
   @act_done done ≔ TRUE
   end

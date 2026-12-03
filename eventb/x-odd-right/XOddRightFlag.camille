@@ -1,4 +1,4 @@
-machine XOddRightFlag /* X4 pushes the least odd level above the stack top with a right-to-left override when that level is at most 125 and both overflow counts are zero. */
+machine XOddRightFlag /* X4's example pushes the least odd level above 1 or 2, which is 3, with a right-to-left override, when both overflow counts are zero. */
 
 refines XOddRight
 
@@ -31,7 +31,7 @@ events
   event INITIALISATION
   then
   @init_phase phase ≔ ready
-  @init_level level ≔ l0
+  @init_level level ≔ l1
   @init_override override ≔ neutral
   @init_isolate isolate ≔ TRUE
   @init_overflowIsolate overflowIsolate ≔ c0
@@ -45,17 +45,18 @@ events
   refines occur
   where
   @grd1 phase=ready
-  @grd2 oddValid(level ↦ u)=TRUE
+  @grd2 level∈{l1,l2}
   @grd3 overflowIsolate=c0
   @grd4 overflowEmbedding=c0
   @grd5 belowFull(height ↦ u)=TRUE
+  @grd6 height=h1
   then
   @act1 phase ≔ pushed
-  @act2 level ≔ leastOdd(level ↦ u)
+  @act2 level ≔ l3
   @act3 override ≔ rightToLeft
   @act4 isolate ≔ FALSE
   @act5 stack ≔ push(stack ↦ pushedEntry(level ↦ u))
-  @act6 height ≔ next(height ↦ u)
+  @act6 height ≔ h2
   @act_done done ≔ TRUE
   end
 

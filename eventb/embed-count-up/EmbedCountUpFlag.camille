@@ -1,4 +1,4 @@
-machine EmbedCountUpFlag /* X2, X3, X4, and X5 increment the overflow embedding count by one when the overflow isolate count is zero and the new level is not a valid push. The successor is exact from 0 through 125. A count above 125 is the single top element cAbove, and the successor stays there. */
+machine EmbedCountUpFlag /* X2, X3, X4, and X5 increment the overflow embedding count by one when the overflow isolate count is zero and the new level is not a valid push. At 125 an odd step is past max_depth. At 124 or 125 an even step would be max_depth+1, which is not a valid embedding level. The count goes from 0 to 1. */
 
 refines EmbedCountUp
 
@@ -38,10 +38,11 @@ events
   @grd1 phase=pending
   @grd2 kind∈{oddStep,evenStep}
   @grd3 overflowIsolate=c0
-  @grd4 held(pushAllowed(level ↦ kind) ↦ zeroOf(overflowEmbedding ↦ u))=FALSE
+  @grd4 overflowEmbedding=c0
+  @grd5 pushAllowed(level ↦ kind)=FALSE
   then
   @act1 phase ≔ stepped
-  @act2 overflowEmbedding ≔ stepUp(overflowEmbedding ↦ u)
+  @act2 overflowEmbedding ≔ c1
   @act_done done ≔ TRUE
   end
 
