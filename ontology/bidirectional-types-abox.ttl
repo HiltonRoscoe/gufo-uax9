@@ -1,0 +1,8 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax9#bidirectional-types-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uax9#> , <https://hiltonroscoe.com/ns/gufo/uax9#bidirectional-types> ;
+    dc:title "gUFO-Unicode Bidirectional Algorithm character-type examples"@en ;
+    rdfs:comment "Definitional individuals live in the T-box. This A-box adds no further individual. A further individual is an inconsistency probe in the competency catalog, not an asserted axiom."@en .

@@ -1,0 +1,66 @@
+@prefix uax9: <https://hiltonroscoe.com/ns/gufo/uax9#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax9#rules-cq> a owl:Ontology ;
+    dc:title "gUFO-Unicode Bidirectional Algorithm rule questions"@en ;
+    rdfs:comment "Positive: the thirty-three named rules, twenty-nine resolving and four reordering. Negative: a thirty-fourth rule, or a paragraph rule asserted as a reordering rule, makes the ontology inconsistent."@en .
+
+<https://hiltonroscoe.com/ns/gufo/uax9#cq-thirty-three-rules> a cq:Question ;
+    cq:id "thirty-three-rules" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 33 ;
+    rdfs:comment "This revision names thirty-three rules."@en ;
+    cq:sparql """
+        PREFIX uax9: <https://hiltonroscoe.com/ns/gufo/uax9#>
+        SELECT ?rule WHERE {
+            VALUES ?rule { uax9:p1 uax9:p2 uax9:p3 uax9:x1 uax9:x2 uax9:x3 uax9:x4 uax9:x5 uax9:x5a uax9:x5b uax9:x5c uax9:x6 uax9:x6a uax9:x7 uax9:x8 uax9:x9 uax9:x10 uax9:w1 uax9:w2 uax9:w3 uax9:w4 uax9:w5 uax9:w6 uax9:w7 uax9:n0 uax9:n1 uax9:n2 uax9:i1 uax9:i2 uax9:l1 uax9:l2 uax9:l3 uax9:l4 }
+            ?rule a uax9:BidirectionalRule .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax9#cq-twenty-nine-resolving> a cq:Question ;
+    cq:id "twenty-nine-resolving-rules" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 29 ;
+    rdfs:comment "P, X, W, N, and I rules resolve embedding levels."@en ;
+    cq:sparql """
+        PREFIX uax9: <https://hiltonroscoe.com/ns/gufo/uax9#>
+        SELECT ?rule WHERE {
+            VALUES ?rule { uax9:p1 uax9:p2 uax9:p3 uax9:x1 uax9:x2 uax9:x3 uax9:x4 uax9:x5 uax9:x5a uax9:x5b uax9:x5c uax9:x6 uax9:x6a uax9:x7 uax9:x8 uax9:x9 uax9:x10 uax9:w1 uax9:w2 uax9:w3 uax9:w4 uax9:w5 uax9:w6 uax9:w7 uax9:n0 uax9:n1 uax9:n2 uax9:i1 uax9:i2 }
+            ?rule a uax9:ResolvingRule .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax9#cq-four-reordering> a cq:Question ;
+    cq:id "four-reordering-rules" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 4 ;
+    rdfs:comment "L1 through L4 reorder a line."@en ;
+    cq:sparql """
+        PREFIX uax9: <https://hiltonroscoe.com/ns/gufo/uax9#>
+        SELECT ?rule WHERE {
+            VALUES ?rule { uax9:l1 uax9:l2 uax9:l3 uax9:l4 }
+            ?rule a uax9:ReorderingRule .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax9#cq-thirty-fourth-rule> a cq:Question ;
+    cq:id "thirty-fourth-rule" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    rdfs:comment "A rule name outside the thirty-three is inconsistent."@en ;
+    cq:probe """@prefix uax9: <https://hiltonroscoe.com/ns/gufo/uax9#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\nuax9:notABidirectionalRule a uax9:BidirectionalRule ;\n    owl:differentFrom uax9:p1, uax9:p2, uax9:p3, uax9:x1, uax9:x2, uax9:x3, uax9:x4, uax9:x5, uax9:x5a, uax9:x5b, uax9:x5c, uax9:x6, uax9:x6a, uax9:x7, uax9:x8, uax9:x9, uax9:x10, uax9:w1, uax9:w2, uax9:w3, uax9:w4, uax9:w5, uax9:w6, uax9:w7, uax9:n0, uax9:n1, uax9:n2, uax9:i1, uax9:i2, uax9:l1, uax9:l2, uax9:l3, uax9:l4 .""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax9#cq-paragraph-rule-is-not-reordering> a cq:Question ;
+    cq:id "paragraph-rule-is-not-reordering" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    rdfs:comment "P1 is not a reordering rule."@en ;
+    cq:probe """@prefix uax9: <https://hiltonroscoe.com/ns/gufo/uax9#> .\nuax9:p1 a uax9:ReorderingRule .""" .

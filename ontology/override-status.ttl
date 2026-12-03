@@ -1,0 +1,50 @@
+@prefix uax9: <https://hiltonroscoe.com/ns/gufo/uax9#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+# Reference rows, before any axiom.
+# markup and gUFO are imported through the spine. No other ontology is imported.
+# The Unicode Standard, UAX #41 revision 38, and the Unicode Character Database
+# are T4 citations. Not an import. No character class is declared here.
+# UAX #14, UAX #31, UTS #55, UTR #36, HTML5, CSS writing modes, and RFC 5893
+# are mentioned and are not incorporated.
+
+<https://hiltonroscoe.com/ns/gufo/uax9#override-status> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uax9#> ;
+    dc:title "gUFO-Unicode Bidirectional Algorithm override status"@en ;
+    rdfs:comment "Phase 3. The three directional override states, and no fourth."@en .
+
+cov:clauseNumber a owl:AnnotationProperty .
+skos:definition a owl:AnnotationProperty .
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+# BD6 and Table 2. Not a character and not a bidirectional character type.
+uax9:DirectionalOverrideStatus a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "directional override status"@en ;
+    skos:definition "An abstract individual that names one directional override state of this revision."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. This revision defines three states. The set is closed."@en ;
+    cov:clauseNumber "3-1-1-basics" .
+
+uax9:DirectionalOverrideStatus owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax9:overrideNeutral uax9:overrideRightToLeft uax9:overrideLeftToRight )
+    ] .
+
+[] a owl:AllDifferent ;
+    owl:members ( uax9:overrideNeutral uax9:overrideRightToLeft uax9:overrideLeftToRight ) .
+
+uax9:overrideNeutral a uax9:DirectionalOverrideStatus , gufo:AbstractIndividual ;
+    rdfs:label "neutral override"@en ;
+    rdfs:comment "No directional override is in force, so character types are not reset by an override."@en .
+
+uax9:overrideRightToLeft a uax9:DirectionalOverrideStatus , gufo:AbstractIndividual ;
+    rdfs:label "right-to-left override"@en ;
+    rdfs:comment "An override that resets following character types to the right-to-left strong type."@en .
+
+uax9:overrideLeftToRight a uax9:DirectionalOverrideStatus , gufo:AbstractIndividual ;
+    rdfs:label "left-to-right override"@en ;
+    rdfs:comment "An override that resets following character types to the left-to-right strong type."@en .
