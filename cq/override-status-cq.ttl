@@ -1,0 +1,31 @@
+@prefix uax9: <https://hiltonroscoe.com/ns/gufo/uax9#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax9#override-status-cq> a owl:Ontology ;
+    dc:title "gUFO-Unicode Bidirectional Algorithm override-status questions"@en ;
+    rdfs:comment "Positive: the three directional override states. Negative: a fourth state, different from those three, makes the ontology inconsistent."@en .
+
+<https://hiltonroscoe.com/ns/gufo/uax9#cq-three-override-states> a cq:Question ;
+    cq:id "three-override-states" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 3 ;
+    rdfs:comment "BD6 and Table 2 name three override states."@en ;
+    cq:sparql """
+        PREFIX uax9: <https://hiltonroscoe.com/ns/gufo/uax9#>
+        SELECT ?status WHERE {
+            VALUES ?status { uax9:overrideNeutral uax9:overrideRightToLeft uax9:overrideLeftToRight }
+            ?status a uax9:DirectionalOverrideStatus .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax9#cq-fourth-override-state> a cq:Question ;
+    cq:id "fourth-override-state" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    rdfs:comment "A fourth override state is inconsistent."@en ;
+    cq:probe """@prefix uax9: <https://hiltonroscoe.com/ns/gufo/uax9#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\nuax9:notAnOverrideStatus a uax9:DirectionalOverrideStatus ;\n    owl:differentFrom uax9:overrideNeutral, uax9:overrideRightToLeft, uax9:overrideLeftToRight .""" .

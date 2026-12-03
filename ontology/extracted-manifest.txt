@@ -1,0 +1,71 @@
+FILE references/tr9-52.html
+SECTIONS
+unicode-standard-annex-9		Unicode® Standard Annex #9
+unicode-bidirectional-algorithm		Unicode Bidirectional Algorithm
+summary	unicode-bidirectional-algorithm	Summary
+status	unicode-bidirectional-algorithm	Status
+contents	unicode-bidirectional-algorithm	 Contents 
+1-introduction	unicode-bidirectional-algorithm	1  Introduction   
+2-directional-formatting-characters	unicode-bidirectional-algorithm	2  Directional Formatting Characters   
+2-1-explicit-directional-embeddings	2-directional-formatting-characters	2.1  Explicit Directional Embeddings   
+2-2-explicit-directional-overrides	2-directional-formatting-characters	2.2  Explicit Directional Overrides 
+2-3-terminating-explicit-directional-embeddings-and-overrides	2-directional-formatting-characters	2.3  Terminating Explicit Directional       Embeddings and Overrides   
+2-4-explicit-directional-isolates	2-directional-formatting-characters	2.4  Explicit Directional Isolates 
+2-5-terminating-explicit-directional-isolates	2-directional-formatting-characters	2.5  Terminating Explicit Directional Isolates 
+2-6-implicit-directional-marks	2-directional-formatting-characters	2.6  Implicit Directional Marks 
+2-7-markup-and-formatting-characters	2-directional-formatting-characters	2.7  Markup and Formatting Characters 
+3-basic-display-algorithm	unicode-bidirectional-algorithm	3  Basic Display Algorithm 
+3-1-definitions	3-basic-display-algorithm	3.1  Definitions 
+3-1-1-basics	3-basic-display-algorithm	3.1.1  Basics 
+example	3-1-1-basics	Example
+3-1-2-matching-explicit-directional-formatting-characters	3-basic-display-algorithm	3.1.2  Matching Explicit Directional Formatting Characters 
+example-1	3-1-2-matching-explicit-directional-formatting-characters	Example 1
+example-2	3-1-2-matching-explicit-directional-formatting-characters	Example 2
+example-3	3-1-2-matching-explicit-directional-formatting-characters	Example 3
+3-1-3-paired-brackets	3-basic-display-algorithm	3.1.3  Paired Brackets 
+examples-of-bracket-pairs	3-1-3-paired-brackets	Examples of bracket pairs
+3-1-4-additional-abbreviations	3-basic-display-algorithm	3.1.4  Additional Abbreviations 
+3-2-bidirectional-character-types	3-basic-display-algorithm	3.2  Bidirectional Character Types 
+3-3-resolving-embedding-levels	3-basic-display-algorithm	3.3  Resolving Embedding Levels 
+3-3-1-the-paragraph-level	3-basic-display-algorithm	3.3.1  The Paragraph Level 
+3-3-2-explicit-levels-and-directions	3-basic-display-algorithm	3.3.2  Explicit Levels and Directions 
+explicit-embeddings	3-3-2-explicit-levels-and-directions	Explicit Embeddings
+explicit-overrides	3-3-2-explicit-levels-and-directions	Explicit Overrides
+isolates	3-3-2-explicit-levels-and-directions	Isolates
+non-formatting-characters	3-3-2-explicit-levels-and-directions	Non-formatting characters
+terminating-isolates	3-3-2-explicit-levels-and-directions	Terminating Isolates
+terminating-embeddings-and-overrides	3-3-2-explicit-levels-and-directions	Terminating Embeddings and Overrides
+end-of-paragraph	3-3-2-explicit-levels-and-directions	End of Paragraph
+3-3-3-preparations-for-implicit-processing	3-basic-display-algorithm	3.3.3  Preparations for Implicit Processing 
+3-3-4-resolving-weak-types	3-basic-display-algorithm	3.3.4  Resolving Weak Types 
+3-3-5-resolving-neutral-and-isolate-formatting-types	3-basic-display-algorithm	3.3.5    Resolving Neutral and Isolate Formatting Types 
+3-3-6-resolving-implicit-levels	3-basic-display-algorithm	3.3.6  Resolving Implicit Levels 
+3-4-reordering-resolved-levels	3-basic-display-algorithm	3.4  Reordering Resolved Levels 
+3-5-shaping	3-basic-display-algorithm	3.5  Shaping 
+3-5-1-shaping-and-line-breaking	3-basic-display-algorithm	3.5.1    Shaping and Line Breaking 
+4-bidirectional-conformance	unicode-bidirectional-algorithm	4  Bidirectional Conformance   
+4-1-boundary-neutrals	4-bidirectional-conformance	4.1  Boundary Neutrals 
+4-2-explicit-formatting-characters	4-bidirectional-conformance	4.2  Explicit Formatting Characters   
+4-3-higher-level-protocols	4-bidirectional-conformance	4.3  Higher-Level Protocols 
+4-3-1-hl4-example-1-for-xml	4-bidirectional-conformance	4.3.1  HL4 Example 1 for XML 
+4-3-2-hl4-example-2-for-program-text	4-bidirectional-conformance	4.3.2  HL4 Example 2 for Program Text 
+4-3-3-hl4-example-3-for-urls	4-bidirectional-conformance	4.3.3  HL4 Example 3 for URLs 
+4-4-bidirectional-conformance-testing	4-bidirectional-conformance	4.4  Bidirectional Conformance  Testing 
+5-implementation-notes	unicode-bidirectional-algorithm	5  Implementation Notes 
+5-1-reference-code	5-implementation-notes	5.1  Reference Code 
+5-2-retaining-bns-and-explicit-formatting-characters	5-implementation-notes	5.2  Retaining     BNs and Explicit Formatting Characters   
+6-usage	unicode-bidirectional-algorithm	6  Usage 
+6-1-joiners	6-usage	6.1  Joiners 
+6-2-vertical-text	6-usage	6.2  Vertical Text   
+6-3-formatting	6-usage	6.3  Formatting 
+6-4-separating-punctuation-marks	6-usage	6.4  Separating Punctuation Marks 
+6-5-conversion-to-plain-text	6-usage	6.5  Conversion to Plain Text 
+7-mirroring	unicode-bidirectional-algorithm	7  Mirroring 
+migration-issues	unicode-bidirectional-algorithm	 Migration Issues   
+section-reorganization	migration-issues	 Section Reorganization 
+acknowledgments	unicode-bidirectional-algorithm	 Acknowledgments 
+references	unicode-bidirectional-algorithm	 References 
+modifications	unicode-bidirectional-algorithm	 Modifications 
+revision-52	modifications	Revision 52
+PRODUCTIONS
+PROVISIONS

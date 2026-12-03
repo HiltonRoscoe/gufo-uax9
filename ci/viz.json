@@ -1,0 +1,10 @@
+{
+  "title": "Unicode Bidirectional Algorithm",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "bidirectional-types": "bidirectional-types.ttl",
+    "override-status": "override-status.ttl",
+    "rules": "rules.ttl",
+    "higher-level-protocols": "higher-level-protocols.ttl"
+  }
+}

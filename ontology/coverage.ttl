@@ -1,0 +1,54 @@
+@prefix uax9: <https://hiltonroscoe.com/ns/gufo/uax9#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+
+<https://hiltonroscoe.com/ns/gufo/uax9#coverage> a owl:Ontology ;
+    dc:title "gUFO-Unicode Bidirectional Algorithm clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+
+uax9:Coverage-3-2-bidirectional-character-types a cov:ClauseCoverage ;
+    cov:clauseNumber "3-2-bidirectional-character-types" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax9:BidirectionalCharacterType .
+
+
+uax9:Coverage-3-1-1-basics a cov:ClauseCoverage ;
+    cov:clauseNumber "3-1-1-basics" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax9:DirectionalOverrideStatus .
+
+
+uax9:Coverage-3-3-resolving-embedding-levels a cov:ClauseCoverage ;
+    cov:clauseNumber "3-3-resolving-embedding-levels" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax9:ResolvingRule .
+
+
+uax9:Coverage-3-4-reordering-resolved-levels a cov:ClauseCoverage ;
+    cov:clauseNumber "3-4-reordering-resolved-levels" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax9:ReorderingRule .
+
+
+uax9:Coverage-3-1-2-matching-explicit-directional-formatting-characters a cov:ClauseCoverage ;
+    cov:clauseNumber "3-1-2-matching-explicit-directional-formatting-characters" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "BD9 and BD11 match an initiator to its terminator by counting initiators and terminators while scanning one paragraph in order. OWL 2 DL cannot state that ordered counter scan." .
+
+
+uax9:Coverage-3-1-3-paired-brackets a cov:ClauseCoverage ;
+    cov:clauseNumber "3-1-3-paired-brackets" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "BD14 through BD16 identify bracket pairs from Bidi_Paired_Bracket and Bidi_Paired_Bracket_Type in the Unicode character database, using a bounded stack scan inside one isolating run sequence. OWL 2 DL cannot state that scan, and this ontology does not copy the bracket table." .
+
+
+uax9:Coverage-4-3-higher-level-protocols a cov:ClauseCoverage ;
+    cov:clauseNumber "4-3-higher-level-protocols" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax9:HigherLevelProtocol .

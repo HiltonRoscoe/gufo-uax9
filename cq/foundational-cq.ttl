@@ -1,0 +1,49 @@
+@prefix uax9: <https://hiltonroscoe.com/ns/gufo/uax9#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The gate executes this file. A negative is cq:form inconsistency or disjoint.
+# A negative entailment, including an expected count of 0, fails the gate.
+<https://hiltonroscoe.com/ns/gufo/uax9#foundational-cq> a owl:Ontology ;
+    dc:title "gUFO-Unicode Bidirectional Algorithm Phase 1 competency questions"@en ;
+    rdfs:comment "Phase 1 asks that the spine imports gUFO and markup, and that the pinned annex is the host specification. The absence of a domain class is a check of the spine files. A later negative is an inconsistency probe."@en .
+
+<https://hiltonroscoe.com/ns/gufo/uax9#cq-imports-gufo> a cq:Question ;
+    cq:id "imports-gufo" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    rdfs:comment "The spine imports gUFO."@en ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/uax9#> owl:imports <http://purl.org/nemo/gufo#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax9#cq-imports-markup> a cq:Question ;
+    cq:id "imports-markup" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    rdfs:comment "The spine imports markup."@en ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/uax9#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax9#cq-annex-is-host-specification> a cq:Question ;
+    cq:id "annex-is-host-specification" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    rdfs:comment "The pinned annex is a normative publication in the host role."@en ;
+    cq:sparql """
+        PREFIX uax9: <https://hiltonroscoe.com/ns/gufo/uax9#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK {
+            uax9:annex9 a markup:NormativePublication .
+            uax9:annex9 a markup:HostSpecification .
+        }
+        """ .

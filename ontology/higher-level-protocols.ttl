@@ -1,0 +1,75 @@
+@prefix uax9: <https://hiltonroscoe.com/ns/gufo/uax9#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+# Reference rows, before any axiom.
+# markup and gUFO are imported through the spine. No other ontology is imported.
+# The Unicode Standard, UAX #41 revision 38, and the Unicode Character Database
+# are T4 citations. Not an import. No character class is declared here.
+# UAX #14, UAX #31, UTS #55, UTR #36, HTML5, CSS writing modes, and RFC 5893
+# are mentioned and are not incorporated.
+
+<https://hiltonroscoe.com/ns/gufo/uax9#higher-level-protocols> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uax9#> ,
+                <https://hiltonroscoe.com/ns/gufo/uax9#bidirectional-types> ,
+                <https://hiltonroscoe.com/ns/gufo/uax9#override-status> ,
+                <https://hiltonroscoe.com/ns/gufo/uax9#rules> ;
+    dc:title "gUFO-Unicode Bidirectional Algorithm higher-level protocols"@en ;
+    rdfs:comment "Phase 5. The six permissible higher-level protocols. The four inventories are pairwise disjoint."@en .
+
+cov:clauseNumber a owl:AnnotationProperty .
+skos:definition a owl:AnnotationProperty .
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+# UAX9-C2: these six are the only permissible higher-level protocols.
+# Applying a protocol would be an event. This class is not that event.
+uax9:HigherLevelProtocol a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "higher-level protocol"@en ;
+    skos:definition "An abstract individual that names one higher-level protocol this revision permits."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. This revision permits HL1 through HL6 and no seventh. The set is closed."@en ;
+    cov:clauseNumber "4-3-higher-level-protocols" .
+
+uax9:HigherLevelProtocol owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax9:hl1 uax9:hl2 uax9:hl3 uax9:hl4 uax9:hl5 uax9:hl6 )
+    ] .
+
+[] a owl:AllDifferent ;
+    owl:members ( uax9:hl1 uax9:hl2 uax9:hl3 uax9:hl4 uax9:hl5 uax9:hl6 ) .
+
+# The four inventories are different individuals. A type is not a protocol.
+[] a owl:AllDisjointClasses ;
+    owl:members (
+        uax9:BidirectionalCharacterType
+        uax9:DirectionalOverrideStatus
+        uax9:BidirectionalRule
+        uax9:HigherLevelProtocol
+    ) .
+
+uax9:hl1 a uax9:HigherLevelProtocol , gufo:AbstractIndividual ;
+    rdfs:label "HL1"@en ;
+    rdfs:comment "Sets the paragraph embedding level by a higher-level decision, and does not raise the maximum explicit depth."@en .
+
+uax9:hl2 a uax9:HigherLevelProtocol , gufo:AbstractIndividual ;
+    rdfs:label "HL2"@en ;
+    rdfs:comment "Sets a European number and an Arabic number by a higher-level decision instead of by the weak-type rule that follows an Arabic letter."@en .
+
+uax9:hl3 a uax9:HigherLevelProtocol , gufo:AbstractIndividual ;
+    rdfs:label "HL3"@en ;
+    rdfs:comment "Imposes an embedding, an isolate, or an override on a structured segment, with the same effect as the matching explicit formatting characters."@en .
+
+uax9:hl4 a uax9:HigherLevelProtocol , gufo:AbstractIndividual ;
+    rdfs:label "HL4"@en ;
+    rdfs:comment "Applies the algorithm separately to one or more structured segments."@en .
+
+uax9:hl5 a uax9:HigherLevelProtocol , gufo:AbstractIndividual ;
+    rdfs:label "HL5"@en ;
+    rdfs:comment "Supplies an artificial preceding or following character type so a fragment keeps the direction it had in a larger text."@en .
+
+uax9:hl6 a uax9:HigherLevelProtocol , gufo:AbstractIndividual ;
+    rdfs:label "HL6"@en ;
+    rdfs:comment "Depicts additional characters by a mirrored glyph in a specialized context, beyond the characters that carry the mirrored property."@en .

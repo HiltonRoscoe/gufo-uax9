@@ -1,0 +1,143 @@
+@prefix uax9: <https://hiltonroscoe.com/ns/gufo/uax9#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax9#bidirectional-types-cq> a owl:Ontology ;
+    dc:title "gUFO-Unicode Bidirectional Algorithm character-type questions"@en ;
+    rdfs:comment "Positive: the twenty-three type names are bidirectional character types and abstract individuals, in the four categories. Negative: a twenty-fourth type, different from those twenty-three, makes the ontology inconsistent. A strong type asserted as a weak type does the same."@en .
+
+<https://hiltonroscoe.com/ns/gufo/uax9#cq-twenty-three-types> a cq:Question ;
+    cq:id "twenty-three-bidirectional-types" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 23 ;
+    rdfs:comment "Table 4 names twenty-three bidirectional character types."@en ;
+    cq:sparql """
+        PREFIX uax9: <https://hiltonroscoe.com/ns/gufo/uax9#>
+        SELECT ?type WHERE {
+            VALUES ?type { uax9:l uax9:r uax9:al uax9:en uax9:es uax9:et uax9:an uax9:cs uax9:nsm uax9:bn uax9:b uax9:s uax9:ws uax9:on uax9:lre uax9:lro uax9:rle uax9:rlo uax9:pdf uax9:lri uax9:rli uax9:fsi uax9:pdi }
+            ?type a uax9:BidirectionalCharacterType .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax9#cq-types-are-abstract> a cq:Question ;
+    cq:id "types-are-abstract-individuals" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    rdfs:comment "Each type name is an abstract individual."@en ;
+    cq:sparql """
+        PREFIX uax9: <https://hiltonroscoe.com/ns/gufo/uax9#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK {
+            uax9:l a gufo:AbstractIndividual . uax9:r a gufo:AbstractIndividual . uax9:al a gufo:AbstractIndividual . uax9:en a gufo:AbstractIndividual . uax9:es a gufo:AbstractIndividual . uax9:et a gufo:AbstractIndividual . uax9:an a gufo:AbstractIndividual . uax9:cs a gufo:AbstractIndividual . uax9:nsm a gufo:AbstractIndividual . uax9:bn a gufo:AbstractIndividual . uax9:b a gufo:AbstractIndividual . uax9:s a gufo:AbstractIndividual . uax9:ws a gufo:AbstractIndividual . uax9:on a gufo:AbstractIndividual . uax9:lre a gufo:AbstractIndividual . uax9:lro a gufo:AbstractIndividual . uax9:rle a gufo:AbstractIndividual . uax9:rlo a gufo:AbstractIndividual . uax9:pdf a gufo:AbstractIndividual . uax9:lri a gufo:AbstractIndividual . uax9:rli a gufo:AbstractIndividual . uax9:fsi a gufo:AbstractIndividual . uax9:pdi a gufo:AbstractIndividual .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax9#cq-strong-types> a cq:Question ;
+    cq:id "three-strong-types" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 3 ;
+    rdfs:comment "The strong category is L, R, and AL."@en ;
+    cq:sparql """
+        PREFIX uax9: <https://hiltonroscoe.com/ns/gufo/uax9#>
+        SELECT ?type WHERE {
+            VALUES ?type { uax9:l uax9:r uax9:al }
+            ?type a uax9:StrongType .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax9#cq-weak-types> a cq:Question ;
+    cq:id "seven-weak-types" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 7 ;
+    rdfs:comment "The weak category is EN, ES, ET, AN, CS, NSM, and BN."@en ;
+    cq:sparql """
+        PREFIX uax9: <https://hiltonroscoe.com/ns/gufo/uax9#>
+        SELECT ?type WHERE {
+            VALUES ?type { uax9:en uax9:es uax9:et uax9:an uax9:cs uax9:nsm uax9:bn }
+            ?type a uax9:WeakType .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax9#cq-neutral-types> a cq:Question ;
+    cq:id "four-neutral-types" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 4 ;
+    rdfs:comment "The neutral category is B, S, WS, and ON."@en ;
+    cq:sparql """
+        PREFIX uax9: <https://hiltonroscoe.com/ns/gufo/uax9#>
+        SELECT ?type WHERE {
+            VALUES ?type { uax9:b uax9:s uax9:ws uax9:on }
+            ?type a uax9:NeutralType .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax9#cq-explicit-types> a cq:Question ;
+    cq:id "nine-explicit-formatting-types" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 9 ;
+    rdfs:comment "The explicit formatting category holds the nine formatting types."@en ;
+    cq:sparql """
+        PREFIX uax9: <https://hiltonroscoe.com/ns/gufo/uax9#>
+        SELECT ?type WHERE {
+            VALUES ?type { uax9:lre uax9:lro uax9:rle uax9:rlo uax9:pdf uax9:lri uax9:rli uax9:fsi uax9:pdi }
+            ?type a uax9:ExplicitFormattingType .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax9#cq-isolate-initiators> a cq:Question ;
+    cq:id "three-isolate-initiators" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 3 ;
+    rdfs:comment "LRI, RLI, and FSI open an isolate."@en ;
+    cq:sparql """
+        PREFIX uax9: <https://hiltonroscoe.com/ns/gufo/uax9#>
+        SELECT ?type WHERE {
+            VALUES ?type { uax9:lri uax9:rli uax9:fsi }
+            ?type a uax9:IsolateInitiatorType .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax9#cq-embedding-initiators> a cq:Question ;
+    cq:id "four-embedding-initiators" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 4 ;
+    rdfs:comment "LRE, RLE, LRO, and RLO open an embedding or an override."@en ;
+    cq:sparql """
+        PREFIX uax9: <https://hiltonroscoe.com/ns/gufo/uax9#>
+        SELECT ?type WHERE {
+            VALUES ?type { uax9:lre uax9:rle uax9:lro uax9:rlo }
+            ?type a uax9:EmbeddingInitiatorType .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax9#cq-twenty-fourth-type> a cq:Question ;
+    cq:id "twenty-fourth-bidirectional-type" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    rdfs:comment "A type name outside the twenty-three is inconsistent."@en ;
+    cq:probe """@prefix uax9: <https://hiltonroscoe.com/ns/gufo/uax9#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\nuax9:notABidirectionalType a uax9:BidirectionalCharacterType ;\n    owl:differentFrom uax9:l, uax9:r, uax9:al, uax9:en, uax9:es, uax9:et, uax9:an, uax9:cs, uax9:nsm, uax9:bn, uax9:b, uax9:s, uax9:ws, uax9:on, uax9:lre, uax9:lro, uax9:rle, uax9:rlo, uax9:pdf, uax9:lri, uax9:rli, uax9:fsi, uax9:pdi .""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax9#cq-strong-is-not-weak> a cq:Question ;
+    cq:id "strong-type-is-not-weak" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    rdfs:comment "L is not a weak type."@en ;
+    cq:probe """@prefix uax9: <https://hiltonroscoe.com/ns/gufo/uax9#> .\nuax9:l a uax9:WeakType .""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax9#cq-pdf-is-not-an-isolate-initiator> a cq:Question ;
+    cq:id "pdf-is-not-an-isolate-initiator" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    rdfs:comment "PDF does not open an isolate."@en ;
+    cq:probe """@prefix uax9: <https://hiltonroscoe.com/ns/gufo/uax9#> .\nuax9:pdf a uax9:IsolateInitiatorType .""" .

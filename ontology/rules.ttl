@@ -1,0 +1,270 @@
+@prefix uax9: <https://hiltonroscoe.com/ns/gufo/uax9#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any axiom.
+# markup and gUFO are imported through the spine. No other ontology is imported.
+# The Unicode Standard, UAX #41 revision 38, and the Unicode Character Database
+# are T4 citations. Not an import. No character class is declared here.
+# UAX #14, UAX #31, UTS #55, UTR #36, HTML5, CSS writing modes, and RFC 5893
+# are mentioned and are not incorporated.
+
+
+<https://hiltonroscoe.com/ns/gufo/uax9#rules> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uax9#> ;
+    dc:title "gUFO-Unicode Bidirectional Algorithm rules"@en ;
+    rdfs:comment "Phase 4. The named resolving and reordering rules. The ontology names each rule and does not compute the rewrite."@en .
+
+cov:clauseNumber a owl:AnnotationProperty .
+skos:definition a owl:AnnotationProperty .
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+# A rule name is not an event. Carrying the rule out on a paragraph would be an event,
+# and this module does not declare that event.
+uax9:BidirectionalRule a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "bidirectional rule"@en ;
+    skos:definition "An abstract individual that names one rule of the bidirectional algorithm in this revision."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. This revision names thirty-three rules and no thirty-fourth. The set is closed."@en .
+
+uax9:BidirectionalRule owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax9:p1 uax9:p2 uax9:p3 uax9:x1 uax9:x2 uax9:x3 uax9:x4 uax9:x5 uax9:x5a uax9:x5b uax9:x5c uax9:x6 uax9:x6a uax9:x7 uax9:x8 uax9:x9 uax9:x10 uax9:w1 uax9:w2 uax9:w3 uax9:w4 uax9:w5 uax9:w6 uax9:w7 uax9:n0 uax9:n1 uax9:n2 uax9:i1 uax9:i2 uax9:l1 uax9:l2 uax9:l3 uax9:l4 )
+    ] .
+
+[] a owl:AllDifferent ;
+    owl:members ( uax9:p1 uax9:p2 uax9:p3 uax9:x1 uax9:x2 uax9:x3 uax9:x4 uax9:x5 uax9:x5a uax9:x5b uax9:x5c uax9:x6 uax9:x6a uax9:x7 uax9:x8 uax9:x9 uax9:x10 uax9:w1 uax9:w2 uax9:w3 uax9:w4 uax9:w5 uax9:w6 uax9:w7 uax9:n0 uax9:n1 uax9:n2 uax9:i1 uax9:i2 uax9:l1 uax9:l2 uax9:l3 uax9:l4 ) .
+
+uax9:ResolvingRule a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax9:BidirectionalRule ;
+    rdfs:label "resolving rule"@en ;
+    skos:definition "A named rule that resolves embedding levels before a line is reordered."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The paragraph, explicit, weak, neutral, and implicit rules are this class. No owner axiom of a bidirectional rule is false of this subclass."@en ;
+    cov:clauseNumber "3-3-resolving-embedding-levels" .
+
+uax9:ResolvingRule owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax9:p1 uax9:p2 uax9:p3 uax9:x1 uax9:x2 uax9:x3 uax9:x4 uax9:x5 uax9:x5a uax9:x5b uax9:x5c uax9:x6 uax9:x6a uax9:x7 uax9:x8 uax9:x9 uax9:x10 uax9:w1 uax9:w2 uax9:w3 uax9:w4 uax9:w5 uax9:w6 uax9:w7 uax9:n0 uax9:n1 uax9:n2 uax9:i1 uax9:i2 )
+    ] .
+
+
+uax9:ParagraphLevelRule a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax9:ResolvingRule ;
+    rdfs:label "paragraph-level rule"@en ;
+    skos:definition "A resolving rule that divides paragraphs or sets the paragraph embedding level."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    cov:clauseNumber "3-3-resolving-embedding-levels" .
+
+uax9:ParagraphLevelRule owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax9:p1 uax9:p2 uax9:p3 )
+    ] .
+
+
+uax9:ExplicitLevelRule a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax9:ResolvingRule ;
+    rdfs:label "explicit-level rule"@en ;
+    skos:definition "A resolving rule that applies an explicit embedding, override, or isolate."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    cov:clauseNumber "3-3-resolving-embedding-levels" .
+
+uax9:ExplicitLevelRule owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax9:x1 uax9:x2 uax9:x3 uax9:x4 uax9:x5 uax9:x5a uax9:x5b uax9:x5c uax9:x6 uax9:x6a uax9:x7 uax9:x8 uax9:x9 uax9:x10 )
+    ] .
+
+
+uax9:WeakResolutionRule a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax9:ResolvingRule ;
+    rdfs:label "weak-resolution rule"@en ;
+    skos:definition "A resolving rule that adjusts a weak character type."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    cov:clauseNumber "3-3-resolving-embedding-levels" .
+
+uax9:WeakResolutionRule owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax9:w1 uax9:w2 uax9:w3 uax9:w4 uax9:w5 uax9:w6 uax9:w7 )
+    ] .
+
+
+uax9:NeutralResolutionRule a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax9:ResolvingRule ;
+    rdfs:label "neutral-resolution rule"@en ;
+    skos:definition "A resolving rule that assigns a direction to a neutral or to an isolate formatting type."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    cov:clauseNumber "3-3-resolving-embedding-levels" .
+
+uax9:NeutralResolutionRule owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax9:n0 uax9:n1 uax9:n2 )
+    ] .
+
+
+uax9:ImplicitLevelRule a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax9:ResolvingRule ;
+    rdfs:label "implicit-level rule"@en ;
+    skos:definition "A resolving rule that raises an embedding level from a resolved character type."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    cov:clauseNumber "3-3-resolving-embedding-levels" .
+
+uax9:ImplicitLevelRule owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax9:i1 uax9:i2 )
+    ] .
+
+
+uax9:ReorderingRule a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax9:BidirectionalRule ;
+    rdfs:label "reordering rule"@en ;
+    skos:definition "A reordering rule that arranges a line after embedding levels are resolved."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. L1 through L4 are this class. The class is not a resolving rule."@en ;
+    cov:clauseNumber "3-4-reordering-resolved-levels" .
+
+uax9:ReorderingRule owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax9:l1 uax9:l2 uax9:l3 uax9:l4 )
+    ] .
+
+uax9:ResolvingRule owl:disjointWith uax9:ReorderingRule .
+
+uax9:ParagraphLevelRule owl:disjointWith uax9:ExplicitLevelRule , uax9:WeakResolutionRule , uax9:NeutralResolutionRule , uax9:ImplicitLevelRule .
+uax9:ExplicitLevelRule owl:disjointWith uax9:WeakResolutionRule , uax9:NeutralResolutionRule , uax9:ImplicitLevelRule .
+uax9:WeakResolutionRule owl:disjointWith uax9:NeutralResolutionRule , uax9:ImplicitLevelRule .
+uax9:NeutralResolutionRule owl:disjointWith uax9:ImplicitLevelRule .
+
+uax9:p1 a uax9:ParagraphLevelRule , gufo:AbstractIndividual ;
+    rdfs:label "P1"@en ;
+    rdfs:comment "Decides the paragraph breaks, and keeps a paragraph separator with the preceding paragraph."@en .
+
+uax9:p2 a uax9:ParagraphLevelRule , gufo:AbstractIndividual ;
+    rdfs:label "P2"@en ;
+    rdfs:comment "Decides which strong character, if any, sets the paragraph level, skipping an isolate."@en .
+
+uax9:p3 a uax9:ParagraphLevelRule , gufo:AbstractIndividual ;
+    rdfs:label "P3"@en ;
+    rdfs:comment "Decides the paragraph embedding level from that strong character, or as zero when none is found."@en .
+
+uax9:x1 a uax9:ExplicitLevelRule , gufo:AbstractIndividual ;
+    rdfs:label "X1"@en ;
+    rdfs:comment "Decides the directional status at the start of a paragraph."@en .
+
+uax9:x2 a uax9:ExplicitLevelRule , gufo:AbstractIndividual ;
+    rdfs:label "X2"@en ;
+    rdfs:comment "Decides the effect of a right-to-left embedding."@en .
+
+uax9:x3 a uax9:ExplicitLevelRule , gufo:AbstractIndividual ;
+    rdfs:label "X3"@en ;
+    rdfs:comment "Decides the effect of a left-to-right embedding."@en .
+
+uax9:x4 a uax9:ExplicitLevelRule , gufo:AbstractIndividual ;
+    rdfs:label "X4"@en ;
+    rdfs:comment "Decides the effect of a right-to-left override."@en .
+
+uax9:x5 a uax9:ExplicitLevelRule , gufo:AbstractIndividual ;
+    rdfs:label "X5"@en ;
+    rdfs:comment "Decides the effect of a left-to-right override."@en .
+
+uax9:x5a a uax9:ExplicitLevelRule , gufo:AbstractIndividual ;
+    rdfs:label "X5a"@en ;
+    rdfs:comment "Decides the effect of a right-to-left isolate."@en .
+
+uax9:x5b a uax9:ExplicitLevelRule , gufo:AbstractIndividual ;
+    rdfs:label "X5b"@en ;
+    rdfs:comment "Decides the effect of a left-to-right isolate."@en .
+
+uax9:x5c a uax9:ExplicitLevelRule , gufo:AbstractIndividual ;
+    rdfs:label "X5c"@en ;
+    rdfs:comment "Decides the direction of a first-strong isolate from the text inside it."@en .
+
+uax9:x6 a uax9:ExplicitLevelRule , gufo:AbstractIndividual ;
+    rdfs:label "X6"@en ;
+    rdfs:comment "Decides the level and override of a character that is not a formatting control of this algorithm."@en .
+
+uax9:x6a a uax9:ExplicitLevelRule , gufo:AbstractIndividual ;
+    rdfs:label "X6a"@en ;
+    rdfs:comment "Decides the effect of a pop-directional-isolate."@en .
+
+uax9:x7 a uax9:ExplicitLevelRule , gufo:AbstractIndividual ;
+    rdfs:label "X7"@en ;
+    rdfs:comment "Decides the effect of a pop-directional-formatting."@en .
+
+uax9:x8 a uax9:ExplicitLevelRule , gufo:AbstractIndividual ;
+    rdfs:label "X8"@en ;
+    rdfs:comment "Decides that explicit embeddings, overrides, and isolates end at the paragraph boundary."@en .
+
+uax9:x9 a uax9:ExplicitLevelRule , gufo:AbstractIndividual ;
+    rdfs:label "X9"@en ;
+    rdfs:comment "Decides which explicit formatting characters and boundary neutrals drop out of later rules."@en .
+
+uax9:x10 a uax9:ExplicitLevelRule , gufo:AbstractIndividual ;
+    rdfs:label "X10"@en ;
+    rdfs:comment "Decides the isolating run sequences on which the later resolving rules operate."@en .
+
+uax9:w1 a uax9:WeakResolutionRule , gufo:AbstractIndividual ;
+    rdfs:label "W1"@en ;
+    rdfs:comment "Decides the type of a nonspacing mark from the character that precedes it."@en .
+
+uax9:w2 a uax9:WeakResolutionRule , gufo:AbstractIndividual ;
+    rdfs:label "W2"@en ;
+    rdfs:comment "Decides when a European number becomes an Arabic number after an Arabic letter."@en .
+
+uax9:w3 a uax9:WeakResolutionRule , gufo:AbstractIndividual ;
+    rdfs:label "W3"@en ;
+    rdfs:comment "Decides that an Arabic letter is treated as right-to-left for the later rules."@en .
+
+uax9:w4 a uax9:WeakResolutionRule , gufo:AbstractIndividual ;
+    rdfs:label "W4"@en ;
+    rdfs:comment "Decides when a separator between two numbers of one kind takes that kind."@en .
+
+uax9:w5 a uax9:WeakResolutionRule , gufo:AbstractIndividual ;
+    rdfs:label "W5"@en ;
+    rdfs:comment "Decides when European terminators beside European numbers become European numbers."@en .
+
+uax9:w6 a uax9:WeakResolutionRule , gufo:AbstractIndividual ;
+    rdfs:label "W6"@en ;
+    rdfs:comment "Decides that separators and terminators still unresolved become other neutrals."@en .
+
+uax9:w7 a uax9:WeakResolutionRule , gufo:AbstractIndividual ;
+    rdfs:label "W7"@en ;
+    rdfs:comment "Decides when a European number becomes left-to-right after a left-to-right letter."@en .
+
+uax9:n0 a uax9:NeutralResolutionRule , gufo:AbstractIndividual ;
+    rdfs:label "N0"@en ;
+    rdfs:comment "Decides the type of a bracket pair inside one isolating run sequence."@en .
+
+uax9:n1 a uax9:NeutralResolutionRule , gufo:AbstractIndividual ;
+    rdfs:label "N1"@en ;
+    rdfs:comment "Decides the direction of a neutral sequence whose two sides have the same strong direction."@en .
+
+uax9:n2 a uax9:NeutralResolutionRule , gufo:AbstractIndividual ;
+    rdfs:label "N2"@en ;
+    rdfs:comment "Decides that a neutral still unresolved takes the embedding direction."@en .
+
+uax9:i1 a uax9:ImplicitLevelRule , gufo:AbstractIndividual ;
+    rdfs:label "I1"@en ;
+    rdfs:comment "Decides the level increase of right-to-left characters and of numbers on an even level."@en .
+
+uax9:i2 a uax9:ImplicitLevelRule , gufo:AbstractIndividual ;
+    rdfs:label "I2"@en ;
+    rdfs:comment "Decides the level increase of left-to-right characters and of numbers on an odd level."@en .
+
+uax9:l1 a uax9:ReorderingRule , gufo:AbstractIndividual ;
+    rdfs:label "L1"@en ;
+    rdfs:comment "Decides which characters on a line return to the paragraph embedding level."@en .
+
+uax9:l2 a uax9:ReorderingRule , gufo:AbstractIndividual ;
+    rdfs:label "L2"@en ;
+    rdfs:comment "Decides the reversal of contiguous runs from the highest level down through the lowest odd level."@en .
+
+uax9:l3 a uax9:ReorderingRule , gufo:AbstractIndividual ;
+    rdfs:label "L3"@en ;
+    rdfs:comment "Decides the display order of a combining mark on a right-to-left base."@en .
+
+uax9:l4 a uax9:ReorderingRule , gufo:AbstractIndividual ;
+    rdfs:label "L4"@en ;
+    rdfs:comment "Decides when a character with a resolved right-to-left direction uses a mirrored glyph."@en .
+

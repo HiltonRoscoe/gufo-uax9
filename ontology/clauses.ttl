@@ -1,0 +1,68 @@
+@prefix uax9: <https://hiltonroscoe.com/ns/gufo/uax9#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+
+<https://hiltonroscoe.com/ns/gufo/uax9#clauses> a owl:Ontology ;
+    dc:title "gUFO-Unicode Bidirectional Algorithm clause manifest"@en ;
+    rdfs:comment "Leaf-clause enumeration for the pinned UAX #9 revision 52. Numbers and headings only. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+
+uax9:Clause-3-2-bidirectional-character-types a cov:Clause ;
+    cov:clauseNumber "3-2-bidirectional-character-types" ;
+    cov:clauseTitle "3.2 Bidirectional Character Types" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+
+uax9:Clause-3-1-1-basics a cov:Clause ;
+    cov:clauseNumber "3-1-1-basics" ;
+    cov:clauseTitle "3.1.1 Basics" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" .
+
+
+uax9:Clause-3-3-resolving-embedding-levels a cov:Clause ;
+    cov:clauseNumber "3-3-resolving-embedding-levels" ;
+    cov:clauseTitle "3.3 Resolving Embedding Levels" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" .
+
+
+uax9:Clause-3-4-reordering-resolved-levels a cov:Clause ;
+    cov:clauseNumber "3-4-reordering-resolved-levels" ;
+    cov:clauseTitle "3.4 Reordering Resolved Levels" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" .
+
+
+uax9:Clause-3-1-2-matching-explicit-directional-formatting-characters a cov:Clause ;
+    cov:clauseNumber "3-1-2-matching-explicit-directional-formatting-characters" ;
+    cov:clauseTitle "3.1.2 Matching Explicit Directional Formatting Characters" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" .
+
+
+uax9:Clause-3-1-3-paired-brackets a cov:Clause ;
+    cov:clauseNumber "3-1-3-paired-brackets" ;
+    cov:clauseTitle "3.1.3 Paired Brackets" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" .
+
+
+uax9:Clause-4-3-higher-level-protocols a cov:Clause ;
+    cov:clauseNumber "4-3-higher-level-protocols" ;
+    cov:clauseTitle "4.3 Higher-Level Protocols" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" .

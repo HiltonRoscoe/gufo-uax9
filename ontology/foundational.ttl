@@ -1,0 +1,41 @@
+@prefix uax9: <https://hiltonroscoe.com/ns/gufo/uax9#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax9#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-Unicode Bidirectional Algorithm spine"@en ;
+    rdfs:comment """
+        Phase 1 spine. gUFO and markup are imported. No other ontology is imported.
+        No domain class is declared in this module.
+
+        Reference rows, before any axiom of a construct:
+        markup is the queue edge. Import https://hiltonroscoe.com/ns/gufo/markup#.
+        Publication, formal language, constraint, violation, amends, and alignsWith
+        stay in that ontology.
+        The pinned edition is UAX #9 revision 52, 2026-09-01, Unicode 18.0.0,
+        https://www.unicode.org/reports/tr9/tr9-52.html.
+        The undated latest URL is not this pin.
+        The Unicode Standard, Version 18.0.0, is T4: citation, not an import.
+        UAX #41 revision 38 is T4: citation, not an import. No ontology is imported.
+        The Unicode Character Database for Unicode 18.0.0 is T4: citation, not an import.
+        It is not a named shared owner. Character classes are not declared here.
+        UAX #14, UAX #31, UTS #55, UTR #36, HTML5, CSS writing modes, and RFC 5893
+        are mentioned and are not incorporated.
+        The type inventory, the three override states, the named rules, and the six
+        higher-level protocols are encoded in the later modules.
+        The initiator-matching scans and the bracket pairing table are recorded,
+        not axiomatized.
+        uax9:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+    """@en .
+
+uax9:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .

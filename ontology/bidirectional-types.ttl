@@ -1,0 +1,218 @@
+@prefix uax9: <https://hiltonroscoe.com/ns/gufo/uax9#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any axiom.
+# markup and gUFO are imported through the spine. No other ontology is imported.
+# The Unicode Standard, UAX #41 revision 38, and the Unicode Character Database
+# are T4 citations. Not an import. No character class is declared here.
+# UAX #14, UAX #31, UTS #55, UTR #36, HTML5, CSS writing modes, and RFC 5893
+# are mentioned and are not incorporated.
+
+<https://hiltonroscoe.com/ns/gufo/uax9#bidirectional-types> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uax9#> ;
+    dc:title "gUFO-Unicode Bidirectional Algorithm character types"@en ;
+    rdfs:comment "Phase 2. The bidirectional character types of this revision, and no character."@en .
+
+cov:clauseNumber a owl:AnnotationProperty .
+skos:definition a owl:AnnotationProperty .
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+# The twenty-three names are the type inventory. They are not characters.
+# No owner axiom is false of this class: no other ontology is imported for it.
+uax9:BidirectionalCharacterType a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "bidirectional character type"@en ;
+    skos:definition "An abstract individual that names one bidirectional character type of this revision."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Table 4 of this revision names twenty-three types and no twenty-fourth. The set is closed. A value assigned to a character stays in the character database."@en ;
+    cov:clauseNumber "3-2-bidirectional-character-types" .
+
+uax9:BidirectionalCharacterType owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax9:l uax9:r uax9:al uax9:en uax9:es uax9:et uax9:an uax9:cs uax9:nsm uax9:bn uax9:b uax9:s uax9:ws uax9:on uax9:lre uax9:lro uax9:rle uax9:rlo uax9:pdf uax9:lri uax9:rli uax9:fsi uax9:pdi )
+    ] .
+
+[] a owl:AllDifferent ;
+    owl:members ( uax9:l uax9:r uax9:al uax9:en uax9:es uax9:et uax9:an uax9:cs uax9:nsm uax9:bn uax9:b uax9:s uax9:ws uax9:on uax9:lre uax9:lro uax9:rle uax9:rlo uax9:pdf uax9:lri uax9:rli uax9:fsi uax9:pdi ) .
+
+
+uax9:StrongType a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax9:BidirectionalCharacterType ;
+    rdfs:label "strong bidirectional type"@en ;
+    skos:definition "A bidirectional character type whose category in this revision is strong."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Every instance is a bidirectional character type. The category adds no axiom that is false of that parent."@en ;
+    cov:clauseNumber "3-2-bidirectional-character-types" .
+
+uax9:StrongType owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax9:l uax9:r uax9:al )
+    ] .
+
+
+uax9:WeakType a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax9:BidirectionalCharacterType ;
+    rdfs:label "weak bidirectional type"@en ;
+    skos:definition "A bidirectional character type whose category in this revision is weak."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Every instance is a bidirectional character type. The category adds no axiom that is false of that parent."@en ;
+    cov:clauseNumber "3-2-bidirectional-character-types" .
+
+uax9:WeakType owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax9:en uax9:es uax9:et uax9:an uax9:cs uax9:nsm uax9:bn )
+    ] .
+
+
+uax9:NeutralType a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax9:BidirectionalCharacterType ;
+    rdfs:label "neutral bidirectional type"@en ;
+    skos:definition "A bidirectional character type whose category in this revision is neutral."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Every instance is a bidirectional character type. The category adds no axiom that is false of that parent."@en ;
+    cov:clauseNumber "3-2-bidirectional-character-types" .
+
+uax9:NeutralType owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax9:b uax9:s uax9:ws uax9:on )
+    ] .
+
+
+uax9:ExplicitFormattingType a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax9:BidirectionalCharacterType ;
+    rdfs:label "explicit formatting bidirectional type"@en ;
+    skos:definition "A bidirectional character type whose category in this revision is explicit formatting."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Every instance is a bidirectional character type. The category adds no axiom that is false of that parent."@en ;
+    cov:clauseNumber "3-2-bidirectional-character-types" .
+
+uax9:ExplicitFormattingType owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax9:lre uax9:lro uax9:rle uax9:rlo uax9:pdf uax9:lri uax9:rli uax9:fsi uax9:pdi )
+    ] .
+
+
+uax9:StrongType owl:disjointWith uax9:WeakType , uax9:NeutralType , uax9:ExplicitFormattingType .
+uax9:WeakType owl:disjointWith uax9:NeutralType , uax9:ExplicitFormattingType .
+uax9:NeutralType owl:disjointWith uax9:ExplicitFormattingType .
+
+# BD8 and BD10 name subsets of the explicit formatting types. The matching scans
+# are recorded, not axiomatized.
+uax9:IsolateInitiatorType a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax9:ExplicitFormattingType ;
+    rdfs:label "isolate initiator type"@en ;
+    skos:definition "An explicit formatting type that opens an isolate."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The three opener types are LRI, RLI, and FSI. No owner axiom of the explicit formatting type is false of this subset."@en ;
+    cov:clauseNumber "3-2-bidirectional-character-types" .
+
+uax9:IsolateInitiatorType owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax9:lri uax9:rli uax9:fsi )
+    ] .
+
+uax9:EmbeddingInitiatorType a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax9:ExplicitFormattingType ;
+    rdfs:label "embedding initiator type"@en ;
+    skos:definition "An explicit formatting type that opens an embedding or an override."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The four opener types are LRE, RLE, LRO, and RLO. The pop-directional-formatting type is not an opener."@en ;
+    cov:clauseNumber "3-2-bidirectional-character-types" .
+
+uax9:EmbeddingInitiatorType owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax9:lre uax9:rle uax9:lro uax9:rlo )
+    ] .
+
+uax9:IsolateInitiatorType owl:disjointWith uax9:EmbeddingInitiatorType .
+
+uax9:l a uax9:StrongType , gufo:AbstractIndividual ;
+    rdfs:label "L"@en ;
+    rdfs:comment "Strong left-to-right type, including the left-to-right mark."@en .
+
+uax9:r a uax9:StrongType , gufo:AbstractIndividual ;
+    rdfs:label "R"@en ;
+    rdfs:comment "Strong right-to-left type, including the right-to-left mark and Hebrew letters."@en .
+
+uax9:al a uax9:StrongType , gufo:AbstractIndividual ;
+    rdfs:label "AL"@en ;
+    rdfs:comment "Strong right-to-left type for Arabic, Thaana, and Syriac letters, including the Arabic letter mark."@en .
+
+uax9:en a uax9:WeakType , gufo:AbstractIndividual ;
+    rdfs:label "EN"@en ;
+    rdfs:comment "Weak type for European numbers."@en .
+
+uax9:es a uax9:WeakType , gufo:AbstractIndividual ;
+    rdfs:label "ES"@en ;
+    rdfs:comment "Weak type for a separator that occurs inside a European number."@en .
+
+uax9:et a uax9:WeakType , gufo:AbstractIndividual ;
+    rdfs:label "ET"@en ;
+    rdfs:comment "Weak type for a terminator that follows a European number."@en .
+
+uax9:an a uax9:WeakType , gufo:AbstractIndividual ;
+    rdfs:label "AN"@en ;
+    rdfs:comment "Weak type for Arabic numbers."@en .
+
+uax9:cs a uax9:WeakType , gufo:AbstractIndividual ;
+    rdfs:label "CS"@en ;
+    rdfs:comment "Weak type for a separator shared by European and Arabic numbers."@en .
+
+uax9:nsm a uax9:WeakType , gufo:AbstractIndividual ;
+    rdfs:label "NSM"@en ;
+    rdfs:comment "Weak type for a nonspacing or enclosing mark."@en .
+
+uax9:bn a uax9:WeakType , gufo:AbstractIndividual ;
+    rdfs:label "BN"@en ;
+    rdfs:comment "Weak type for a boundary neutral that the algorithm otherwise ignores."@en .
+
+uax9:b a uax9:NeutralType , gufo:AbstractIndividual ;
+    rdfs:label "B"@en ;
+    rdfs:comment "Neutral type for a paragraph separator."@en .
+
+uax9:s a uax9:NeutralType , gufo:AbstractIndividual ;
+    rdfs:label "S"@en ;
+    rdfs:comment "Neutral type for a segment separator."@en .
+
+uax9:ws a uax9:NeutralType , gufo:AbstractIndividual ;
+    rdfs:label "WS"@en ;
+    rdfs:comment "Neutral type for whitespace."@en .
+
+uax9:on a uax9:NeutralType , gufo:AbstractIndividual ;
+    rdfs:label "ON"@en ;
+    rdfs:comment "Neutral type for a character that is neither strong nor weak and is not an explicit formatting type."@en .
+
+uax9:lre a uax9:ExplicitFormattingType , gufo:AbstractIndividual ;
+    rdfs:label "LRE"@en ;
+    rdfs:comment "Explicit formatting type that opens a left-to-right embedding."@en .
+
+uax9:lro a uax9:ExplicitFormattingType , gufo:AbstractIndividual ;
+    rdfs:label "LRO"@en ;
+    rdfs:comment "Explicit formatting type that opens a left-to-right override."@en .
+
+uax9:rle a uax9:ExplicitFormattingType , gufo:AbstractIndividual ;
+    rdfs:label "RLE"@en ;
+    rdfs:comment "Explicit formatting type that opens a right-to-left embedding."@en .
+
+uax9:rlo a uax9:ExplicitFormattingType , gufo:AbstractIndividual ;
+    rdfs:label "RLO"@en ;
+    rdfs:comment "Explicit formatting type that opens a right-to-left override."@en .
+
+uax9:pdf a uax9:ExplicitFormattingType , gufo:AbstractIndividual ;
+    rdfs:label "PDF"@en ;
+    rdfs:comment "Explicit formatting type that ends the most recent embedding or override."@en .
+
+uax9:lri a uax9:ExplicitFormattingType , gufo:AbstractIndividual ;
+    rdfs:label "LRI"@en ;
+    rdfs:comment "Explicit formatting type that opens a left-to-right isolate."@en .
+
+uax9:rli a uax9:ExplicitFormattingType , gufo:AbstractIndividual ;
+    rdfs:label "RLI"@en ;
+    rdfs:comment "Explicit formatting type that opens a right-to-left isolate."@en .
+
+uax9:fsi a uax9:ExplicitFormattingType , gufo:AbstractIndividual ;
+    rdfs:label "FSI"@en ;
+    rdfs:comment "Explicit formatting type that opens an isolate whose direction follows the first strong character inside it."@en .
+
+uax9:pdi a uax9:ExplicitFormattingType , gufo:AbstractIndividual ;
+    rdfs:label "PDI"@en ;
+    rdfs:comment "Explicit formatting type that ends the most recent isolate."@en .
+

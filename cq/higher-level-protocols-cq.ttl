@@ -1,0 +1,45 @@
+@prefix uax9: <https://hiltonroscoe.com/ns/gufo/uax9#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax9#higher-level-protocols-cq> a owl:Ontology ;
+    dc:title "gUFO-Unicode Bidirectional Algorithm higher-level-protocol questions"@en ;
+    rdfs:comment "Positive: HL1 through HL6. Negative: a seventh protocol, a type asserted as a protocol, or a protocol asserted as a rule, makes the ontology inconsistent."@en .
+
+<https://hiltonroscoe.com/ns/gufo/uax9#cq-six-protocols> a cq:Question ;
+    cq:id "six-higher-level-protocols" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 6 ;
+    rdfs:comment "UAX9-C2 permits HL1 through HL6."@en ;
+    cq:sparql """
+        PREFIX uax9: <https://hiltonroscoe.com/ns/gufo/uax9#>
+        SELECT ?protocol WHERE {
+            VALUES ?protocol { uax9:hl1 uax9:hl2 uax9:hl3 uax9:hl4 uax9:hl5 uax9:hl6 }
+            ?protocol a uax9:HigherLevelProtocol .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax9#cq-seventh-protocol> a cq:Question ;
+    cq:id "seventh-higher-level-protocol" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    rdfs:comment "A seventh higher-level protocol is inconsistent."@en ;
+    cq:probe """@prefix uax9: <https://hiltonroscoe.com/ns/gufo/uax9#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\nuax9:notAHigherLevelProtocol a uax9:HigherLevelProtocol ;\n    owl:differentFrom uax9:hl1, uax9:hl2, uax9:hl3, uax9:hl4, uax9:hl5, uax9:hl6 .""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax9#cq-type-is-not-a-protocol> a cq:Question ;
+    cq:id "type-is-not-a-protocol" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    rdfs:comment "L is not a higher-level protocol."@en ;
+    cq:probe """@prefix uax9: <https://hiltonroscoe.com/ns/gufo/uax9#> .\nuax9:l a uax9:HigherLevelProtocol .""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax9#cq-protocol-is-not-a-rule> a cq:Question ;
+    cq:id "protocol-is-not-a-rule" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    rdfs:comment "HL1 is not a bidirectional rule."@en ;
+    cq:probe """@prefix uax9: <https://hiltonroscoe.com/ns/gufo/uax9#> .\nuax9:hl1 a uax9:BidirectionalRule .""" .

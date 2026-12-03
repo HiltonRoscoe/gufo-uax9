@@ -1,0 +1,27 @@
+@prefix uax9: <https://hiltonroscoe.com/ns/gufo/uax9#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax9#foundational-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uax9#> , <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-Unicode Bidirectional Algorithm spine examples"@en ;
+    rdfs:comment "Citation individuals for the pinned edition and the documents the algorithm depends on. This module declares no domain class."@en .
+
+# T4 citations. No owl:imports of an ontology for these works.
+uax9:annex9 a markup:NormativePublication , markup:HostSpecification ;
+    rdfs:label "UAX #9 revision 52"@en ;
+    rdfs:comment "Unicode Standard Annex #9, Unicode Bidirectional Algorithm, revision 52, dated 2026-09-01, the annex of Unicode 18.0.0. This is the pinned edition. The undated latest URL is not this edition."@en .
+
+uax9:unicodeStandard a markup:ReferencedPublication ;
+    rdfs:label "The Unicode Standard, Version 18.0.0"@en ;
+    rdfs:comment "Cited edition. This annex is part of that version. Conformance clause C18, directionality, newline guidelines, Arabic digits, and bidi mirroring are the cited passages. T4: no ontology of this standard is imported."@en .
+
+uax9:uax41 a markup:ReferencedPublication ;
+    rdfs:label "UAX #41 revision 38"@en ;
+    rdfs:comment "Cited common-references annex, the revision linked from the pinned UAX #9 HTML. T4: no ontology is imported."@en .
+
+uax9:characterDatabase a markup:ReferencedPublication ;
+    rdfs:label "Unicode Character Database for Unicode 18.0.0"@en ;
+    rdfs:comment "Cited database of Bidi_Class, bracket pairing, the mirrored property, and the bidi test files for Unicode 18.0.0. T4: no ontology is imported, and no character class is declared in this ontology."@en .
