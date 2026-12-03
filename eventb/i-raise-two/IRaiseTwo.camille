@@ -1,0 +1,37 @@
+machine IRaiseTwo /* I1 raises an even level by two for EN or AN. The step is exact for every even level through 124, and 126 is the last level. The character is the sequence at the offset. */
+
+sees IRaiseTwoCtx
+
+variables
+  sequence
+  offset
+  phase
+  level
+
+invariants
+  @typing_sequence sequence∈CharacterSequence
+  @typing_offset offset∈Offset
+  @typing_phase phase∈Phase
+  @typing_level level∈Level
+
+events
+  event INITIALISATION
+  then
+  @init_sequence sequence ≔ initialSequence
+  @init_offset offset ≔ initialOffset
+  @init_phase phase ≔ pending
+  @init_level level ≔ l0
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 covers(sequence ↦ offset)=TRUE
+  @grd2 phase=pending
+  @grd3 raisesTwo(parityOf(level ↦ u) ↦ charAt(sequence ↦ offset))=TRUE
+  then
+  @act1 phase ≔ raised
+  @act2 level ≔ raiseTwo(level ↦ u)
+  @act3 offset ≔ advance(sequence ↦ offset)
+  end
+
+end

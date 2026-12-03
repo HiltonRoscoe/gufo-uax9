@@ -1,0 +1,36 @@
+machine ShapingScan /* Shaping, applied after I2 and only inside one level run, selects a positional form from the characters adjacent in backing-store order. The form is machine state. The annex does not close the set of positional forms. */
+
+sees ShapingScanCtx
+
+variables
+  sequence
+  offset
+  form
+  phase
+
+invariants
+  @typing_sequence sequence∈CharacterSequence
+  @typing_offset offset∈Offset
+  @typing_form form∈Form
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_sequence sequence ≔ initialSequence
+  @init_offset offset ≔ initialOffset
+  @init_form form ≔ initialForm
+  @init_phase phase ≔ afterI2
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 covers(sequence ↦ offset)=TRUE
+  @grd2 sameRun(sequence ↦ offset)=TRUE
+  @grd3 phase=afterI2
+  then
+  @act1 form ≔ positional(sequence ↦ offset)
+  @act2 phase ≔ shaped
+  end
+
+end

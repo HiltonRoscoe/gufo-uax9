@@ -1,0 +1,48 @@
+machine MatchCountUpFlag /* BD9 increments its counter at a nested isolate initiator, and BD11 increments its counter at a nested embedding initiator. Both counters start at one. The successor is exact from 0 through 125, and a count above 125 stays at cAbove. */
+
+refines MatchCountUp
+
+sees MatchCountUpCtx
+
+variables
+  sequence
+  offset
+  phase
+  kind
+  counter
+  done
+
+invariants
+  @typing_sequence sequence∈CharacterSequence
+  @typing_offset offset∈Offset
+  @typing_phase phase∈Phase
+  @typing_kind kind∈Kind
+  @typing_counter counter∈Count
+  @typing_done done∈BOOL
+  @glue phase=stepped⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_sequence sequence ≔ initialSequence
+  @init_offset offset ≔ initialOffset
+  @init_phase phase ≔ pending
+  @init_kind kind ≔ isolateInitiator
+  @init_counter counter ≔ c1
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  refines occur
+  where
+  @grd1 covers(sequence ↦ offset)=TRUE
+  @grd2 phase=pending
+  @grd3 kind∈{isolateInitiator,embeddingInitiator}
+  then
+  @act1 phase ≔ stepped
+  @act2 counter ≔ succ(counter ↦ u)
+  @act3 offset ≔ advance(sequence ↦ offset)
+  @act_done done ≔ TRUE
+  end
+
+end

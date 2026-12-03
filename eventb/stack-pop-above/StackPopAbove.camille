@@ -1,0 +1,42 @@
+machine StackPopAbove /* X6a pops one non-isolate entry while a valid isolate is still open and the overflow isolate count is zero. Each pop is the height predecessor. The paragraph entry at height 1 is not popped. */
+
+sees StackPopAboveCtx
+
+variables
+  phase
+  overflowIsolate
+  validIsolate
+  stack
+  height
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_overflowIsolate overflowIsolate∈Count
+  @typing_validIsolate validIsolate∈Count
+  @typing_stack stack∈Stack
+  @typing_height height∈Height
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ open
+  @init_overflowIsolate overflowIsolate ≔ c0
+  @init_validIsolate validIsolate ≔ c1
+  @init_stack stack ≔ initialStack
+  @init_height height ≔ h2
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 phase=open
+  @grd2 overflowIsolate=c0
+  @grd3 zeroOf(validIsolate ↦ u)=nonzero
+  @grd4 isolateOf(topEntry(stack ↦ u) ↦ u)=FALSE
+  @grd5 atLeastTwo(height ↦ u)=TRUE
+  then
+  @act1 phase ≔ popped
+  @act2 stack ≔ pop(stack ↦ u)
+  @act3 height ≔ prev(height ↦ u)
+  end
+
+end

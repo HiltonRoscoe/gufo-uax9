@@ -1,0 +1,38 @@
+machine X10Higher /* X10 sets sos or eos from the higher of the two levels beside a run boundary. higher is that greater level on the finite carrier from 0 through 126. The pair table is not enumerated. The direction is the tabulated parity: an odd result is R and an even result is L. */
+
+sees X10HigherCtx
+
+variables
+  phase
+  left
+  right
+  chosen
+  boundary
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_left left∈Level
+  @typing_right right∈Level
+  @typing_chosen chosen∈Level
+  @typing_boundary boundary∈Dir
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_left left ≔ l0
+  @init_right right ≔ l1
+  @init_chosen chosen ≔ l0
+  @init_boundary boundary ≔ dirL
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 phase=pending
+  then
+  @act1 phase ≔ set
+  @act2 chosen ≔ higher(left ↦ right)
+  @act3 boundary ≔ directionOf(parityOf(higher(left ↦ right) ↦ u) ↦ u)
+  end
+
+end

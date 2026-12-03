@@ -1,0 +1,55 @@
+machine StackPopIsolateFlag /* X6a pops the matching isolate entry, decrements the valid isolate count, and clears the overflow embedding count. The pop leaves the paragraph entry in place. */
+
+refines StackPopIsolate
+
+sees StackPopIsolateCtx
+
+variables
+  phase
+  overflowIsolate
+  overflowEmbedding
+  validIsolate
+  stack
+  height
+  done
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_overflowIsolate overflowIsolate∈Count
+  @typing_overflowEmbedding overflowEmbedding∈Count
+  @typing_validIsolate validIsolate∈Count
+  @typing_stack stack∈Stack
+  @typing_height height∈Height
+  @typing_done done∈BOOL
+  @glue phase=popped⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ open
+  @init_overflowIsolate overflowIsolate ≔ c0
+  @init_overflowEmbedding overflowEmbedding ≔ c2
+  @init_validIsolate validIsolate ≔ c1
+  @init_stack stack ≔ initialStack
+  @init_height height ≔ h2
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  refines occur
+  where
+  @grd1 phase=open
+  @grd2 overflowIsolate=c0
+  @grd3 zeroOf(validIsolate ↦ u)=nonzero
+  @grd4 isolateOf(topEntry(stack ↦ u) ↦ u)=TRUE
+  @grd5 atLeastTwo(height ↦ u)=TRUE
+  then
+  @act1 phase ≔ popped
+  @act2 stack ≔ pop(stack ↦ u)
+  @act3 height ≔ prev(height ↦ u)
+  @act4 validIsolate ≔ pred(validIsolate ↦ u)
+  @act5 overflowEmbedding ≔ c0
+  @act_done done ≔ TRUE
+  end
+
+end

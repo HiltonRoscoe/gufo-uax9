@@ -1,0 +1,37 @@
+machine P1Keep /* P1 keeps a paragraph separator with the preceding paragraph. The separator is the sequence at the offset, and the paragraph variable becomes the previous one. */
+
+sees P1KeepCtx
+
+variables
+  sequence
+  offset
+  paragraph
+  phase
+
+invariants
+  @typing_sequence sequence∈CharacterSequence
+  @typing_offset offset∈Offset
+  @typing_paragraph paragraph∈Paragraph
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_sequence sequence ≔ initialSequence
+  @init_offset offset ≔ initialOffset
+  @init_paragraph paragraph ≔ following
+  @init_phase phase ≔ scanning
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 covers(sequence ↦ offset)=TRUE
+  @grd2 atSeparator(sequence ↦ offset)=TRUE
+  @grd3 phase=scanning
+  then
+  @act1 paragraph ≔ previous
+  @act2 offset ≔ advance(sequence ↦ offset)
+  @act3 phase ≔ decided
+  end
+
+end

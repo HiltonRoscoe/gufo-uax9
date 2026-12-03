@@ -1,0 +1,49 @@
+machine MatchCountStopFlag /* BD9 and BD11 stop at the PDI or PDF that brings the counter from one to zero. That character is the match. The predecessor table sends c1 to c0. */
+
+refines MatchCountStop
+
+sees MatchCountStopCtx
+
+variables
+  sequence
+  offset
+  kind
+  counter
+  phase
+  done
+
+invariants
+  @typing_sequence sequence∈CharacterSequence
+  @typing_offset offset∈Offset
+  @typing_kind kind∈Kind
+  @typing_counter counter∈Count
+  @typing_phase phase∈Phase
+  @typing_done done∈BOOL
+  @glue counter=c0⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_sequence sequence ≔ initialSequence
+  @init_offset offset ≔ initialOffset
+  @init_kind kind ≔ pdi
+  @init_counter counter ≔ c1
+  @init_phase phase ≔ pending
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  refines occur
+  where
+  @grd1 covers(sequence ↦ offset)=TRUE
+  @grd2 kind∈{pdi,pdf}
+  @grd3 pred(counter ↦ u)=c0
+  @grd4 phase=pending
+  then
+  @act1 counter ≔ c0
+  @act2 offset ≔ advance(sequence ↦ offset)
+  @act3 phase ≔ matched
+  @act_done done ≔ TRUE
+  end
+
+end

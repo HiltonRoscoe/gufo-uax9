@@ -1,0 +1,808 @@
+context IsolateCountUpCtx /* X5a and X5b increment the overflow isolate count by one when the new level is not valid or either overflow count is already nonzero. The successor is exact from 0 through 125, and a count above 125 stays at cAbove. */
+
+sets
+  Unit
+  Level
+  Count
+  Kind
+  ZeroFlag
+  Phase
+
+constants
+  u
+  l0
+  l1
+  l2
+  l3
+  l4
+  l5
+  l6
+  l7
+  l8
+  l9
+  l10
+  l11
+  l12
+  l13
+  l14
+  l15
+  l16
+  l17
+  l18
+  l19
+  l20
+  l21
+  l22
+  l23
+  l24
+  l25
+  l26
+  l27
+  l28
+  l29
+  l30
+  l31
+  l32
+  l33
+  l34
+  l35
+  l36
+  l37
+  l38
+  l39
+  l40
+  l41
+  l42
+  l43
+  l44
+  l45
+  l46
+  l47
+  l48
+  l49
+  l50
+  l51
+  l52
+  l53
+  l54
+  l55
+  l56
+  l57
+  l58
+  l59
+  l60
+  l61
+  l62
+  l63
+  l64
+  l65
+  l66
+  l67
+  l68
+  l69
+  l70
+  l71
+  l72
+  l73
+  l74
+  l75
+  l76
+  l77
+  l78
+  l79
+  l80
+  l81
+  l82
+  l83
+  l84
+  l85
+  l86
+  l87
+  l88
+  l89
+  l90
+  l91
+  l92
+  l93
+  l94
+  l95
+  l96
+  l97
+  l98
+  l99
+  l100
+  l101
+  l102
+  l103
+  l104
+  l105
+  l106
+  l107
+  l108
+  l109
+  l110
+  l111
+  l112
+  l113
+  l114
+  l115
+  l116
+  l117
+  l118
+  l119
+  l120
+  l121
+  l122
+  l123
+  l124
+  l125
+  l126
+  c0
+  c1
+  c2
+  c3
+  c4
+  c5
+  c6
+  c7
+  c8
+  c9
+  c10
+  c11
+  c12
+  c13
+  c14
+  c15
+  c16
+  c17
+  c18
+  c19
+  c20
+  c21
+  c22
+  c23
+  c24
+  c25
+  c26
+  c27
+  c28
+  c29
+  c30
+  c31
+  c32
+  c33
+  c34
+  c35
+  c36
+  c37
+  c38
+  c39
+  c40
+  c41
+  c42
+  c43
+  c44
+  c45
+  c46
+  c47
+  c48
+  c49
+  c50
+  c51
+  c52
+  c53
+  c54
+  c55
+  c56
+  c57
+  c58
+  c59
+  c60
+  c61
+  c62
+  c63
+  c64
+  c65
+  c66
+  c67
+  c68
+  c69
+  c70
+  c71
+  c72
+  c73
+  c74
+  c75
+  c76
+  c77
+  c78
+  c79
+  c80
+  c81
+  c82
+  c83
+  c84
+  c85
+  c86
+  c87
+  c88
+  c89
+  c90
+  c91
+  c92
+  c93
+  c94
+  c95
+  c96
+  c97
+  c98
+  c99
+  c100
+  c101
+  c102
+  c103
+  c104
+  c105
+  c106
+  c107
+  c108
+  c109
+  c110
+  c111
+  c112
+  c113
+  c114
+  c115
+  c116
+  c117
+  c118
+  c119
+  c120
+  c121
+  c122
+  c123
+  c124
+  c125
+  cAbove
+  oddStep
+  evenStep
+  zero
+  nonzero
+  zeroOf
+  pushAllowed
+  bothZero
+  mayPush
+  succ
+  pending
+  stepped
+
+axioms
+  @cells_Unit partition(Unit,{u})
+  @cells_Level partition(Level,{l0},{l1},{l2},{l3},{l4},{l5},{l6},{l7},{l8},{l9},{l10},{l11},{l12},{l13},{l14},{l15},{l16},{l17},{l18},{l19},{l20},{l21},{l22},{l23},{l24},{l25},{l26},{l27},{l28},{l29},{l30},{l31},{l32},{l33},{l34},{l35},{l36},{l37},{l38},{l39},{l40},{l41},{l42},{l43},{l44},{l45},{l46},{l47},{l48},{l49},{l50},{l51},{l52},{l53},{l54},{l55},{l56},{l57},{l58},{l59},{l60},{l61},{l62},{l63},{l64},{l65},{l66},{l67},{l68},{l69},{l70},{l71},{l72},{l73},{l74},{l75},{l76},{l77},{l78},{l79},{l80},{l81},{l82},{l83},{l84},{l85},{l86},{l87},{l88},{l89},{l90},{l91},{l92},{l93},{l94},{l95},{l96},{l97},{l98},{l99},{l100},{l101},{l102},{l103},{l104},{l105},{l106},{l107},{l108},{l109},{l110},{l111},{l112},{l113},{l114},{l115},{l116},{l117},{l118},{l119},{l120},{l121},{l122},{l123},{l124},{l125},{l126})
+  @cells_Count partition(Count,{c0},{c1},{c2},{c3},{c4},{c5},{c6},{c7},{c8},{c9},{c10},{c11},{c12},{c13},{c14},{c15},{c16},{c17},{c18},{c19},{c20},{c21},{c22},{c23},{c24},{c25},{c26},{c27},{c28},{c29},{c30},{c31},{c32},{c33},{c34},{c35},{c36},{c37},{c38},{c39},{c40},{c41},{c42},{c43},{c44},{c45},{c46},{c47},{c48},{c49},{c50},{c51},{c52},{c53},{c54},{c55},{c56},{c57},{c58},{c59},{c60},{c61},{c62},{c63},{c64},{c65},{c66},{c67},{c68},{c69},{c70},{c71},{c72},{c73},{c74},{c75},{c76},{c77},{c78},{c79},{c80},{c81},{c82},{c83},{c84},{c85},{c86},{c87},{c88},{c89},{c90},{c91},{c92},{c93},{c94},{c95},{c96},{c97},{c98},{c99},{c100},{c101},{c102},{c103},{c104},{c105},{c106},{c107},{c108},{c109},{c110},{c111},{c112},{c113},{c114},{c115},{c116},{c117},{c118},{c119},{c120},{c121},{c122},{c123},{c124},{c125},{cAbove})
+  @cells_Kind partition(Kind,{oddStep},{evenStep})
+  @cells_ZeroFlag partition(ZeroFlag,{zero},{nonzero})
+  @fn_zeroOf zeroOf∈Count×Unit→ZeroFlag
+  @g0 zeroOf(c0 ↦ u)=zero
+  @g1 zeroOf(c1 ↦ u)=nonzero
+  @g2 zeroOf(c2 ↦ u)=nonzero
+  @g3 zeroOf(c3 ↦ u)=nonzero
+  @g4 zeroOf(c4 ↦ u)=nonzero
+  @g5 zeroOf(c5 ↦ u)=nonzero
+  @g6 zeroOf(c6 ↦ u)=nonzero
+  @g7 zeroOf(c7 ↦ u)=nonzero
+  @g8 zeroOf(c8 ↦ u)=nonzero
+  @g9 zeroOf(c9 ↦ u)=nonzero
+  @g10 zeroOf(c10 ↦ u)=nonzero
+  @g11 zeroOf(c11 ↦ u)=nonzero
+  @g12 zeroOf(c12 ↦ u)=nonzero
+  @g13 zeroOf(c13 ↦ u)=nonzero
+  @g14 zeroOf(c14 ↦ u)=nonzero
+  @g15 zeroOf(c15 ↦ u)=nonzero
+  @g16 zeroOf(c16 ↦ u)=nonzero
+  @g17 zeroOf(c17 ↦ u)=nonzero
+  @g18 zeroOf(c18 ↦ u)=nonzero
+  @g19 zeroOf(c19 ↦ u)=nonzero
+  @g20 zeroOf(c20 ↦ u)=nonzero
+  @g21 zeroOf(c21 ↦ u)=nonzero
+  @g22 zeroOf(c22 ↦ u)=nonzero
+  @g23 zeroOf(c23 ↦ u)=nonzero
+  @g24 zeroOf(c24 ↦ u)=nonzero
+  @g25 zeroOf(c25 ↦ u)=nonzero
+  @g26 zeroOf(c26 ↦ u)=nonzero
+  @g27 zeroOf(c27 ↦ u)=nonzero
+  @g28 zeroOf(c28 ↦ u)=nonzero
+  @g29 zeroOf(c29 ↦ u)=nonzero
+  @g30 zeroOf(c30 ↦ u)=nonzero
+  @g31 zeroOf(c31 ↦ u)=nonzero
+  @g32 zeroOf(c32 ↦ u)=nonzero
+  @g33 zeroOf(c33 ↦ u)=nonzero
+  @g34 zeroOf(c34 ↦ u)=nonzero
+  @g35 zeroOf(c35 ↦ u)=nonzero
+  @g36 zeroOf(c36 ↦ u)=nonzero
+  @g37 zeroOf(c37 ↦ u)=nonzero
+  @g38 zeroOf(c38 ↦ u)=nonzero
+  @g39 zeroOf(c39 ↦ u)=nonzero
+  @g40 zeroOf(c40 ↦ u)=nonzero
+  @g41 zeroOf(c41 ↦ u)=nonzero
+  @g42 zeroOf(c42 ↦ u)=nonzero
+  @g43 zeroOf(c43 ↦ u)=nonzero
+  @g44 zeroOf(c44 ↦ u)=nonzero
+  @g45 zeroOf(c45 ↦ u)=nonzero
+  @g46 zeroOf(c46 ↦ u)=nonzero
+  @g47 zeroOf(c47 ↦ u)=nonzero
+  @g48 zeroOf(c48 ↦ u)=nonzero
+  @g49 zeroOf(c49 ↦ u)=nonzero
+  @g50 zeroOf(c50 ↦ u)=nonzero
+  @g51 zeroOf(c51 ↦ u)=nonzero
+  @g52 zeroOf(c52 ↦ u)=nonzero
+  @g53 zeroOf(c53 ↦ u)=nonzero
+  @g54 zeroOf(c54 ↦ u)=nonzero
+  @g55 zeroOf(c55 ↦ u)=nonzero
+  @g56 zeroOf(c56 ↦ u)=nonzero
+  @g57 zeroOf(c57 ↦ u)=nonzero
+  @g58 zeroOf(c58 ↦ u)=nonzero
+  @g59 zeroOf(c59 ↦ u)=nonzero
+  @g60 zeroOf(c60 ↦ u)=nonzero
+  @g61 zeroOf(c61 ↦ u)=nonzero
+  @g62 zeroOf(c62 ↦ u)=nonzero
+  @g63 zeroOf(c63 ↦ u)=nonzero
+  @g64 zeroOf(c64 ↦ u)=nonzero
+  @g65 zeroOf(c65 ↦ u)=nonzero
+  @g66 zeroOf(c66 ↦ u)=nonzero
+  @g67 zeroOf(c67 ↦ u)=nonzero
+  @g68 zeroOf(c68 ↦ u)=nonzero
+  @g69 zeroOf(c69 ↦ u)=nonzero
+  @g70 zeroOf(c70 ↦ u)=nonzero
+  @g71 zeroOf(c71 ↦ u)=nonzero
+  @g72 zeroOf(c72 ↦ u)=nonzero
+  @g73 zeroOf(c73 ↦ u)=nonzero
+  @g74 zeroOf(c74 ↦ u)=nonzero
+  @g75 zeroOf(c75 ↦ u)=nonzero
+  @g76 zeroOf(c76 ↦ u)=nonzero
+  @g77 zeroOf(c77 ↦ u)=nonzero
+  @g78 zeroOf(c78 ↦ u)=nonzero
+  @g79 zeroOf(c79 ↦ u)=nonzero
+  @g80 zeroOf(c80 ↦ u)=nonzero
+  @g81 zeroOf(c81 ↦ u)=nonzero
+  @g82 zeroOf(c82 ↦ u)=nonzero
+  @g83 zeroOf(c83 ↦ u)=nonzero
+  @g84 zeroOf(c84 ↦ u)=nonzero
+  @g85 zeroOf(c85 ↦ u)=nonzero
+  @g86 zeroOf(c86 ↦ u)=nonzero
+  @g87 zeroOf(c87 ↦ u)=nonzero
+  @g88 zeroOf(c88 ↦ u)=nonzero
+  @g89 zeroOf(c89 ↦ u)=nonzero
+  @g90 zeroOf(c90 ↦ u)=nonzero
+  @g91 zeroOf(c91 ↦ u)=nonzero
+  @g92 zeroOf(c92 ↦ u)=nonzero
+  @g93 zeroOf(c93 ↦ u)=nonzero
+  @g94 zeroOf(c94 ↦ u)=nonzero
+  @g95 zeroOf(c95 ↦ u)=nonzero
+  @g96 zeroOf(c96 ↦ u)=nonzero
+  @g97 zeroOf(c97 ↦ u)=nonzero
+  @g98 zeroOf(c98 ↦ u)=nonzero
+  @g99 zeroOf(c99 ↦ u)=nonzero
+  @g100 zeroOf(c100 ↦ u)=nonzero
+  @g101 zeroOf(c101 ↦ u)=nonzero
+  @g102 zeroOf(c102 ↦ u)=nonzero
+  @g103 zeroOf(c103 ↦ u)=nonzero
+  @g104 zeroOf(c104 ↦ u)=nonzero
+  @g105 zeroOf(c105 ↦ u)=nonzero
+  @g106 zeroOf(c106 ↦ u)=nonzero
+  @g107 zeroOf(c107 ↦ u)=nonzero
+  @g108 zeroOf(c108 ↦ u)=nonzero
+  @g109 zeroOf(c109 ↦ u)=nonzero
+  @g110 zeroOf(c110 ↦ u)=nonzero
+  @g111 zeroOf(c111 ↦ u)=nonzero
+  @g112 zeroOf(c112 ↦ u)=nonzero
+  @g113 zeroOf(c113 ↦ u)=nonzero
+  @g114 zeroOf(c114 ↦ u)=nonzero
+  @g115 zeroOf(c115 ↦ u)=nonzero
+  @g116 zeroOf(c116 ↦ u)=nonzero
+  @g117 zeroOf(c117 ↦ u)=nonzero
+  @g118 zeroOf(c118 ↦ u)=nonzero
+  @g119 zeroOf(c119 ↦ u)=nonzero
+  @g120 zeroOf(c120 ↦ u)=nonzero
+  @g121 zeroOf(c121 ↦ u)=nonzero
+  @g122 zeroOf(c122 ↦ u)=nonzero
+  @g123 zeroOf(c123 ↦ u)=nonzero
+  @g124 zeroOf(c124 ↦ u)=nonzero
+  @g125 zeroOf(c125 ↦ u)=nonzero
+  @g126 zeroOf(cAbove ↦ u)=nonzero
+  @fn_pushAllowed pushAllowed∈Level×Kind→BOOL
+  @g127 pushAllowed(l0 ↦ oddStep)=TRUE
+  @g128 pushAllowed(l0 ↦ evenStep)=TRUE
+  @g129 pushAllowed(l1 ↦ oddStep)=TRUE
+  @g130 pushAllowed(l1 ↦ evenStep)=TRUE
+  @g131 pushAllowed(l2 ↦ oddStep)=TRUE
+  @g132 pushAllowed(l2 ↦ evenStep)=TRUE
+  @g133 pushAllowed(l3 ↦ oddStep)=TRUE
+  @g134 pushAllowed(l3 ↦ evenStep)=TRUE
+  @g135 pushAllowed(l4 ↦ oddStep)=TRUE
+  @g136 pushAllowed(l4 ↦ evenStep)=TRUE
+  @g137 pushAllowed(l5 ↦ oddStep)=TRUE
+  @g138 pushAllowed(l5 ↦ evenStep)=TRUE
+  @g139 pushAllowed(l6 ↦ oddStep)=TRUE
+  @g140 pushAllowed(l6 ↦ evenStep)=TRUE
+  @g141 pushAllowed(l7 ↦ oddStep)=TRUE
+  @g142 pushAllowed(l7 ↦ evenStep)=TRUE
+  @g143 pushAllowed(l8 ↦ oddStep)=TRUE
+  @g144 pushAllowed(l8 ↦ evenStep)=TRUE
+  @g145 pushAllowed(l9 ↦ oddStep)=TRUE
+  @g146 pushAllowed(l9 ↦ evenStep)=TRUE
+  @g147 pushAllowed(l10 ↦ oddStep)=TRUE
+  @g148 pushAllowed(l10 ↦ evenStep)=TRUE
+  @g149 pushAllowed(l11 ↦ oddStep)=TRUE
+  @g150 pushAllowed(l11 ↦ evenStep)=TRUE
+  @g151 pushAllowed(l12 ↦ oddStep)=TRUE
+  @g152 pushAllowed(l12 ↦ evenStep)=TRUE
+  @g153 pushAllowed(l13 ↦ oddStep)=TRUE
+  @g154 pushAllowed(l13 ↦ evenStep)=TRUE
+  @g155 pushAllowed(l14 ↦ oddStep)=TRUE
+  @g156 pushAllowed(l14 ↦ evenStep)=TRUE
+  @g157 pushAllowed(l15 ↦ oddStep)=TRUE
+  @g158 pushAllowed(l15 ↦ evenStep)=TRUE
+  @g159 pushAllowed(l16 ↦ oddStep)=TRUE
+  @g160 pushAllowed(l16 ↦ evenStep)=TRUE
+  @g161 pushAllowed(l17 ↦ oddStep)=TRUE
+  @g162 pushAllowed(l17 ↦ evenStep)=TRUE
+  @g163 pushAllowed(l18 ↦ oddStep)=TRUE
+  @g164 pushAllowed(l18 ↦ evenStep)=TRUE
+  @g165 pushAllowed(l19 ↦ oddStep)=TRUE
+  @g166 pushAllowed(l19 ↦ evenStep)=TRUE
+  @g167 pushAllowed(l20 ↦ oddStep)=TRUE
+  @g168 pushAllowed(l20 ↦ evenStep)=TRUE
+  @g169 pushAllowed(l21 ↦ oddStep)=TRUE
+  @g170 pushAllowed(l21 ↦ evenStep)=TRUE
+  @g171 pushAllowed(l22 ↦ oddStep)=TRUE
+  @g172 pushAllowed(l22 ↦ evenStep)=TRUE
+  @g173 pushAllowed(l23 ↦ oddStep)=TRUE
+  @g174 pushAllowed(l23 ↦ evenStep)=TRUE
+  @g175 pushAllowed(l24 ↦ oddStep)=TRUE
+  @g176 pushAllowed(l24 ↦ evenStep)=TRUE
+  @g177 pushAllowed(l25 ↦ oddStep)=TRUE
+  @g178 pushAllowed(l25 ↦ evenStep)=TRUE
+  @g179 pushAllowed(l26 ↦ oddStep)=TRUE
+  @g180 pushAllowed(l26 ↦ evenStep)=TRUE
+  @g181 pushAllowed(l27 ↦ oddStep)=TRUE
+  @g182 pushAllowed(l27 ↦ evenStep)=TRUE
+  @g183 pushAllowed(l28 ↦ oddStep)=TRUE
+  @g184 pushAllowed(l28 ↦ evenStep)=TRUE
+  @g185 pushAllowed(l29 ↦ oddStep)=TRUE
+  @g186 pushAllowed(l29 ↦ evenStep)=TRUE
+  @g187 pushAllowed(l30 ↦ oddStep)=TRUE
+  @g188 pushAllowed(l30 ↦ evenStep)=TRUE
+  @g189 pushAllowed(l31 ↦ oddStep)=TRUE
+  @g190 pushAllowed(l31 ↦ evenStep)=TRUE
+  @g191 pushAllowed(l32 ↦ oddStep)=TRUE
+  @g192 pushAllowed(l32 ↦ evenStep)=TRUE
+  @g193 pushAllowed(l33 ↦ oddStep)=TRUE
+  @g194 pushAllowed(l33 ↦ evenStep)=TRUE
+  @g195 pushAllowed(l34 ↦ oddStep)=TRUE
+  @g196 pushAllowed(l34 ↦ evenStep)=TRUE
+  @g197 pushAllowed(l35 ↦ oddStep)=TRUE
+  @g198 pushAllowed(l35 ↦ evenStep)=TRUE
+  @g199 pushAllowed(l36 ↦ oddStep)=TRUE
+  @g200 pushAllowed(l36 ↦ evenStep)=TRUE
+  @g201 pushAllowed(l37 ↦ oddStep)=TRUE
+  @g202 pushAllowed(l37 ↦ evenStep)=TRUE
+  @g203 pushAllowed(l38 ↦ oddStep)=TRUE
+  @g204 pushAllowed(l38 ↦ evenStep)=TRUE
+  @g205 pushAllowed(l39 ↦ oddStep)=TRUE
+  @g206 pushAllowed(l39 ↦ evenStep)=TRUE
+  @g207 pushAllowed(l40 ↦ oddStep)=TRUE
+  @g208 pushAllowed(l40 ↦ evenStep)=TRUE
+  @g209 pushAllowed(l41 ↦ oddStep)=TRUE
+  @g210 pushAllowed(l41 ↦ evenStep)=TRUE
+  @g211 pushAllowed(l42 ↦ oddStep)=TRUE
+  @g212 pushAllowed(l42 ↦ evenStep)=TRUE
+  @g213 pushAllowed(l43 ↦ oddStep)=TRUE
+  @g214 pushAllowed(l43 ↦ evenStep)=TRUE
+  @g215 pushAllowed(l44 ↦ oddStep)=TRUE
+  @g216 pushAllowed(l44 ↦ evenStep)=TRUE
+  @g217 pushAllowed(l45 ↦ oddStep)=TRUE
+  @g218 pushAllowed(l45 ↦ evenStep)=TRUE
+  @g219 pushAllowed(l46 ↦ oddStep)=TRUE
+  @g220 pushAllowed(l46 ↦ evenStep)=TRUE
+  @g221 pushAllowed(l47 ↦ oddStep)=TRUE
+  @g222 pushAllowed(l47 ↦ evenStep)=TRUE
+  @g223 pushAllowed(l48 ↦ oddStep)=TRUE
+  @g224 pushAllowed(l48 ↦ evenStep)=TRUE
+  @g225 pushAllowed(l49 ↦ oddStep)=TRUE
+  @g226 pushAllowed(l49 ↦ evenStep)=TRUE
+  @g227 pushAllowed(l50 ↦ oddStep)=TRUE
+  @g228 pushAllowed(l50 ↦ evenStep)=TRUE
+  @g229 pushAllowed(l51 ↦ oddStep)=TRUE
+  @g230 pushAllowed(l51 ↦ evenStep)=TRUE
+  @g231 pushAllowed(l52 ↦ oddStep)=TRUE
+  @g232 pushAllowed(l52 ↦ evenStep)=TRUE
+  @g233 pushAllowed(l53 ↦ oddStep)=TRUE
+  @g234 pushAllowed(l53 ↦ evenStep)=TRUE
+  @g235 pushAllowed(l54 ↦ oddStep)=TRUE
+  @g236 pushAllowed(l54 ↦ evenStep)=TRUE
+  @g237 pushAllowed(l55 ↦ oddStep)=TRUE
+  @g238 pushAllowed(l55 ↦ evenStep)=TRUE
+  @g239 pushAllowed(l56 ↦ oddStep)=TRUE
+  @g240 pushAllowed(l56 ↦ evenStep)=TRUE
+  @g241 pushAllowed(l57 ↦ oddStep)=TRUE
+  @g242 pushAllowed(l57 ↦ evenStep)=TRUE
+  @g243 pushAllowed(l58 ↦ oddStep)=TRUE
+  @g244 pushAllowed(l58 ↦ evenStep)=TRUE
+  @g245 pushAllowed(l59 ↦ oddStep)=TRUE
+  @g246 pushAllowed(l59 ↦ evenStep)=TRUE
+  @g247 pushAllowed(l60 ↦ oddStep)=TRUE
+  @g248 pushAllowed(l60 ↦ evenStep)=TRUE
+  @g249 pushAllowed(l61 ↦ oddStep)=TRUE
+  @g250 pushAllowed(l61 ↦ evenStep)=TRUE
+  @g251 pushAllowed(l62 ↦ oddStep)=TRUE
+  @g252 pushAllowed(l62 ↦ evenStep)=TRUE
+  @g253 pushAllowed(l63 ↦ oddStep)=TRUE
+  @g254 pushAllowed(l63 ↦ evenStep)=TRUE
+  @g255 pushAllowed(l64 ↦ oddStep)=TRUE
+  @g256 pushAllowed(l64 ↦ evenStep)=TRUE
+  @g257 pushAllowed(l65 ↦ oddStep)=TRUE
+  @g258 pushAllowed(l65 ↦ evenStep)=TRUE
+  @g259 pushAllowed(l66 ↦ oddStep)=TRUE
+  @g260 pushAllowed(l66 ↦ evenStep)=TRUE
+  @g261 pushAllowed(l67 ↦ oddStep)=TRUE
+  @g262 pushAllowed(l67 ↦ evenStep)=TRUE
+  @g263 pushAllowed(l68 ↦ oddStep)=TRUE
+  @g264 pushAllowed(l68 ↦ evenStep)=TRUE
+  @g265 pushAllowed(l69 ↦ oddStep)=TRUE
+  @g266 pushAllowed(l69 ↦ evenStep)=TRUE
+  @g267 pushAllowed(l70 ↦ oddStep)=TRUE
+  @g268 pushAllowed(l70 ↦ evenStep)=TRUE
+  @g269 pushAllowed(l71 ↦ oddStep)=TRUE
+  @g270 pushAllowed(l71 ↦ evenStep)=TRUE
+  @g271 pushAllowed(l72 ↦ oddStep)=TRUE
+  @g272 pushAllowed(l72 ↦ evenStep)=TRUE
+  @g273 pushAllowed(l73 ↦ oddStep)=TRUE
+  @g274 pushAllowed(l73 ↦ evenStep)=TRUE
+  @g275 pushAllowed(l74 ↦ oddStep)=TRUE
+  @g276 pushAllowed(l74 ↦ evenStep)=TRUE
+  @g277 pushAllowed(l75 ↦ oddStep)=TRUE
+  @g278 pushAllowed(l75 ↦ evenStep)=TRUE
+  @g279 pushAllowed(l76 ↦ oddStep)=TRUE
+  @g280 pushAllowed(l76 ↦ evenStep)=TRUE
+  @g281 pushAllowed(l77 ↦ oddStep)=TRUE
+  @g282 pushAllowed(l77 ↦ evenStep)=TRUE
+  @g283 pushAllowed(l78 ↦ oddStep)=TRUE
+  @g284 pushAllowed(l78 ↦ evenStep)=TRUE
+  @g285 pushAllowed(l79 ↦ oddStep)=TRUE
+  @g286 pushAllowed(l79 ↦ evenStep)=TRUE
+  @g287 pushAllowed(l80 ↦ oddStep)=TRUE
+  @g288 pushAllowed(l80 ↦ evenStep)=TRUE
+  @g289 pushAllowed(l81 ↦ oddStep)=TRUE
+  @g290 pushAllowed(l81 ↦ evenStep)=TRUE
+  @g291 pushAllowed(l82 ↦ oddStep)=TRUE
+  @g292 pushAllowed(l82 ↦ evenStep)=TRUE
+  @g293 pushAllowed(l83 ↦ oddStep)=TRUE
+  @g294 pushAllowed(l83 ↦ evenStep)=TRUE
+  @g295 pushAllowed(l84 ↦ oddStep)=TRUE
+  @g296 pushAllowed(l84 ↦ evenStep)=TRUE
+  @g297 pushAllowed(l85 ↦ oddStep)=TRUE
+  @g298 pushAllowed(l85 ↦ evenStep)=TRUE
+  @g299 pushAllowed(l86 ↦ oddStep)=TRUE
+  @g300 pushAllowed(l86 ↦ evenStep)=TRUE
+  @g301 pushAllowed(l87 ↦ oddStep)=TRUE
+  @g302 pushAllowed(l87 ↦ evenStep)=TRUE
+  @g303 pushAllowed(l88 ↦ oddStep)=TRUE
+  @g304 pushAllowed(l88 ↦ evenStep)=TRUE
+  @g305 pushAllowed(l89 ↦ oddStep)=TRUE
+  @g306 pushAllowed(l89 ↦ evenStep)=TRUE
+  @g307 pushAllowed(l90 ↦ oddStep)=TRUE
+  @g308 pushAllowed(l90 ↦ evenStep)=TRUE
+  @g309 pushAllowed(l91 ↦ oddStep)=TRUE
+  @g310 pushAllowed(l91 ↦ evenStep)=TRUE
+  @g311 pushAllowed(l92 ↦ oddStep)=TRUE
+  @g312 pushAllowed(l92 ↦ evenStep)=TRUE
+  @g313 pushAllowed(l93 ↦ oddStep)=TRUE
+  @g314 pushAllowed(l93 ↦ evenStep)=TRUE
+  @g315 pushAllowed(l94 ↦ oddStep)=TRUE
+  @g316 pushAllowed(l94 ↦ evenStep)=TRUE
+  @g317 pushAllowed(l95 ↦ oddStep)=TRUE
+  @g318 pushAllowed(l95 ↦ evenStep)=TRUE
+  @g319 pushAllowed(l96 ↦ oddStep)=TRUE
+  @g320 pushAllowed(l96 ↦ evenStep)=TRUE
+  @g321 pushAllowed(l97 ↦ oddStep)=TRUE
+  @g322 pushAllowed(l97 ↦ evenStep)=TRUE
+  @g323 pushAllowed(l98 ↦ oddStep)=TRUE
+  @g324 pushAllowed(l98 ↦ evenStep)=TRUE
+  @g325 pushAllowed(l99 ↦ oddStep)=TRUE
+  @g326 pushAllowed(l99 ↦ evenStep)=TRUE
+  @g327 pushAllowed(l100 ↦ oddStep)=TRUE
+  @g328 pushAllowed(l100 ↦ evenStep)=TRUE
+  @g329 pushAllowed(l101 ↦ oddStep)=TRUE
+  @g330 pushAllowed(l101 ↦ evenStep)=TRUE
+  @g331 pushAllowed(l102 ↦ oddStep)=TRUE
+  @g332 pushAllowed(l102 ↦ evenStep)=TRUE
+  @g333 pushAllowed(l103 ↦ oddStep)=TRUE
+  @g334 pushAllowed(l103 ↦ evenStep)=TRUE
+  @g335 pushAllowed(l104 ↦ oddStep)=TRUE
+  @g336 pushAllowed(l104 ↦ evenStep)=TRUE
+  @g337 pushAllowed(l105 ↦ oddStep)=TRUE
+  @g338 pushAllowed(l105 ↦ evenStep)=TRUE
+  @g339 pushAllowed(l106 ↦ oddStep)=TRUE
+  @g340 pushAllowed(l106 ↦ evenStep)=TRUE
+  @g341 pushAllowed(l107 ↦ oddStep)=TRUE
+  @g342 pushAllowed(l107 ↦ evenStep)=TRUE
+  @g343 pushAllowed(l108 ↦ oddStep)=TRUE
+  @g344 pushAllowed(l108 ↦ evenStep)=TRUE
+  @g345 pushAllowed(l109 ↦ oddStep)=TRUE
+  @g346 pushAllowed(l109 ↦ evenStep)=TRUE
+  @g347 pushAllowed(l110 ↦ oddStep)=TRUE
+  @g348 pushAllowed(l110 ↦ evenStep)=TRUE
+  @g349 pushAllowed(l111 ↦ oddStep)=TRUE
+  @g350 pushAllowed(l111 ↦ evenStep)=TRUE
+  @g351 pushAllowed(l112 ↦ oddStep)=TRUE
+  @g352 pushAllowed(l112 ↦ evenStep)=TRUE
+  @g353 pushAllowed(l113 ↦ oddStep)=TRUE
+  @g354 pushAllowed(l113 ↦ evenStep)=TRUE
+  @g355 pushAllowed(l114 ↦ oddStep)=TRUE
+  @g356 pushAllowed(l114 ↦ evenStep)=TRUE
+  @g357 pushAllowed(l115 ↦ oddStep)=TRUE
+  @g358 pushAllowed(l115 ↦ evenStep)=TRUE
+  @g359 pushAllowed(l116 ↦ oddStep)=TRUE
+  @g360 pushAllowed(l116 ↦ evenStep)=TRUE
+  @g361 pushAllowed(l117 ↦ oddStep)=TRUE
+  @g362 pushAllowed(l117 ↦ evenStep)=TRUE
+  @g363 pushAllowed(l118 ↦ oddStep)=TRUE
+  @g364 pushAllowed(l118 ↦ evenStep)=TRUE
+  @g365 pushAllowed(l119 ↦ oddStep)=TRUE
+  @g366 pushAllowed(l119 ↦ evenStep)=TRUE
+  @g367 pushAllowed(l120 ↦ oddStep)=TRUE
+  @g368 pushAllowed(l120 ↦ evenStep)=TRUE
+  @g369 pushAllowed(l121 ↦ oddStep)=TRUE
+  @g370 pushAllowed(l121 ↦ evenStep)=TRUE
+  @g371 pushAllowed(l122 ↦ oddStep)=TRUE
+  @g372 pushAllowed(l122 ↦ evenStep)=TRUE
+  @g373 pushAllowed(l123 ↦ oddStep)=TRUE
+  @g374 pushAllowed(l123 ↦ evenStep)=TRUE
+  @g375 pushAllowed(l124 ↦ oddStep)=TRUE
+  @g376 pushAllowed(l124 ↦ evenStep)=FALSE
+  @g377 pushAllowed(l125 ↦ oddStep)=FALSE
+  @g378 pushAllowed(l125 ↦ evenStep)=FALSE
+  @g379 pushAllowed(l126 ↦ oddStep)=FALSE
+  @g380 pushAllowed(l126 ↦ evenStep)=FALSE
+  @fn_bothZero bothZero∈ZeroFlag×ZeroFlag→BOOL
+  @g381 bothZero(zero ↦ zero)=TRUE
+  @g382 bothZero(zero ↦ nonzero)=FALSE
+  @g383 bothZero(nonzero ↦ zero)=FALSE
+  @g384 bothZero(nonzero ↦ nonzero)=FALSE
+  @fn_mayPush mayPush∈BOOL×BOOL→BOOL
+  @g385 mayPush(TRUE ↦ TRUE)=TRUE
+  @g386 mayPush(TRUE ↦ FALSE)=FALSE
+  @g387 mayPush(FALSE ↦ TRUE)=FALSE
+  @g388 mayPush(FALSE ↦ FALSE)=FALSE
+  @fn_succ succ∈Count×Unit→Count
+  @g389 succ(c0 ↦ u)=c1
+  @g390 succ(c1 ↦ u)=c2
+  @g391 succ(c2 ↦ u)=c3
+  @g392 succ(c3 ↦ u)=c4
+  @g393 succ(c4 ↦ u)=c5
+  @g394 succ(c5 ↦ u)=c6
+  @g395 succ(c6 ↦ u)=c7
+  @g396 succ(c7 ↦ u)=c8
+  @g397 succ(c8 ↦ u)=c9
+  @g398 succ(c9 ↦ u)=c10
+  @g399 succ(c10 ↦ u)=c11
+  @g400 succ(c11 ↦ u)=c12
+  @g401 succ(c12 ↦ u)=c13
+  @g402 succ(c13 ↦ u)=c14
+  @g403 succ(c14 ↦ u)=c15
+  @g404 succ(c15 ↦ u)=c16
+  @g405 succ(c16 ↦ u)=c17
+  @g406 succ(c17 ↦ u)=c18
+  @g407 succ(c18 ↦ u)=c19
+  @g408 succ(c19 ↦ u)=c20
+  @g409 succ(c20 ↦ u)=c21
+  @g410 succ(c21 ↦ u)=c22
+  @g411 succ(c22 ↦ u)=c23
+  @g412 succ(c23 ↦ u)=c24
+  @g413 succ(c24 ↦ u)=c25
+  @g414 succ(c25 ↦ u)=c26
+  @g415 succ(c26 ↦ u)=c27
+  @g416 succ(c27 ↦ u)=c28
+  @g417 succ(c28 ↦ u)=c29
+  @g418 succ(c29 ↦ u)=c30
+  @g419 succ(c30 ↦ u)=c31
+  @g420 succ(c31 ↦ u)=c32
+  @g421 succ(c32 ↦ u)=c33
+  @g422 succ(c33 ↦ u)=c34
+  @g423 succ(c34 ↦ u)=c35
+  @g424 succ(c35 ↦ u)=c36
+  @g425 succ(c36 ↦ u)=c37
+  @g426 succ(c37 ↦ u)=c38
+  @g427 succ(c38 ↦ u)=c39
+  @g428 succ(c39 ↦ u)=c40
+  @g429 succ(c40 ↦ u)=c41
+  @g430 succ(c41 ↦ u)=c42
+  @g431 succ(c42 ↦ u)=c43
+  @g432 succ(c43 ↦ u)=c44
+  @g433 succ(c44 ↦ u)=c45
+  @g434 succ(c45 ↦ u)=c46
+  @g435 succ(c46 ↦ u)=c47
+  @g436 succ(c47 ↦ u)=c48
+  @g437 succ(c48 ↦ u)=c49
+  @g438 succ(c49 ↦ u)=c50
+  @g439 succ(c50 ↦ u)=c51
+  @g440 succ(c51 ↦ u)=c52
+  @g441 succ(c52 ↦ u)=c53
+  @g442 succ(c53 ↦ u)=c54
+  @g443 succ(c54 ↦ u)=c55
+  @g444 succ(c55 ↦ u)=c56
+  @g445 succ(c56 ↦ u)=c57
+  @g446 succ(c57 ↦ u)=c58
+  @g447 succ(c58 ↦ u)=c59
+  @g448 succ(c59 ↦ u)=c60
+  @g449 succ(c60 ↦ u)=c61
+  @g450 succ(c61 ↦ u)=c62
+  @g451 succ(c62 ↦ u)=c63
+  @g452 succ(c63 ↦ u)=c64
+  @g453 succ(c64 ↦ u)=c65
+  @g454 succ(c65 ↦ u)=c66
+  @g455 succ(c66 ↦ u)=c67
+  @g456 succ(c67 ↦ u)=c68
+  @g457 succ(c68 ↦ u)=c69
+  @g458 succ(c69 ↦ u)=c70
+  @g459 succ(c70 ↦ u)=c71
+  @g460 succ(c71 ↦ u)=c72
+  @g461 succ(c72 ↦ u)=c73
+  @g462 succ(c73 ↦ u)=c74
+  @g463 succ(c74 ↦ u)=c75
+  @g464 succ(c75 ↦ u)=c76
+  @g465 succ(c76 ↦ u)=c77
+  @g466 succ(c77 ↦ u)=c78
+  @g467 succ(c78 ↦ u)=c79
+  @g468 succ(c79 ↦ u)=c80
+  @g469 succ(c80 ↦ u)=c81
+  @g470 succ(c81 ↦ u)=c82
+  @g471 succ(c82 ↦ u)=c83
+  @g472 succ(c83 ↦ u)=c84
+  @g473 succ(c84 ↦ u)=c85
+  @g474 succ(c85 ↦ u)=c86
+  @g475 succ(c86 ↦ u)=c87
+  @g476 succ(c87 ↦ u)=c88
+  @g477 succ(c88 ↦ u)=c89
+  @g478 succ(c89 ↦ u)=c90
+  @g479 succ(c90 ↦ u)=c91
+  @g480 succ(c91 ↦ u)=c92
+  @g481 succ(c92 ↦ u)=c93
+  @g482 succ(c93 ↦ u)=c94
+  @g483 succ(c94 ↦ u)=c95
+  @g484 succ(c95 ↦ u)=c96
+  @g485 succ(c96 ↦ u)=c97
+  @g486 succ(c97 ↦ u)=c98
+  @g487 succ(c98 ↦ u)=c99
+  @g488 succ(c99 ↦ u)=c100
+  @g489 succ(c100 ↦ u)=c101
+  @g490 succ(c101 ↦ u)=c102
+  @g491 succ(c102 ↦ u)=c103
+  @g492 succ(c103 ↦ u)=c104
+  @g493 succ(c104 ↦ u)=c105
+  @g494 succ(c105 ↦ u)=c106
+  @g495 succ(c106 ↦ u)=c107
+  @g496 succ(c107 ↦ u)=c108
+  @g497 succ(c108 ↦ u)=c109
+  @g498 succ(c109 ↦ u)=c110
+  @g499 succ(c110 ↦ u)=c111
+  @g500 succ(c111 ↦ u)=c112
+  @g501 succ(c112 ↦ u)=c113
+  @g502 succ(c113 ↦ u)=c114
+  @g503 succ(c114 ↦ u)=c115
+  @g504 succ(c115 ↦ u)=c116
+  @g505 succ(c116 ↦ u)=c117
+  @g506 succ(c117 ↦ u)=c118
+  @g507 succ(c118 ↦ u)=c119
+  @g508 succ(c119 ↦ u)=c120
+  @g509 succ(c120 ↦ u)=c121
+  @g510 succ(c121 ↦ u)=c122
+  @g511 succ(c122 ↦ u)=c123
+  @g512 succ(c123 ↦ u)=c124
+  @g513 succ(c124 ↦ u)=c125
+  @g514 succ(c125 ↦ u)=cAbove
+  @g515 succ(cAbove ↦ u)=cAbove
+  @cells_Phase partition(Phase,{pending},{stepped})
+
+end

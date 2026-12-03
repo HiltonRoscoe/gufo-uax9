@@ -1,0 +1,39 @@
+machine X6CopyLevel /* X6 sets the current character's embedding level to the level of the last directional-status entry. The character is the sequence at the offset. The override's effect on the type stays the X6 flag developments. */
+
+sees X6CopyLevelCtx
+
+variables
+  sequence
+  offset
+  phase
+  stack
+  charLevel
+
+invariants
+  @typing_sequence sequence∈CharacterSequence
+  @typing_offset offset∈Offset
+  @typing_phase phase∈Phase
+  @typing_stack stack∈Stack
+  @typing_charLevel charLevel∈Level
+
+events
+  event INITIALISATION
+  then
+  @init_sequence sequence ≔ initialSequence
+  @init_offset offset ≔ initialOffset
+  @init_phase phase ≔ scanning
+  @init_stack stack ≔ initialStack
+  @init_charLevel charLevel ≔ l126
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 covers(sequence ↦ offset)=TRUE
+  @grd2 phase=scanning
+  then
+  @act1 phase ≔ copied
+  @act2 charLevel ≔ levelOf(topEntry(stack ↦ u) ↦ u)
+  @act3 offset ≔ advance(sequence ↦ offset)
+  end
+
+end

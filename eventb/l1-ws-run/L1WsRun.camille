@@ -1,0 +1,40 @@
+machine L1WsRun /* L1 resets each whitespace or isolate-formatting character in the run before a separator, and at the end of the line, to the paragraph embedding level. The offset walks that run. The original type is what qualifies the character. */
+
+sees L1WsRunCtx
+
+variables
+  sequence
+  offset
+  paragraph
+  level
+  phase
+
+invariants
+  @typing_sequence sequence∈CharacterSequence
+  @typing_offset offset∈Offset
+  @typing_paragraph paragraph∈Level
+  @typing_level level∈Level
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_sequence sequence ≔ initialSequence
+  @init_offset offset ≔ initialOffset
+  @init_paragraph paragraph ≔ l0
+  @init_level level ≔ l2
+  @init_phase phase ≔ scanning
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 covers(sequence ↦ offset)=TRUE
+  @grd2 inWsRun(sequence ↦ offset)=TRUE
+  @grd3 phase=scanning
+  then
+  @act1 level ≔ paragraph
+  @act2 offset ≔ advance(sequence ↦ offset)
+  @act3 phase ≔ reset
+  end
+
+end

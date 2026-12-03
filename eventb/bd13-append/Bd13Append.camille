@@ -1,0 +1,37 @@
+machine Bd13Append /* BD13 appends the level run that starts with the matching PDI while the current run ends in an isolate initiator that has one. The runs are a sequence of level runs, and the offset walks that sequence. */
+
+sees Bd13AppendCtx
+
+variables
+  sequence
+  offset
+  runs
+  phase
+
+invariants
+  @typing_sequence sequence∈CharacterSequence
+  @typing_offset offset∈Offset
+  @typing_runs runs∈RunSequence
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_sequence sequence ≔ initialSequence
+  @init_offset offset ≔ initialOffset
+  @init_runs runs ≔ initialRuns
+  @init_phase phase ≔ scanning
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 covers(sequence ↦ offset)=TRUE
+  @grd2 endsWithMatched(sequence ↦ offset)=TRUE
+  @grd3 phase=scanning
+  then
+  @act1 runs ≔ appendRun(runs ↦ nextRun(sequence ↦ offset))
+  @act2 offset ≔ advance(sequence ↦ offset)
+  @act3 phase ≔ appended
+  end
+
+end

@@ -1,0 +1,32 @@
+context ShapingScanCtx /* Shaping, applied after I2 and only inside one level run, selects a positional form from the characters adjacent in backing-store order. The form is machine state. The annex does not close the set of positional forms. */
+
+sets
+  Form
+  CharacterSequence
+  Offset
+  Phase
+
+constants
+  initialForm
+  initialSequence
+  initialOffset
+  covers
+  advance
+  sameRun
+  positional
+  afterI2
+  shaped
+
+axioms
+  @mem_initialForm initialForm∈Form
+  @mem_initialSequence initialSequence∈CharacterSequence
+  @mem_initialOffset initialOffset∈Offset
+  @fn_covers covers∈CharacterSequence×Offset→BOOL
+  @fn_advance advance∈CharacterSequence×Offset→Offset
+  @g0 covers(initialSequence ↦ initialOffset)=TRUE
+  @fn_sameRun sameRun∈CharacterSequence×Offset→BOOL
+  @fn_positional positional∈CharacterSequence×Offset→Form
+  @g1 sameRun(initialSequence ↦ initialOffset)=TRUE
+  @cells_Phase partition(Phase,{afterI2},{shaped})
+
+end

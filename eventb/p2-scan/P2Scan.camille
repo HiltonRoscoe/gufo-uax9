@@ -1,0 +1,36 @@
+machine P2Scan /* P2 walks forward to the first L, AL, or R, skipping from an isolate initiator through its matching PDI. The sequence and the offset are the walk. The advance function is that skip. The character found is the observed strong type. */
+
+sees P2ScanCtx
+
+variables
+  sequence
+  offset
+  phase
+  found
+
+invariants
+  @typing_sequence sequence∈CharacterSequence
+  @typing_offset offset∈Offset
+  @typing_phase phase∈Phase
+  @typing_found found∈Strong
+
+events
+  event INITIALISATION
+  then
+  @init_sequence sequence ≔ initialSequence
+  @init_offset offset ≔ initialOffset
+  @init_phase phase ≔ scanning
+  @init_found found ≔ foundNone
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 covers(sequence ↦ offset)=TRUE
+  @grd2 phase=scanning
+  then
+  @act1 phase ≔ decided
+  @act2 found ≔ observed(sequence ↦ offset)
+  @act3 offset ≔ advance(sequence ↦ offset)
+  end
+
+end

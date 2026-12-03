@@ -1,0 +1,31 @@
+context N0ScanCtx /* N0 inspects the characters enclosed by a bracket pair, in an order that may pass over text outside the isolating run. The enclosed function is that inspection, and it yields a strong direction or none. */
+
+sets
+  Found
+  CharacterSequence
+  Offset
+  Phase
+
+constants
+  strongLeft
+  strongRight
+  noneFound
+  initialSequence
+  initialOffset
+  covers
+  advance
+  enclosed
+  scanning
+  decided
+
+axioms
+  @cells_Found partition(Found,{strongLeft},{strongRight},{noneFound})
+  @mem_initialSequence initialSequence∈CharacterSequence
+  @mem_initialOffset initialOffset∈Offset
+  @fn_covers covers∈CharacterSequence×Offset→BOOL
+  @fn_advance advance∈CharacterSequence×Offset→Offset
+  @g0 covers(initialSequence ↦ initialOffset)=TRUE
+  @fn_enclosed enclosed∈CharacterSequence×Offset→Found
+  @cells_Phase partition(Phase,{scanning},{decided})
+
+end

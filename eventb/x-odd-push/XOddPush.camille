@@ -1,0 +1,54 @@
+machine XOddPush /* X2 pushes the least odd level above the stack top when that level is at most 125 and both overflow counts are zero. The new entry is neutral and not an isolate. The height grows by one, up to max_depth+2. */
+
+sees XOddPushCtx
+
+variables
+  phase
+  level
+  override
+  isolate
+  overflowIsolate
+  overflowEmbedding
+  stack
+  height
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_level level∈Level
+  @typing_override override∈Override
+  @typing_isolate isolate∈BOOL
+  @typing_overflowIsolate overflowIsolate∈Count
+  @typing_overflowEmbedding overflowEmbedding∈Count
+  @typing_stack stack∈Stack
+  @typing_height height∈Height
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ ready
+  @init_level level ≔ l0
+  @init_override override ≔ rightToLeft
+  @init_isolate isolate ≔ TRUE
+  @init_overflowIsolate overflowIsolate ≔ c0
+  @init_overflowEmbedding overflowEmbedding ≔ c0
+  @init_stack stack ≔ initialStack
+  @init_height height ≔ h1
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 phase=ready
+  @grd2 oddValid(level ↦ u)=TRUE
+  @grd3 overflowIsolate=c0
+  @grd4 overflowEmbedding=c0
+  @grd5 belowFull(height ↦ u)=TRUE
+  then
+  @act1 phase ≔ pushed
+  @act2 level ≔ leastOdd(level ↦ u)
+  @act3 override ≔ neutral
+  @act4 isolate ≔ FALSE
+  @act5 stack ≔ push(stack ↦ pushedEntry(level ↦ u))
+  @act6 height ≔ next(height ↦ u)
+  end
+
+end

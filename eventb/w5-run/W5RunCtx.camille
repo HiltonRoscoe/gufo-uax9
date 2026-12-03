@@ -1,0 +1,36 @@
+context W5RunCtx /* W5 changes a whole adjacent run of European terminators to European numbers when the run is adjacent to a European number. The run is the sequence at the offset, not a single terminator. */
+
+sets
+  Mark
+  Run
+  CharacterSequence
+  Offset
+  Phase
+
+constants
+  en
+  et
+  initialRun
+  initialSequence
+  initialOffset
+  covers
+  advance
+  adjacentEn
+  etRun
+  scanning
+  decided
+
+axioms
+  @cells_Mark partition(Mark,{en},{et})
+  @mem_initialRun initialRun∈Run
+  @mem_initialSequence initialSequence∈CharacterSequence
+  @mem_initialOffset initialOffset∈Offset
+  @fn_covers covers∈CharacterSequence×Offset→BOOL
+  @fn_advance advance∈CharacterSequence×Offset→Offset
+  @g0 covers(initialSequence ↦ initialOffset)=TRUE
+  @fn_adjacentEn adjacentEn∈CharacterSequence×Offset→BOOL
+  @fn_etRun etRun∈CharacterSequence×Offset→Run
+  @g1 adjacentEn(initialSequence ↦ initialOffset)=TRUE
+  @cells_Phase partition(Phase,{scanning},{decided})
+
+end

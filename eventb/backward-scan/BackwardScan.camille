@@ -1,0 +1,36 @@
+machine BackwardScan /* W2, W7, and the N0 context test search backward from the offset to the first strong type. The retreat function is that search, and the found value is the strong type it stops on. */
+
+sees BackwardScanCtx
+
+variables
+  sequence
+  offset
+  phase
+  found
+
+invariants
+  @typing_sequence sequence∈CharacterSequence
+  @typing_offset offset∈Offset
+  @typing_phase phase∈Phase
+  @typing_found found∈Strong
+
+events
+  event INITIALISATION
+  then
+  @init_sequence sequence ≔ initialSequence
+  @init_offset offset ≔ initialOffset
+  @init_phase phase ≔ scanning
+  @init_found found ≔ foundNone
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 covers(sequence ↦ offset)=TRUE
+  @grd2 phase=scanning
+  then
+  @act1 phase ≔ decided
+  @act2 found ≔ strongBefore(sequence ↦ offset)
+  @act3 offset ≔ retreat(sequence ↦ offset)
+  end
+
+end

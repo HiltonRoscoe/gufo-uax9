@@ -1,0 +1,33 @@
+machine EmbedCountDown /* X7 decrements the overflow embedding count by one when the overflow isolate count is zero and the overflow embedding count is not. The predecessor is exact from 1 through 125. The top element above 125 stays at that element. */
+
+sees EmbedCountDownCtx
+
+variables
+  phase
+  overflowIsolate
+  overflowEmbedding
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_overflowIsolate overflowIsolate∈Count
+  @typing_overflowEmbedding overflowEmbedding∈Count
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_overflowIsolate overflowIsolate ≔ c0
+  @init_overflowEmbedding overflowEmbedding ≔ c1
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 phase=pending
+  @grd2 overflowIsolate=c0
+  @grd3 zeroOf(overflowEmbedding ↦ u)=nonzero
+  then
+  @act1 phase ≔ stepped
+  @act2 overflowEmbedding ≔ pred(overflowEmbedding ↦ u)
+  end
+
+end

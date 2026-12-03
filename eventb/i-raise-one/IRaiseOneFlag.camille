@@ -1,0 +1,45 @@
+machine IRaiseOneFlag /* I1 raises an even level by one for R, and I2 raises an odd level by one for L, EN, or AN. The successor is exact from 0 through 125, and 126 is the last level, max_depth+1. The character is the sequence at the offset. */
+
+refines IRaiseOne
+
+sees IRaiseOneCtx
+
+variables
+  sequence
+  offset
+  phase
+  level
+  done
+
+invariants
+  @typing_sequence sequence∈CharacterSequence
+  @typing_offset offset∈Offset
+  @typing_phase phase∈Phase
+  @typing_level level∈Level
+  @typing_done done∈BOOL
+  @glue phase=raised⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_sequence sequence ≔ initialSequence
+  @init_offset offset ≔ initialOffset
+  @init_phase phase ≔ pending
+  @init_level level ≔ l0
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  refines occur
+  where
+  @grd1 covers(sequence ↦ offset)=TRUE
+  @grd2 phase=pending
+  @grd3 raisesOne(parityOf(level ↦ u) ↦ charAt(sequence ↦ offset))=TRUE
+  then
+  @act1 phase ≔ raised
+  @act2 level ≔ raiseOne(level ↦ u)
+  @act3 offset ≔ advance(sequence ↦ offset)
+  @act_done done ≔ TRUE
+  end
+
+end

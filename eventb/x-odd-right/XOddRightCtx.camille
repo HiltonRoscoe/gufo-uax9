@@ -1,0 +1,1063 @@
+context XOddRightCtx /* X4 pushes the least odd level above the stack top with a right-to-left override when that level is at most 125 and both overflow counts are zero. */
+
+sets
+  Unit
+  Level
+  Override
+  Count
+  Phase
+  Stack
+  Entry
+  Height
+
+constants
+  u
+  l0
+  l1
+  l2
+  l3
+  l4
+  l5
+  l6
+  l7
+  l8
+  l9
+  l10
+  l11
+  l12
+  l13
+  l14
+  l15
+  l16
+  l17
+  l18
+  l19
+  l20
+  l21
+  l22
+  l23
+  l24
+  l25
+  l26
+  l27
+  l28
+  l29
+  l30
+  l31
+  l32
+  l33
+  l34
+  l35
+  l36
+  l37
+  l38
+  l39
+  l40
+  l41
+  l42
+  l43
+  l44
+  l45
+  l46
+  l47
+  l48
+  l49
+  l50
+  l51
+  l52
+  l53
+  l54
+  l55
+  l56
+  l57
+  l58
+  l59
+  l60
+  l61
+  l62
+  l63
+  l64
+  l65
+  l66
+  l67
+  l68
+  l69
+  l70
+  l71
+  l72
+  l73
+  l74
+  l75
+  l76
+  l77
+  l78
+  l79
+  l80
+  l81
+  l82
+  l83
+  l84
+  l85
+  l86
+  l87
+  l88
+  l89
+  l90
+  l91
+  l92
+  l93
+  l94
+  l95
+  l96
+  l97
+  l98
+  l99
+  l100
+  l101
+  l102
+  l103
+  l104
+  l105
+  l106
+  l107
+  l108
+  l109
+  l110
+  l111
+  l112
+  l113
+  l114
+  l115
+  l116
+  l117
+  l118
+  l119
+  l120
+  l121
+  l122
+  l123
+  l124
+  l125
+  l126
+  leastOdd
+  oddValid
+  rightToLeft
+  neutral
+  c0
+  c1
+  c2
+  c3
+  c4
+  c5
+  c6
+  c7
+  c8
+  c9
+  c10
+  c11
+  c12
+  c13
+  c14
+  c15
+  c16
+  c17
+  c18
+  c19
+  c20
+  c21
+  c22
+  c23
+  c24
+  c25
+  c26
+  c27
+  c28
+  c29
+  c30
+  c31
+  c32
+  c33
+  c34
+  c35
+  c36
+  c37
+  c38
+  c39
+  c40
+  c41
+  c42
+  c43
+  c44
+  c45
+  c46
+  c47
+  c48
+  c49
+  c50
+  c51
+  c52
+  c53
+  c54
+  c55
+  c56
+  c57
+  c58
+  c59
+  c60
+  c61
+  c62
+  c63
+  c64
+  c65
+  c66
+  c67
+  c68
+  c69
+  c70
+  c71
+  c72
+  c73
+  c74
+  c75
+  c76
+  c77
+  c78
+  c79
+  c80
+  c81
+  c82
+  c83
+  c84
+  c85
+  c86
+  c87
+  c88
+  c89
+  c90
+  c91
+  c92
+  c93
+  c94
+  c95
+  c96
+  c97
+  c98
+  c99
+  c100
+  c101
+  c102
+  c103
+  c104
+  c105
+  c106
+  c107
+  c108
+  c109
+  c110
+  c111
+  c112
+  c113
+  c114
+  c115
+  c116
+  c117
+  c118
+  c119
+  c120
+  c121
+  c122
+  c123
+  c124
+  c125
+  cAbove
+  ready
+  pushed
+  initialStack
+  pushedEntry
+  push
+  h0
+  h1
+  h2
+  h3
+  h4
+  h5
+  h6
+  h7
+  h8
+  h9
+  h10
+  h11
+  h12
+  h13
+  h14
+  h15
+  h16
+  h17
+  h18
+  h19
+  h20
+  h21
+  h22
+  h23
+  h24
+  h25
+  h26
+  h27
+  h28
+  h29
+  h30
+  h31
+  h32
+  h33
+  h34
+  h35
+  h36
+  h37
+  h38
+  h39
+  h40
+  h41
+  h42
+  h43
+  h44
+  h45
+  h46
+  h47
+  h48
+  h49
+  h50
+  h51
+  h52
+  h53
+  h54
+  h55
+  h56
+  h57
+  h58
+  h59
+  h60
+  h61
+  h62
+  h63
+  h64
+  h65
+  h66
+  h67
+  h68
+  h69
+  h70
+  h71
+  h72
+  h73
+  h74
+  h75
+  h76
+  h77
+  h78
+  h79
+  h80
+  h81
+  h82
+  h83
+  h84
+  h85
+  h86
+  h87
+  h88
+  h89
+  h90
+  h91
+  h92
+  h93
+  h94
+  h95
+  h96
+  h97
+  h98
+  h99
+  h100
+  h101
+  h102
+  h103
+  h104
+  h105
+  h106
+  h107
+  h108
+  h109
+  h110
+  h111
+  h112
+  h113
+  h114
+  h115
+  h116
+  h117
+  h118
+  h119
+  h120
+  h121
+  h122
+  h123
+  h124
+  h125
+  h126
+  h127
+  next
+  belowFull
+  levelOf
+
+axioms
+  @cells_Unit partition(Unit,{u})
+  @cells_Level partition(Level,{l0},{l1},{l2},{l3},{l4},{l5},{l6},{l7},{l8},{l9},{l10},{l11},{l12},{l13},{l14},{l15},{l16},{l17},{l18},{l19},{l20},{l21},{l22},{l23},{l24},{l25},{l26},{l27},{l28},{l29},{l30},{l31},{l32},{l33},{l34},{l35},{l36},{l37},{l38},{l39},{l40},{l41},{l42},{l43},{l44},{l45},{l46},{l47},{l48},{l49},{l50},{l51},{l52},{l53},{l54},{l55},{l56},{l57},{l58},{l59},{l60},{l61},{l62},{l63},{l64},{l65},{l66},{l67},{l68},{l69},{l70},{l71},{l72},{l73},{l74},{l75},{l76},{l77},{l78},{l79},{l80},{l81},{l82},{l83},{l84},{l85},{l86},{l87},{l88},{l89},{l90},{l91},{l92},{l93},{l94},{l95},{l96},{l97},{l98},{l99},{l100},{l101},{l102},{l103},{l104},{l105},{l106},{l107},{l108},{l109},{l110},{l111},{l112},{l113},{l114},{l115},{l116},{l117},{l118},{l119},{l120},{l121},{l122},{l123},{l124},{l125},{l126})
+  @fn_leastOdd leastOdd∈Level×Unit→Level
+  @fn_oddValid oddValid∈Level×Unit→BOOL
+  @g0 leastOdd(l0 ↦ u)=l1
+  @g1 leastOdd(l1 ↦ u)=l3
+  @g2 leastOdd(l2 ↦ u)=l3
+  @g3 leastOdd(l3 ↦ u)=l5
+  @g4 leastOdd(l4 ↦ u)=l5
+  @g5 leastOdd(l5 ↦ u)=l7
+  @g6 leastOdd(l6 ↦ u)=l7
+  @g7 leastOdd(l7 ↦ u)=l9
+  @g8 leastOdd(l8 ↦ u)=l9
+  @g9 leastOdd(l9 ↦ u)=l11
+  @g10 leastOdd(l10 ↦ u)=l11
+  @g11 leastOdd(l11 ↦ u)=l13
+  @g12 leastOdd(l12 ↦ u)=l13
+  @g13 leastOdd(l13 ↦ u)=l15
+  @g14 leastOdd(l14 ↦ u)=l15
+  @g15 leastOdd(l15 ↦ u)=l17
+  @g16 leastOdd(l16 ↦ u)=l17
+  @g17 leastOdd(l17 ↦ u)=l19
+  @g18 leastOdd(l18 ↦ u)=l19
+  @g19 leastOdd(l19 ↦ u)=l21
+  @g20 leastOdd(l20 ↦ u)=l21
+  @g21 leastOdd(l21 ↦ u)=l23
+  @g22 leastOdd(l22 ↦ u)=l23
+  @g23 leastOdd(l23 ↦ u)=l25
+  @g24 leastOdd(l24 ↦ u)=l25
+  @g25 leastOdd(l25 ↦ u)=l27
+  @g26 leastOdd(l26 ↦ u)=l27
+  @g27 leastOdd(l27 ↦ u)=l29
+  @g28 leastOdd(l28 ↦ u)=l29
+  @g29 leastOdd(l29 ↦ u)=l31
+  @g30 leastOdd(l30 ↦ u)=l31
+  @g31 leastOdd(l31 ↦ u)=l33
+  @g32 leastOdd(l32 ↦ u)=l33
+  @g33 leastOdd(l33 ↦ u)=l35
+  @g34 leastOdd(l34 ↦ u)=l35
+  @g35 leastOdd(l35 ↦ u)=l37
+  @g36 leastOdd(l36 ↦ u)=l37
+  @g37 leastOdd(l37 ↦ u)=l39
+  @g38 leastOdd(l38 ↦ u)=l39
+  @g39 leastOdd(l39 ↦ u)=l41
+  @g40 leastOdd(l40 ↦ u)=l41
+  @g41 leastOdd(l41 ↦ u)=l43
+  @g42 leastOdd(l42 ↦ u)=l43
+  @g43 leastOdd(l43 ↦ u)=l45
+  @g44 leastOdd(l44 ↦ u)=l45
+  @g45 leastOdd(l45 ↦ u)=l47
+  @g46 leastOdd(l46 ↦ u)=l47
+  @g47 leastOdd(l47 ↦ u)=l49
+  @g48 leastOdd(l48 ↦ u)=l49
+  @g49 leastOdd(l49 ↦ u)=l51
+  @g50 leastOdd(l50 ↦ u)=l51
+  @g51 leastOdd(l51 ↦ u)=l53
+  @g52 leastOdd(l52 ↦ u)=l53
+  @g53 leastOdd(l53 ↦ u)=l55
+  @g54 leastOdd(l54 ↦ u)=l55
+  @g55 leastOdd(l55 ↦ u)=l57
+  @g56 leastOdd(l56 ↦ u)=l57
+  @g57 leastOdd(l57 ↦ u)=l59
+  @g58 leastOdd(l58 ↦ u)=l59
+  @g59 leastOdd(l59 ↦ u)=l61
+  @g60 leastOdd(l60 ↦ u)=l61
+  @g61 leastOdd(l61 ↦ u)=l63
+  @g62 leastOdd(l62 ↦ u)=l63
+  @g63 leastOdd(l63 ↦ u)=l65
+  @g64 leastOdd(l64 ↦ u)=l65
+  @g65 leastOdd(l65 ↦ u)=l67
+  @g66 leastOdd(l66 ↦ u)=l67
+  @g67 leastOdd(l67 ↦ u)=l69
+  @g68 leastOdd(l68 ↦ u)=l69
+  @g69 leastOdd(l69 ↦ u)=l71
+  @g70 leastOdd(l70 ↦ u)=l71
+  @g71 leastOdd(l71 ↦ u)=l73
+  @g72 leastOdd(l72 ↦ u)=l73
+  @g73 leastOdd(l73 ↦ u)=l75
+  @g74 leastOdd(l74 ↦ u)=l75
+  @g75 leastOdd(l75 ↦ u)=l77
+  @g76 leastOdd(l76 ↦ u)=l77
+  @g77 leastOdd(l77 ↦ u)=l79
+  @g78 leastOdd(l78 ↦ u)=l79
+  @g79 leastOdd(l79 ↦ u)=l81
+  @g80 leastOdd(l80 ↦ u)=l81
+  @g81 leastOdd(l81 ↦ u)=l83
+  @g82 leastOdd(l82 ↦ u)=l83
+  @g83 leastOdd(l83 ↦ u)=l85
+  @g84 leastOdd(l84 ↦ u)=l85
+  @g85 leastOdd(l85 ↦ u)=l87
+  @g86 leastOdd(l86 ↦ u)=l87
+  @g87 leastOdd(l87 ↦ u)=l89
+  @g88 leastOdd(l88 ↦ u)=l89
+  @g89 leastOdd(l89 ↦ u)=l91
+  @g90 leastOdd(l90 ↦ u)=l91
+  @g91 leastOdd(l91 ↦ u)=l93
+  @g92 leastOdd(l92 ↦ u)=l93
+  @g93 leastOdd(l93 ↦ u)=l95
+  @g94 leastOdd(l94 ↦ u)=l95
+  @g95 leastOdd(l95 ↦ u)=l97
+  @g96 leastOdd(l96 ↦ u)=l97
+  @g97 leastOdd(l97 ↦ u)=l99
+  @g98 leastOdd(l98 ↦ u)=l99
+  @g99 leastOdd(l99 ↦ u)=l101
+  @g100 leastOdd(l100 ↦ u)=l101
+  @g101 leastOdd(l101 ↦ u)=l103
+  @g102 leastOdd(l102 ↦ u)=l103
+  @g103 leastOdd(l103 ↦ u)=l105
+  @g104 leastOdd(l104 ↦ u)=l105
+  @g105 leastOdd(l105 ↦ u)=l107
+  @g106 leastOdd(l106 ↦ u)=l107
+  @g107 leastOdd(l107 ↦ u)=l109
+  @g108 leastOdd(l108 ↦ u)=l109
+  @g109 leastOdd(l109 ↦ u)=l111
+  @g110 leastOdd(l110 ↦ u)=l111
+  @g111 leastOdd(l111 ↦ u)=l113
+  @g112 leastOdd(l112 ↦ u)=l113
+  @g113 leastOdd(l113 ↦ u)=l115
+  @g114 leastOdd(l114 ↦ u)=l115
+  @g115 leastOdd(l115 ↦ u)=l117
+  @g116 leastOdd(l116 ↦ u)=l117
+  @g117 leastOdd(l117 ↦ u)=l119
+  @g118 leastOdd(l118 ↦ u)=l119
+  @g119 leastOdd(l119 ↦ u)=l121
+  @g120 leastOdd(l120 ↦ u)=l121
+  @g121 leastOdd(l121 ↦ u)=l123
+  @g122 leastOdd(l122 ↦ u)=l123
+  @g123 leastOdd(l123 ↦ u)=l125
+  @g124 leastOdd(l124 ↦ u)=l125
+  @g125 leastOdd(l125 ↦ u)=l125
+  @g126 leastOdd(l126 ↦ u)=l126
+  @g127 oddValid(l0 ↦ u)=TRUE
+  @g128 oddValid(l1 ↦ u)=TRUE
+  @g129 oddValid(l2 ↦ u)=TRUE
+  @g130 oddValid(l3 ↦ u)=TRUE
+  @g131 oddValid(l4 ↦ u)=TRUE
+  @g132 oddValid(l5 ↦ u)=TRUE
+  @g133 oddValid(l6 ↦ u)=TRUE
+  @g134 oddValid(l7 ↦ u)=TRUE
+  @g135 oddValid(l8 ↦ u)=TRUE
+  @g136 oddValid(l9 ↦ u)=TRUE
+  @g137 oddValid(l10 ↦ u)=TRUE
+  @g138 oddValid(l11 ↦ u)=TRUE
+  @g139 oddValid(l12 ↦ u)=TRUE
+  @g140 oddValid(l13 ↦ u)=TRUE
+  @g141 oddValid(l14 ↦ u)=TRUE
+  @g142 oddValid(l15 ↦ u)=TRUE
+  @g143 oddValid(l16 ↦ u)=TRUE
+  @g144 oddValid(l17 ↦ u)=TRUE
+  @g145 oddValid(l18 ↦ u)=TRUE
+  @g146 oddValid(l19 ↦ u)=TRUE
+  @g147 oddValid(l20 ↦ u)=TRUE
+  @g148 oddValid(l21 ↦ u)=TRUE
+  @g149 oddValid(l22 ↦ u)=TRUE
+  @g150 oddValid(l23 ↦ u)=TRUE
+  @g151 oddValid(l24 ↦ u)=TRUE
+  @g152 oddValid(l25 ↦ u)=TRUE
+  @g153 oddValid(l26 ↦ u)=TRUE
+  @g154 oddValid(l27 ↦ u)=TRUE
+  @g155 oddValid(l28 ↦ u)=TRUE
+  @g156 oddValid(l29 ↦ u)=TRUE
+  @g157 oddValid(l30 ↦ u)=TRUE
+  @g158 oddValid(l31 ↦ u)=TRUE
+  @g159 oddValid(l32 ↦ u)=TRUE
+  @g160 oddValid(l33 ↦ u)=TRUE
+  @g161 oddValid(l34 ↦ u)=TRUE
+  @g162 oddValid(l35 ↦ u)=TRUE
+  @g163 oddValid(l36 ↦ u)=TRUE
+  @g164 oddValid(l37 ↦ u)=TRUE
+  @g165 oddValid(l38 ↦ u)=TRUE
+  @g166 oddValid(l39 ↦ u)=TRUE
+  @g167 oddValid(l40 ↦ u)=TRUE
+  @g168 oddValid(l41 ↦ u)=TRUE
+  @g169 oddValid(l42 ↦ u)=TRUE
+  @g170 oddValid(l43 ↦ u)=TRUE
+  @g171 oddValid(l44 ↦ u)=TRUE
+  @g172 oddValid(l45 ↦ u)=TRUE
+  @g173 oddValid(l46 ↦ u)=TRUE
+  @g174 oddValid(l47 ↦ u)=TRUE
+  @g175 oddValid(l48 ↦ u)=TRUE
+  @g176 oddValid(l49 ↦ u)=TRUE
+  @g177 oddValid(l50 ↦ u)=TRUE
+  @g178 oddValid(l51 ↦ u)=TRUE
+  @g179 oddValid(l52 ↦ u)=TRUE
+  @g180 oddValid(l53 ↦ u)=TRUE
+  @g181 oddValid(l54 ↦ u)=TRUE
+  @g182 oddValid(l55 ↦ u)=TRUE
+  @g183 oddValid(l56 ↦ u)=TRUE
+  @g184 oddValid(l57 ↦ u)=TRUE
+  @g185 oddValid(l58 ↦ u)=TRUE
+  @g186 oddValid(l59 ↦ u)=TRUE
+  @g187 oddValid(l60 ↦ u)=TRUE
+  @g188 oddValid(l61 ↦ u)=TRUE
+  @g189 oddValid(l62 ↦ u)=TRUE
+  @g190 oddValid(l63 ↦ u)=TRUE
+  @g191 oddValid(l64 ↦ u)=TRUE
+  @g192 oddValid(l65 ↦ u)=TRUE
+  @g193 oddValid(l66 ↦ u)=TRUE
+  @g194 oddValid(l67 ↦ u)=TRUE
+  @g195 oddValid(l68 ↦ u)=TRUE
+  @g196 oddValid(l69 ↦ u)=TRUE
+  @g197 oddValid(l70 ↦ u)=TRUE
+  @g198 oddValid(l71 ↦ u)=TRUE
+  @g199 oddValid(l72 ↦ u)=TRUE
+  @g200 oddValid(l73 ↦ u)=TRUE
+  @g201 oddValid(l74 ↦ u)=TRUE
+  @g202 oddValid(l75 ↦ u)=TRUE
+  @g203 oddValid(l76 ↦ u)=TRUE
+  @g204 oddValid(l77 ↦ u)=TRUE
+  @g205 oddValid(l78 ↦ u)=TRUE
+  @g206 oddValid(l79 ↦ u)=TRUE
+  @g207 oddValid(l80 ↦ u)=TRUE
+  @g208 oddValid(l81 ↦ u)=TRUE
+  @g209 oddValid(l82 ↦ u)=TRUE
+  @g210 oddValid(l83 ↦ u)=TRUE
+  @g211 oddValid(l84 ↦ u)=TRUE
+  @g212 oddValid(l85 ↦ u)=TRUE
+  @g213 oddValid(l86 ↦ u)=TRUE
+  @g214 oddValid(l87 ↦ u)=TRUE
+  @g215 oddValid(l88 ↦ u)=TRUE
+  @g216 oddValid(l89 ↦ u)=TRUE
+  @g217 oddValid(l90 ↦ u)=TRUE
+  @g218 oddValid(l91 ↦ u)=TRUE
+  @g219 oddValid(l92 ↦ u)=TRUE
+  @g220 oddValid(l93 ↦ u)=TRUE
+  @g221 oddValid(l94 ↦ u)=TRUE
+  @g222 oddValid(l95 ↦ u)=TRUE
+  @g223 oddValid(l96 ↦ u)=TRUE
+  @g224 oddValid(l97 ↦ u)=TRUE
+  @g225 oddValid(l98 ↦ u)=TRUE
+  @g226 oddValid(l99 ↦ u)=TRUE
+  @g227 oddValid(l100 ↦ u)=TRUE
+  @g228 oddValid(l101 ↦ u)=TRUE
+  @g229 oddValid(l102 ↦ u)=TRUE
+  @g230 oddValid(l103 ↦ u)=TRUE
+  @g231 oddValid(l104 ↦ u)=TRUE
+  @g232 oddValid(l105 ↦ u)=TRUE
+  @g233 oddValid(l106 ↦ u)=TRUE
+  @g234 oddValid(l107 ↦ u)=TRUE
+  @g235 oddValid(l108 ↦ u)=TRUE
+  @g236 oddValid(l109 ↦ u)=TRUE
+  @g237 oddValid(l110 ↦ u)=TRUE
+  @g238 oddValid(l111 ↦ u)=TRUE
+  @g239 oddValid(l112 ↦ u)=TRUE
+  @g240 oddValid(l113 ↦ u)=TRUE
+  @g241 oddValid(l114 ↦ u)=TRUE
+  @g242 oddValid(l115 ↦ u)=TRUE
+  @g243 oddValid(l116 ↦ u)=TRUE
+  @g244 oddValid(l117 ↦ u)=TRUE
+  @g245 oddValid(l118 ↦ u)=TRUE
+  @g246 oddValid(l119 ↦ u)=TRUE
+  @g247 oddValid(l120 ↦ u)=TRUE
+  @g248 oddValid(l121 ↦ u)=TRUE
+  @g249 oddValid(l122 ↦ u)=TRUE
+  @g250 oddValid(l123 ↦ u)=TRUE
+  @g251 oddValid(l124 ↦ u)=TRUE
+  @g252 oddValid(l125 ↦ u)=FALSE
+  @g253 oddValid(l126 ↦ u)=FALSE
+  @cells_Override partition(Override,{rightToLeft},{neutral})
+  @cells_Count partition(Count,{c0},{c1},{c2},{c3},{c4},{c5},{c6},{c7},{c8},{c9},{c10},{c11},{c12},{c13},{c14},{c15},{c16},{c17},{c18},{c19},{c20},{c21},{c22},{c23},{c24},{c25},{c26},{c27},{c28},{c29},{c30},{c31},{c32},{c33},{c34},{c35},{c36},{c37},{c38},{c39},{c40},{c41},{c42},{c43},{c44},{c45},{c46},{c47},{c48},{c49},{c50},{c51},{c52},{c53},{c54},{c55},{c56},{c57},{c58},{c59},{c60},{c61},{c62},{c63},{c64},{c65},{c66},{c67},{c68},{c69},{c70},{c71},{c72},{c73},{c74},{c75},{c76},{c77},{c78},{c79},{c80},{c81},{c82},{c83},{c84},{c85},{c86},{c87},{c88},{c89},{c90},{c91},{c92},{c93},{c94},{c95},{c96},{c97},{c98},{c99},{c100},{c101},{c102},{c103},{c104},{c105},{c106},{c107},{c108},{c109},{c110},{c111},{c112},{c113},{c114},{c115},{c116},{c117},{c118},{c119},{c120},{c121},{c122},{c123},{c124},{c125},{cAbove})
+  @cells_Phase partition(Phase,{ready},{pushed})
+  @mem_initialStack initialStack∈Stack
+  @fn_pushedEntry pushedEntry∈Level×Unit→Entry
+  @fn_push push∈Stack×Entry→Stack
+  @cells_Height partition(Height,{h0},{h1},{h2},{h3},{h4},{h5},{h6},{h7},{h8},{h9},{h10},{h11},{h12},{h13},{h14},{h15},{h16},{h17},{h18},{h19},{h20},{h21},{h22},{h23},{h24},{h25},{h26},{h27},{h28},{h29},{h30},{h31},{h32},{h33},{h34},{h35},{h36},{h37},{h38},{h39},{h40},{h41},{h42},{h43},{h44},{h45},{h46},{h47},{h48},{h49},{h50},{h51},{h52},{h53},{h54},{h55},{h56},{h57},{h58},{h59},{h60},{h61},{h62},{h63},{h64},{h65},{h66},{h67},{h68},{h69},{h70},{h71},{h72},{h73},{h74},{h75},{h76},{h77},{h78},{h79},{h80},{h81},{h82},{h83},{h84},{h85},{h86},{h87},{h88},{h89},{h90},{h91},{h92},{h93},{h94},{h95},{h96},{h97},{h98},{h99},{h100},{h101},{h102},{h103},{h104},{h105},{h106},{h107},{h108},{h109},{h110},{h111},{h112},{h113},{h114},{h115},{h116},{h117},{h118},{h119},{h120},{h121},{h122},{h123},{h124},{h125},{h126},{h127})
+  @fn_next next∈Height×Unit→Height
+  @fn_belowFull belowFull∈Height×Unit→BOOL
+  @g254 next(h0 ↦ u)=h1
+  @g255 next(h1 ↦ u)=h2
+  @g256 next(h2 ↦ u)=h3
+  @g257 next(h3 ↦ u)=h4
+  @g258 next(h4 ↦ u)=h5
+  @g259 next(h5 ↦ u)=h6
+  @g260 next(h6 ↦ u)=h7
+  @g261 next(h7 ↦ u)=h8
+  @g262 next(h8 ↦ u)=h9
+  @g263 next(h9 ↦ u)=h10
+  @g264 next(h10 ↦ u)=h11
+  @g265 next(h11 ↦ u)=h12
+  @g266 next(h12 ↦ u)=h13
+  @g267 next(h13 ↦ u)=h14
+  @g268 next(h14 ↦ u)=h15
+  @g269 next(h15 ↦ u)=h16
+  @g270 next(h16 ↦ u)=h17
+  @g271 next(h17 ↦ u)=h18
+  @g272 next(h18 ↦ u)=h19
+  @g273 next(h19 ↦ u)=h20
+  @g274 next(h20 ↦ u)=h21
+  @g275 next(h21 ↦ u)=h22
+  @g276 next(h22 ↦ u)=h23
+  @g277 next(h23 ↦ u)=h24
+  @g278 next(h24 ↦ u)=h25
+  @g279 next(h25 ↦ u)=h26
+  @g280 next(h26 ↦ u)=h27
+  @g281 next(h27 ↦ u)=h28
+  @g282 next(h28 ↦ u)=h29
+  @g283 next(h29 ↦ u)=h30
+  @g284 next(h30 ↦ u)=h31
+  @g285 next(h31 ↦ u)=h32
+  @g286 next(h32 ↦ u)=h33
+  @g287 next(h33 ↦ u)=h34
+  @g288 next(h34 ↦ u)=h35
+  @g289 next(h35 ↦ u)=h36
+  @g290 next(h36 ↦ u)=h37
+  @g291 next(h37 ↦ u)=h38
+  @g292 next(h38 ↦ u)=h39
+  @g293 next(h39 ↦ u)=h40
+  @g294 next(h40 ↦ u)=h41
+  @g295 next(h41 ↦ u)=h42
+  @g296 next(h42 ↦ u)=h43
+  @g297 next(h43 ↦ u)=h44
+  @g298 next(h44 ↦ u)=h45
+  @g299 next(h45 ↦ u)=h46
+  @g300 next(h46 ↦ u)=h47
+  @g301 next(h47 ↦ u)=h48
+  @g302 next(h48 ↦ u)=h49
+  @g303 next(h49 ↦ u)=h50
+  @g304 next(h50 ↦ u)=h51
+  @g305 next(h51 ↦ u)=h52
+  @g306 next(h52 ↦ u)=h53
+  @g307 next(h53 ↦ u)=h54
+  @g308 next(h54 ↦ u)=h55
+  @g309 next(h55 ↦ u)=h56
+  @g310 next(h56 ↦ u)=h57
+  @g311 next(h57 ↦ u)=h58
+  @g312 next(h58 ↦ u)=h59
+  @g313 next(h59 ↦ u)=h60
+  @g314 next(h60 ↦ u)=h61
+  @g315 next(h61 ↦ u)=h62
+  @g316 next(h62 ↦ u)=h63
+  @g317 next(h63 ↦ u)=h64
+  @g318 next(h64 ↦ u)=h65
+  @g319 next(h65 ↦ u)=h66
+  @g320 next(h66 ↦ u)=h67
+  @g321 next(h67 ↦ u)=h68
+  @g322 next(h68 ↦ u)=h69
+  @g323 next(h69 ↦ u)=h70
+  @g324 next(h70 ↦ u)=h71
+  @g325 next(h71 ↦ u)=h72
+  @g326 next(h72 ↦ u)=h73
+  @g327 next(h73 ↦ u)=h74
+  @g328 next(h74 ↦ u)=h75
+  @g329 next(h75 ↦ u)=h76
+  @g330 next(h76 ↦ u)=h77
+  @g331 next(h77 ↦ u)=h78
+  @g332 next(h78 ↦ u)=h79
+  @g333 next(h79 ↦ u)=h80
+  @g334 next(h80 ↦ u)=h81
+  @g335 next(h81 ↦ u)=h82
+  @g336 next(h82 ↦ u)=h83
+  @g337 next(h83 ↦ u)=h84
+  @g338 next(h84 ↦ u)=h85
+  @g339 next(h85 ↦ u)=h86
+  @g340 next(h86 ↦ u)=h87
+  @g341 next(h87 ↦ u)=h88
+  @g342 next(h88 ↦ u)=h89
+  @g343 next(h89 ↦ u)=h90
+  @g344 next(h90 ↦ u)=h91
+  @g345 next(h91 ↦ u)=h92
+  @g346 next(h92 ↦ u)=h93
+  @g347 next(h93 ↦ u)=h94
+  @g348 next(h94 ↦ u)=h95
+  @g349 next(h95 ↦ u)=h96
+  @g350 next(h96 ↦ u)=h97
+  @g351 next(h97 ↦ u)=h98
+  @g352 next(h98 ↦ u)=h99
+  @g353 next(h99 ↦ u)=h100
+  @g354 next(h100 ↦ u)=h101
+  @g355 next(h101 ↦ u)=h102
+  @g356 next(h102 ↦ u)=h103
+  @g357 next(h103 ↦ u)=h104
+  @g358 next(h104 ↦ u)=h105
+  @g359 next(h105 ↦ u)=h106
+  @g360 next(h106 ↦ u)=h107
+  @g361 next(h107 ↦ u)=h108
+  @g362 next(h108 ↦ u)=h109
+  @g363 next(h109 ↦ u)=h110
+  @g364 next(h110 ↦ u)=h111
+  @g365 next(h111 ↦ u)=h112
+  @g366 next(h112 ↦ u)=h113
+  @g367 next(h113 ↦ u)=h114
+  @g368 next(h114 ↦ u)=h115
+  @g369 next(h115 ↦ u)=h116
+  @g370 next(h116 ↦ u)=h117
+  @g371 next(h117 ↦ u)=h118
+  @g372 next(h118 ↦ u)=h119
+  @g373 next(h119 ↦ u)=h120
+  @g374 next(h120 ↦ u)=h121
+  @g375 next(h121 ↦ u)=h122
+  @g376 next(h122 ↦ u)=h123
+  @g377 next(h123 ↦ u)=h124
+  @g378 next(h124 ↦ u)=h125
+  @g379 next(h125 ↦ u)=h126
+  @g380 next(h126 ↦ u)=h127
+  @g381 next(h127 ↦ u)=h127
+  @g382 belowFull(h0 ↦ u)=TRUE
+  @g383 belowFull(h1 ↦ u)=TRUE
+  @g384 belowFull(h2 ↦ u)=TRUE
+  @g385 belowFull(h3 ↦ u)=TRUE
+  @g386 belowFull(h4 ↦ u)=TRUE
+  @g387 belowFull(h5 ↦ u)=TRUE
+  @g388 belowFull(h6 ↦ u)=TRUE
+  @g389 belowFull(h7 ↦ u)=TRUE
+  @g390 belowFull(h8 ↦ u)=TRUE
+  @g391 belowFull(h9 ↦ u)=TRUE
+  @g392 belowFull(h10 ↦ u)=TRUE
+  @g393 belowFull(h11 ↦ u)=TRUE
+  @g394 belowFull(h12 ↦ u)=TRUE
+  @g395 belowFull(h13 ↦ u)=TRUE
+  @g396 belowFull(h14 ↦ u)=TRUE
+  @g397 belowFull(h15 ↦ u)=TRUE
+  @g398 belowFull(h16 ↦ u)=TRUE
+  @g399 belowFull(h17 ↦ u)=TRUE
+  @g400 belowFull(h18 ↦ u)=TRUE
+  @g401 belowFull(h19 ↦ u)=TRUE
+  @g402 belowFull(h20 ↦ u)=TRUE
+  @g403 belowFull(h21 ↦ u)=TRUE
+  @g404 belowFull(h22 ↦ u)=TRUE
+  @g405 belowFull(h23 ↦ u)=TRUE
+  @g406 belowFull(h24 ↦ u)=TRUE
+  @g407 belowFull(h25 ↦ u)=TRUE
+  @g408 belowFull(h26 ↦ u)=TRUE
+  @g409 belowFull(h27 ↦ u)=TRUE
+  @g410 belowFull(h28 ↦ u)=TRUE
+  @g411 belowFull(h29 ↦ u)=TRUE
+  @g412 belowFull(h30 ↦ u)=TRUE
+  @g413 belowFull(h31 ↦ u)=TRUE
+  @g414 belowFull(h32 ↦ u)=TRUE
+  @g415 belowFull(h33 ↦ u)=TRUE
+  @g416 belowFull(h34 ↦ u)=TRUE
+  @g417 belowFull(h35 ↦ u)=TRUE
+  @g418 belowFull(h36 ↦ u)=TRUE
+  @g419 belowFull(h37 ↦ u)=TRUE
+  @g420 belowFull(h38 ↦ u)=TRUE
+  @g421 belowFull(h39 ↦ u)=TRUE
+  @g422 belowFull(h40 ↦ u)=TRUE
+  @g423 belowFull(h41 ↦ u)=TRUE
+  @g424 belowFull(h42 ↦ u)=TRUE
+  @g425 belowFull(h43 ↦ u)=TRUE
+  @g426 belowFull(h44 ↦ u)=TRUE
+  @g427 belowFull(h45 ↦ u)=TRUE
+  @g428 belowFull(h46 ↦ u)=TRUE
+  @g429 belowFull(h47 ↦ u)=TRUE
+  @g430 belowFull(h48 ↦ u)=TRUE
+  @g431 belowFull(h49 ↦ u)=TRUE
+  @g432 belowFull(h50 ↦ u)=TRUE
+  @g433 belowFull(h51 ↦ u)=TRUE
+  @g434 belowFull(h52 ↦ u)=TRUE
+  @g435 belowFull(h53 ↦ u)=TRUE
+  @g436 belowFull(h54 ↦ u)=TRUE
+  @g437 belowFull(h55 ↦ u)=TRUE
+  @g438 belowFull(h56 ↦ u)=TRUE
+  @g439 belowFull(h57 ↦ u)=TRUE
+  @g440 belowFull(h58 ↦ u)=TRUE
+  @g441 belowFull(h59 ↦ u)=TRUE
+  @g442 belowFull(h60 ↦ u)=TRUE
+  @g443 belowFull(h61 ↦ u)=TRUE
+  @g444 belowFull(h62 ↦ u)=TRUE
+  @g445 belowFull(h63 ↦ u)=TRUE
+  @g446 belowFull(h64 ↦ u)=TRUE
+  @g447 belowFull(h65 ↦ u)=TRUE
+  @g448 belowFull(h66 ↦ u)=TRUE
+  @g449 belowFull(h67 ↦ u)=TRUE
+  @g450 belowFull(h68 ↦ u)=TRUE
+  @g451 belowFull(h69 ↦ u)=TRUE
+  @g452 belowFull(h70 ↦ u)=TRUE
+  @g453 belowFull(h71 ↦ u)=TRUE
+  @g454 belowFull(h72 ↦ u)=TRUE
+  @g455 belowFull(h73 ↦ u)=TRUE
+  @g456 belowFull(h74 ↦ u)=TRUE
+  @g457 belowFull(h75 ↦ u)=TRUE
+  @g458 belowFull(h76 ↦ u)=TRUE
+  @g459 belowFull(h77 ↦ u)=TRUE
+  @g460 belowFull(h78 ↦ u)=TRUE
+  @g461 belowFull(h79 ↦ u)=TRUE
+  @g462 belowFull(h80 ↦ u)=TRUE
+  @g463 belowFull(h81 ↦ u)=TRUE
+  @g464 belowFull(h82 ↦ u)=TRUE
+  @g465 belowFull(h83 ↦ u)=TRUE
+  @g466 belowFull(h84 ↦ u)=TRUE
+  @g467 belowFull(h85 ↦ u)=TRUE
+  @g468 belowFull(h86 ↦ u)=TRUE
+  @g469 belowFull(h87 ↦ u)=TRUE
+  @g470 belowFull(h88 ↦ u)=TRUE
+  @g471 belowFull(h89 ↦ u)=TRUE
+  @g472 belowFull(h90 ↦ u)=TRUE
+  @g473 belowFull(h91 ↦ u)=TRUE
+  @g474 belowFull(h92 ↦ u)=TRUE
+  @g475 belowFull(h93 ↦ u)=TRUE
+  @g476 belowFull(h94 ↦ u)=TRUE
+  @g477 belowFull(h95 ↦ u)=TRUE
+  @g478 belowFull(h96 ↦ u)=TRUE
+  @g479 belowFull(h97 ↦ u)=TRUE
+  @g480 belowFull(h98 ↦ u)=TRUE
+  @g481 belowFull(h99 ↦ u)=TRUE
+  @g482 belowFull(h100 ↦ u)=TRUE
+  @g483 belowFull(h101 ↦ u)=TRUE
+  @g484 belowFull(h102 ↦ u)=TRUE
+  @g485 belowFull(h103 ↦ u)=TRUE
+  @g486 belowFull(h104 ↦ u)=TRUE
+  @g487 belowFull(h105 ↦ u)=TRUE
+  @g488 belowFull(h106 ↦ u)=TRUE
+  @g489 belowFull(h107 ↦ u)=TRUE
+  @g490 belowFull(h108 ↦ u)=TRUE
+  @g491 belowFull(h109 ↦ u)=TRUE
+  @g492 belowFull(h110 ↦ u)=TRUE
+  @g493 belowFull(h111 ↦ u)=TRUE
+  @g494 belowFull(h112 ↦ u)=TRUE
+  @g495 belowFull(h113 ↦ u)=TRUE
+  @g496 belowFull(h114 ↦ u)=TRUE
+  @g497 belowFull(h115 ↦ u)=TRUE
+  @g498 belowFull(h116 ↦ u)=TRUE
+  @g499 belowFull(h117 ↦ u)=TRUE
+  @g500 belowFull(h118 ↦ u)=TRUE
+  @g501 belowFull(h119 ↦ u)=TRUE
+  @g502 belowFull(h120 ↦ u)=TRUE
+  @g503 belowFull(h121 ↦ u)=TRUE
+  @g504 belowFull(h122 ↦ u)=TRUE
+  @g505 belowFull(h123 ↦ u)=TRUE
+  @g506 belowFull(h124 ↦ u)=TRUE
+  @g507 belowFull(h125 ↦ u)=TRUE
+  @g508 belowFull(h126 ↦ u)=TRUE
+  @g509 belowFull(h127 ↦ u)=FALSE
+  @fn_levelOf levelOf∈Entry×Unit→Level
+  @g510 levelOf(pushedEntry(l0 ↦ u) ↦ u)=leastOdd(l0 ↦ u)
+  @g511 levelOf(pushedEntry(l1 ↦ u) ↦ u)=leastOdd(l1 ↦ u)
+  @g512 levelOf(pushedEntry(l2 ↦ u) ↦ u)=leastOdd(l2 ↦ u)
+  @g513 levelOf(pushedEntry(l3 ↦ u) ↦ u)=leastOdd(l3 ↦ u)
+  @g514 levelOf(pushedEntry(l4 ↦ u) ↦ u)=leastOdd(l4 ↦ u)
+  @g515 levelOf(pushedEntry(l5 ↦ u) ↦ u)=leastOdd(l5 ↦ u)
+  @g516 levelOf(pushedEntry(l6 ↦ u) ↦ u)=leastOdd(l6 ↦ u)
+  @g517 levelOf(pushedEntry(l7 ↦ u) ↦ u)=leastOdd(l7 ↦ u)
+  @g518 levelOf(pushedEntry(l8 ↦ u) ↦ u)=leastOdd(l8 ↦ u)
+  @g519 levelOf(pushedEntry(l9 ↦ u) ↦ u)=leastOdd(l9 ↦ u)
+  @g520 levelOf(pushedEntry(l10 ↦ u) ↦ u)=leastOdd(l10 ↦ u)
+  @g521 levelOf(pushedEntry(l11 ↦ u) ↦ u)=leastOdd(l11 ↦ u)
+  @g522 levelOf(pushedEntry(l12 ↦ u) ↦ u)=leastOdd(l12 ↦ u)
+  @g523 levelOf(pushedEntry(l13 ↦ u) ↦ u)=leastOdd(l13 ↦ u)
+  @g524 levelOf(pushedEntry(l14 ↦ u) ↦ u)=leastOdd(l14 ↦ u)
+  @g525 levelOf(pushedEntry(l15 ↦ u) ↦ u)=leastOdd(l15 ↦ u)
+  @g526 levelOf(pushedEntry(l16 ↦ u) ↦ u)=leastOdd(l16 ↦ u)
+  @g527 levelOf(pushedEntry(l17 ↦ u) ↦ u)=leastOdd(l17 ↦ u)
+  @g528 levelOf(pushedEntry(l18 ↦ u) ↦ u)=leastOdd(l18 ↦ u)
+  @g529 levelOf(pushedEntry(l19 ↦ u) ↦ u)=leastOdd(l19 ↦ u)
+  @g530 levelOf(pushedEntry(l20 ↦ u) ↦ u)=leastOdd(l20 ↦ u)
+  @g531 levelOf(pushedEntry(l21 ↦ u) ↦ u)=leastOdd(l21 ↦ u)
+  @g532 levelOf(pushedEntry(l22 ↦ u) ↦ u)=leastOdd(l22 ↦ u)
+  @g533 levelOf(pushedEntry(l23 ↦ u) ↦ u)=leastOdd(l23 ↦ u)
+  @g534 levelOf(pushedEntry(l24 ↦ u) ↦ u)=leastOdd(l24 ↦ u)
+  @g535 levelOf(pushedEntry(l25 ↦ u) ↦ u)=leastOdd(l25 ↦ u)
+  @g536 levelOf(pushedEntry(l26 ↦ u) ↦ u)=leastOdd(l26 ↦ u)
+  @g537 levelOf(pushedEntry(l27 ↦ u) ↦ u)=leastOdd(l27 ↦ u)
+  @g538 levelOf(pushedEntry(l28 ↦ u) ↦ u)=leastOdd(l28 ↦ u)
+  @g539 levelOf(pushedEntry(l29 ↦ u) ↦ u)=leastOdd(l29 ↦ u)
+  @g540 levelOf(pushedEntry(l30 ↦ u) ↦ u)=leastOdd(l30 ↦ u)
+  @g541 levelOf(pushedEntry(l31 ↦ u) ↦ u)=leastOdd(l31 ↦ u)
+  @g542 levelOf(pushedEntry(l32 ↦ u) ↦ u)=leastOdd(l32 ↦ u)
+  @g543 levelOf(pushedEntry(l33 ↦ u) ↦ u)=leastOdd(l33 ↦ u)
+  @g544 levelOf(pushedEntry(l34 ↦ u) ↦ u)=leastOdd(l34 ↦ u)
+  @g545 levelOf(pushedEntry(l35 ↦ u) ↦ u)=leastOdd(l35 ↦ u)
+  @g546 levelOf(pushedEntry(l36 ↦ u) ↦ u)=leastOdd(l36 ↦ u)
+  @g547 levelOf(pushedEntry(l37 ↦ u) ↦ u)=leastOdd(l37 ↦ u)
+  @g548 levelOf(pushedEntry(l38 ↦ u) ↦ u)=leastOdd(l38 ↦ u)
+  @g549 levelOf(pushedEntry(l39 ↦ u) ↦ u)=leastOdd(l39 ↦ u)
+  @g550 levelOf(pushedEntry(l40 ↦ u) ↦ u)=leastOdd(l40 ↦ u)
+  @g551 levelOf(pushedEntry(l41 ↦ u) ↦ u)=leastOdd(l41 ↦ u)
+  @g552 levelOf(pushedEntry(l42 ↦ u) ↦ u)=leastOdd(l42 ↦ u)
+  @g553 levelOf(pushedEntry(l43 ↦ u) ↦ u)=leastOdd(l43 ↦ u)
+  @g554 levelOf(pushedEntry(l44 ↦ u) ↦ u)=leastOdd(l44 ↦ u)
+  @g555 levelOf(pushedEntry(l45 ↦ u) ↦ u)=leastOdd(l45 ↦ u)
+  @g556 levelOf(pushedEntry(l46 ↦ u) ↦ u)=leastOdd(l46 ↦ u)
+  @g557 levelOf(pushedEntry(l47 ↦ u) ↦ u)=leastOdd(l47 ↦ u)
+  @g558 levelOf(pushedEntry(l48 ↦ u) ↦ u)=leastOdd(l48 ↦ u)
+  @g559 levelOf(pushedEntry(l49 ↦ u) ↦ u)=leastOdd(l49 ↦ u)
+  @g560 levelOf(pushedEntry(l50 ↦ u) ↦ u)=leastOdd(l50 ↦ u)
+  @g561 levelOf(pushedEntry(l51 ↦ u) ↦ u)=leastOdd(l51 ↦ u)
+  @g562 levelOf(pushedEntry(l52 ↦ u) ↦ u)=leastOdd(l52 ↦ u)
+  @g563 levelOf(pushedEntry(l53 ↦ u) ↦ u)=leastOdd(l53 ↦ u)
+  @g564 levelOf(pushedEntry(l54 ↦ u) ↦ u)=leastOdd(l54 ↦ u)
+  @g565 levelOf(pushedEntry(l55 ↦ u) ↦ u)=leastOdd(l55 ↦ u)
+  @g566 levelOf(pushedEntry(l56 ↦ u) ↦ u)=leastOdd(l56 ↦ u)
+  @g567 levelOf(pushedEntry(l57 ↦ u) ↦ u)=leastOdd(l57 ↦ u)
+  @g568 levelOf(pushedEntry(l58 ↦ u) ↦ u)=leastOdd(l58 ↦ u)
+  @g569 levelOf(pushedEntry(l59 ↦ u) ↦ u)=leastOdd(l59 ↦ u)
+  @g570 levelOf(pushedEntry(l60 ↦ u) ↦ u)=leastOdd(l60 ↦ u)
+  @g571 levelOf(pushedEntry(l61 ↦ u) ↦ u)=leastOdd(l61 ↦ u)
+  @g572 levelOf(pushedEntry(l62 ↦ u) ↦ u)=leastOdd(l62 ↦ u)
+  @g573 levelOf(pushedEntry(l63 ↦ u) ↦ u)=leastOdd(l63 ↦ u)
+  @g574 levelOf(pushedEntry(l64 ↦ u) ↦ u)=leastOdd(l64 ↦ u)
+  @g575 levelOf(pushedEntry(l65 ↦ u) ↦ u)=leastOdd(l65 ↦ u)
+  @g576 levelOf(pushedEntry(l66 ↦ u) ↦ u)=leastOdd(l66 ↦ u)
+  @g577 levelOf(pushedEntry(l67 ↦ u) ↦ u)=leastOdd(l67 ↦ u)
+  @g578 levelOf(pushedEntry(l68 ↦ u) ↦ u)=leastOdd(l68 ↦ u)
+  @g579 levelOf(pushedEntry(l69 ↦ u) ↦ u)=leastOdd(l69 ↦ u)
+  @g580 levelOf(pushedEntry(l70 ↦ u) ↦ u)=leastOdd(l70 ↦ u)
+  @g581 levelOf(pushedEntry(l71 ↦ u) ↦ u)=leastOdd(l71 ↦ u)
+  @g582 levelOf(pushedEntry(l72 ↦ u) ↦ u)=leastOdd(l72 ↦ u)
+  @g583 levelOf(pushedEntry(l73 ↦ u) ↦ u)=leastOdd(l73 ↦ u)
+  @g584 levelOf(pushedEntry(l74 ↦ u) ↦ u)=leastOdd(l74 ↦ u)
+  @g585 levelOf(pushedEntry(l75 ↦ u) ↦ u)=leastOdd(l75 ↦ u)
+  @g586 levelOf(pushedEntry(l76 ↦ u) ↦ u)=leastOdd(l76 ↦ u)
+  @g587 levelOf(pushedEntry(l77 ↦ u) ↦ u)=leastOdd(l77 ↦ u)
+  @g588 levelOf(pushedEntry(l78 ↦ u) ↦ u)=leastOdd(l78 ↦ u)
+  @g589 levelOf(pushedEntry(l79 ↦ u) ↦ u)=leastOdd(l79 ↦ u)
+  @g590 levelOf(pushedEntry(l80 ↦ u) ↦ u)=leastOdd(l80 ↦ u)
+  @g591 levelOf(pushedEntry(l81 ↦ u) ↦ u)=leastOdd(l81 ↦ u)
+  @g592 levelOf(pushedEntry(l82 ↦ u) ↦ u)=leastOdd(l82 ↦ u)
+  @g593 levelOf(pushedEntry(l83 ↦ u) ↦ u)=leastOdd(l83 ↦ u)
+  @g594 levelOf(pushedEntry(l84 ↦ u) ↦ u)=leastOdd(l84 ↦ u)
+  @g595 levelOf(pushedEntry(l85 ↦ u) ↦ u)=leastOdd(l85 ↦ u)
+  @g596 levelOf(pushedEntry(l86 ↦ u) ↦ u)=leastOdd(l86 ↦ u)
+  @g597 levelOf(pushedEntry(l87 ↦ u) ↦ u)=leastOdd(l87 ↦ u)
+  @g598 levelOf(pushedEntry(l88 ↦ u) ↦ u)=leastOdd(l88 ↦ u)
+  @g599 levelOf(pushedEntry(l89 ↦ u) ↦ u)=leastOdd(l89 ↦ u)
+  @g600 levelOf(pushedEntry(l90 ↦ u) ↦ u)=leastOdd(l90 ↦ u)
+  @g601 levelOf(pushedEntry(l91 ↦ u) ↦ u)=leastOdd(l91 ↦ u)
+  @g602 levelOf(pushedEntry(l92 ↦ u) ↦ u)=leastOdd(l92 ↦ u)
+  @g603 levelOf(pushedEntry(l93 ↦ u) ↦ u)=leastOdd(l93 ↦ u)
+  @g604 levelOf(pushedEntry(l94 ↦ u) ↦ u)=leastOdd(l94 ↦ u)
+  @g605 levelOf(pushedEntry(l95 ↦ u) ↦ u)=leastOdd(l95 ↦ u)
+  @g606 levelOf(pushedEntry(l96 ↦ u) ↦ u)=leastOdd(l96 ↦ u)
+  @g607 levelOf(pushedEntry(l97 ↦ u) ↦ u)=leastOdd(l97 ↦ u)
+  @g608 levelOf(pushedEntry(l98 ↦ u) ↦ u)=leastOdd(l98 ↦ u)
+  @g609 levelOf(pushedEntry(l99 ↦ u) ↦ u)=leastOdd(l99 ↦ u)
+  @g610 levelOf(pushedEntry(l100 ↦ u) ↦ u)=leastOdd(l100 ↦ u)
+  @g611 levelOf(pushedEntry(l101 ↦ u) ↦ u)=leastOdd(l101 ↦ u)
+  @g612 levelOf(pushedEntry(l102 ↦ u) ↦ u)=leastOdd(l102 ↦ u)
+  @g613 levelOf(pushedEntry(l103 ↦ u) ↦ u)=leastOdd(l103 ↦ u)
+  @g614 levelOf(pushedEntry(l104 ↦ u) ↦ u)=leastOdd(l104 ↦ u)
+  @g615 levelOf(pushedEntry(l105 ↦ u) ↦ u)=leastOdd(l105 ↦ u)
+  @g616 levelOf(pushedEntry(l106 ↦ u) ↦ u)=leastOdd(l106 ↦ u)
+  @g617 levelOf(pushedEntry(l107 ↦ u) ↦ u)=leastOdd(l107 ↦ u)
+  @g618 levelOf(pushedEntry(l108 ↦ u) ↦ u)=leastOdd(l108 ↦ u)
+  @g619 levelOf(pushedEntry(l109 ↦ u) ↦ u)=leastOdd(l109 ↦ u)
+  @g620 levelOf(pushedEntry(l110 ↦ u) ↦ u)=leastOdd(l110 ↦ u)
+  @g621 levelOf(pushedEntry(l111 ↦ u) ↦ u)=leastOdd(l111 ↦ u)
+  @g622 levelOf(pushedEntry(l112 ↦ u) ↦ u)=leastOdd(l112 ↦ u)
+  @g623 levelOf(pushedEntry(l113 ↦ u) ↦ u)=leastOdd(l113 ↦ u)
+  @g624 levelOf(pushedEntry(l114 ↦ u) ↦ u)=leastOdd(l114 ↦ u)
+  @g625 levelOf(pushedEntry(l115 ↦ u) ↦ u)=leastOdd(l115 ↦ u)
+  @g626 levelOf(pushedEntry(l116 ↦ u) ↦ u)=leastOdd(l116 ↦ u)
+  @g627 levelOf(pushedEntry(l117 ↦ u) ↦ u)=leastOdd(l117 ↦ u)
+  @g628 levelOf(pushedEntry(l118 ↦ u) ↦ u)=leastOdd(l118 ↦ u)
+  @g629 levelOf(pushedEntry(l119 ↦ u) ↦ u)=leastOdd(l119 ↦ u)
+  @g630 levelOf(pushedEntry(l120 ↦ u) ↦ u)=leastOdd(l120 ↦ u)
+  @g631 levelOf(pushedEntry(l121 ↦ u) ↦ u)=leastOdd(l121 ↦ u)
+  @g632 levelOf(pushedEntry(l122 ↦ u) ↦ u)=leastOdd(l122 ↦ u)
+  @g633 levelOf(pushedEntry(l123 ↦ u) ↦ u)=leastOdd(l123 ↦ u)
+  @g634 levelOf(pushedEntry(l124 ↦ u) ↦ u)=leastOdd(l124 ↦ u)
+  @g635 levelOf(pushedEntry(l125 ↦ u) ↦ u)=leastOdd(l125 ↦ u)
+  @g636 levelOf(pushedEntry(l126 ↦ u) ↦ u)=leastOdd(l126 ↦ u)
+
+end

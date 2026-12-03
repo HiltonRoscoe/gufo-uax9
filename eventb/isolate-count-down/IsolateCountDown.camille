@@ -1,0 +1,29 @@
+machine IsolateCountDown /* X6a decrements the overflow isolate count by one when that count is not zero. The predecessor is exact from 1 through 125. The top element above 125 stays there. */
+
+sees IsolateCountDownCtx
+
+variables
+  phase
+  overflowIsolate
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_overflowIsolate overflowIsolate∈Count
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_overflowIsolate overflowIsolate ≔ c1
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 phase=pending
+  @grd2 zeroOf(overflowIsolate ↦ u)=nonzero
+  then
+  @act1 phase ≔ stepped
+  @act2 overflowIsolate ≔ pred(overflowIsolate ↦ u)
+  end
+
+end

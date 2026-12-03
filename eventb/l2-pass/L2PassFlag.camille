@@ -1,0 +1,46 @@
+machine L2PassFlag /* L2 reverses each contiguous sequence at the cursor's level or higher, then steps the cursor to the next lower level. The predecessor is tabulated from 126 down through 0, so a level that is not present in the line is still a step. Level 1, the lowest odd level, is still reversed. */
+
+refines L2Pass
+
+sees L2PassCtx
+
+variables
+  phase
+  text
+  offset
+  cursor
+  done
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_text text∈Text
+  @typing_offset offset∈Offset
+  @typing_cursor cursor∈Level
+  @typing_done done∈BOOL
+  @glue phase=stepped⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ reversing
+  @init_text text ≔ initialText
+  @init_offset offset ≔ initialOffset
+  @init_cursor cursor ≔ l2
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  refines occur
+  where
+  @grd1 phase=reversing
+  @grd2 covers(text ↦ offset)=TRUE
+  @grd3 stillReversing(cursor ↦ u)=TRUE
+  then
+  @act1 phase ≔ stepped
+  @act2 text ≔ reverseRun(text ↦ cursor)
+  @act3 cursor ≔ lower(cursor ↦ u)
+  @act4 offset ≔ advance(text ↦ offset)
+  @act_done done ≔ TRUE
+  end
+
+end

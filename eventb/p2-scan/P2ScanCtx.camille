@@ -1,0 +1,32 @@
+context P2ScanCtx /* P2 walks forward to the first L, AL, or R, skipping from an isolate initiator through its matching PDI. The sequence and the offset are the walk. The advance function is that skip. The character found is the observed strong type. */
+
+sets
+  Strong
+  CharacterSequence
+  Offset
+  Phase
+
+constants
+  foundNone
+  foundL
+  foundAL
+  foundR
+  initialSequence
+  initialOffset
+  covers
+  advance
+  observed
+  scanning
+  decided
+
+axioms
+  @cells_Strong partition(Strong,{foundNone},{foundL},{foundAL},{foundR})
+  @mem_initialSequence initialSequence∈CharacterSequence
+  @mem_initialOffset initialOffset∈Offset
+  @fn_covers covers∈CharacterSequence×Offset→BOOL
+  @fn_advance advance∈CharacterSequence×Offset→Offset
+  @g0 covers(initialSequence ↦ initialOffset)=TRUE
+  @fn_observed observed∈CharacterSequence×Offset→Strong
+  @cells_Phase partition(Phase,{scanning},{decided})
+
+end

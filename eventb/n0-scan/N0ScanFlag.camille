@@ -1,0 +1,44 @@
+machine N0ScanFlag /* N0 inspects the characters enclosed by a bracket pair, in an order that may pass over text outside the isolating run. The enclosed function is that inspection, and it yields a strong direction or none. */
+
+refines N0Scan
+
+sees N0ScanCtx
+
+variables
+  sequence
+  offset
+  phase
+  found
+  done
+
+invariants
+  @typing_sequence sequence∈CharacterSequence
+  @typing_offset offset∈Offset
+  @typing_phase phase∈Phase
+  @typing_found found∈Found
+  @typing_done done∈BOOL
+  @glue phase=decided⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_sequence sequence ≔ initialSequence
+  @init_offset offset ≔ initialOffset
+  @init_phase phase ≔ scanning
+  @init_found found ≔ noneFound
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  refines occur
+  where
+  @grd1 covers(sequence ↦ offset)=TRUE
+  @grd2 phase=scanning
+  then
+  @act1 phase ≔ decided
+  @act2 found ≔ enclosed(sequence ↦ offset)
+  @act3 offset ≔ advance(sequence ↦ offset)
+  @act_done done ≔ TRUE
+  end
+
+end

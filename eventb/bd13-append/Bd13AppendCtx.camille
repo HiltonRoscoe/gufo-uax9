@@ -1,0 +1,35 @@
+context Bd13AppendCtx /* BD13 appends the level run that starts with the matching PDI while the current run ends in an isolate initiator that has one. The runs are a sequence of level runs, and the offset walks that sequence. */
+
+sets
+  LevelRun
+  RunSequence
+  CharacterSequence
+  Offset
+  Phase
+
+constants
+  initialRuns
+  initialSequence
+  initialOffset
+  covers
+  advance
+  endsWithMatched
+  nextRun
+  appendRun
+  scanning
+  appended
+
+axioms
+  @mem_initialRuns initialRuns∈RunSequence
+  @mem_initialSequence initialSequence∈CharacterSequence
+  @mem_initialOffset initialOffset∈Offset
+  @fn_covers covers∈CharacterSequence×Offset→BOOL
+  @fn_advance advance∈CharacterSequence×Offset→Offset
+  @g0 covers(initialSequence ↦ initialOffset)=TRUE
+  @fn_endsWithMatched endsWithMatched∈CharacterSequence×Offset→BOOL
+  @fn_nextRun nextRun∈CharacterSequence×Offset→LevelRun
+  @fn_appendRun appendRun∈RunSequence×LevelRun→RunSequence
+  @g1 endsWithMatched(initialSequence ↦ initialOffset)=TRUE
+  @cells_Phase partition(Phase,{scanning},{appended})
+
+end

@@ -1,0 +1,39 @@
+machine IsolateCountUp /* X5a and X5b increment the overflow isolate count by one when the new level is not valid or either overflow count is already nonzero. The successor is exact from 0 through 125, and a count above 125 stays at cAbove. */
+
+sees IsolateCountUpCtx
+
+variables
+  phase
+  level
+  kind
+  overflowIsolate
+  overflowEmbedding
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_level level∈Level
+  @typing_kind kind∈Kind
+  @typing_overflowIsolate overflowIsolate∈Count
+  @typing_overflowEmbedding overflowEmbedding∈Count
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_level level ≔ l125
+  @init_kind kind ≔ oddStep
+  @init_overflowIsolate overflowIsolate ≔ c0
+  @init_overflowEmbedding overflowEmbedding ≔ c0
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 phase=pending
+  @grd2 kind∈{oddStep,evenStep}
+  @grd3 mayPush(pushAllowed(level ↦ kind) ↦ bothZero(zeroOf(overflowIsolate ↦ u) ↦ zeroOf(overflowEmbedding ↦ u)))=FALSE
+  then
+  @act1 phase ≔ stepped
+  @act2 overflowIsolate ≔ succ(overflowIsolate ↦ u)
+  end
+
+end
