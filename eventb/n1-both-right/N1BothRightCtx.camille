@@ -1,0 +1,13 @@
+context N1BothRightCtx /* Machine state for this development. These constants are not OWL individuals. N1 sets an NI to R when both sides have R influence. EN and AN count as R for this rule. */
+
+sets
+  CharType
+
+constants
+  typeNI
+  typeR
+
+axioms
+  @cells_CharType partition(CharType,{typeNI},{typeR})
+
+end

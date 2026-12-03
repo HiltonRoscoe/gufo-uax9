@@ -1,0 +1,13 @@
+context W1TakePreviousCtx /* Machine state for this development. These constants are not OWL individuals. W1 changes NSM to the previous character's type when that character is not an isolate initiator or a PDI. */
+
+sets
+  CharType
+
+constants
+  typeNSM
+  earlier
+
+axioms
+  @cells_CharType partition(CharType,{typeNSM},{earlier})
+
+end

@@ -47,11 +47,19 @@ docs/clause-map.md                             clause to phase map
 tests are under src/test/java
 skills/ontology-inconsistency-triage/
 skills/ontologize-spec/
+skills/eventb-spec-reading/
 ci/gate.ps1
+eventb/                                        Camille developments and eventb/coverage.ttl
 ```
 
-The twenty-three bidirectional character types, the three override states, the thirty-three named rules, and the six higher-level protocols are abstract individuals. The initiator-matching scans and the bracket pairing table are recorded: they are ordered scans over the character database, and this ontology does not copy that table. Modules of this specification import the spine. Do not add classes to another specification's namespace.
-
-This repository stays in OWL. No Event-B context, machine, or coverage registry is added.
+The twenty-three bidirectional character types, the three override states, the thirty-three named rules, and the six higher-level protocols are abstract individuals. The initiator-matching scans and the bracket pairing table are recorded in the ontology: they are ordered scans over the character database, and this ontology does not copy that table. Modules of this specification import the spine. Do not add classes to another specification's namespace.
 
 Each later phase is one module, one A-box, and one catalog. A normative production is encoded, or recorded with a rationale that names an expressivity limit.
+
+## Event-B
+
+The Bidirectional Algorithm is read as Camille under `eventb/`. Each directory is one development: a context, an abstract machine, and a concrete machine that adds a flag. `eventb/coverage.ttl` is the registry. It imports `https://hiltonroscoe.com/ns/gufo/eventb-coverage#` and the ontology does not import it. Rodin saves are not committed. `.github/workflows/eventb.yml` runs the proof.
+
+A rule name stays an abstract individual. The machines do not reclassify it as an event. Levels, character classes, override state, counters, and bracket results are variables of the machine when the rules document does not import the module that names the corresponding class. Those constants are not the OWL individuals, and they do not add or drop a member of a closed enumeration.
+
+Where the after-state is a numeric successor or an order of characters, the coverage row records the rejection: this translator has no arithmetic and no sequences. The branch that can be stated with equality and membership is still a machine. Higher-level protocols that may take more than one after-state are recorded as unresolved.

@@ -1,0 +1,60 @@
+machine X1LevelZeroFlag /* The flag is true exactly when the abstract after-state holds. */
+
+refines X1LevelZero
+
+sees X1LevelZeroCtx
+
+variables
+  begun
+  level
+  paragraphLevel
+  override
+  isolate
+  overflowIsolate
+  overflowEmbedding
+  validIsolate
+  done
+
+invariants
+  @typing_begun begun∈BOOL
+  @typing_level level∈Level
+  @typing_paragraphLevel paragraphLevel∈Level
+  @typing_override override∈Override
+  @typing_isolate isolate∈BOOL
+  @typing_overflowIsolate overflowIsolate∈BOOL
+  @typing_overflowEmbedding overflowEmbedding∈BOOL
+  @typing_validIsolate validIsolate∈BOOL
+  @typing_done done∈BOOL
+  @glue begun=TRUE⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_begun begun ≔ FALSE
+  @init_level level ≔ unset
+  @init_paragraphLevel paragraphLevel ≔ zero
+  @init_override override ≔ rightToLeft
+  @init_isolate isolate ≔ TRUE
+  @init_overflowIsolate overflowIsolate ≔ TRUE
+  @init_overflowEmbedding overflowEmbedding ≔ TRUE
+  @init_validIsolate validIsolate ≔ TRUE
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Same guards as the abstract event, plus the flag. */
+  refines occur
+  where
+  @grd1 begun=FALSE
+  @grd2 paragraphLevel=zero
+  then
+  @act1 begun ≔ TRUE
+  @act2 level ≔ zero
+  @act3 override ≔ neutral
+  @act4 isolate ≔ FALSE
+  @act5 overflowIsolate ≔ FALSE
+  @act6 overflowEmbedding ≔ FALSE
+  @act7 validIsolate ≔ FALSE
+  @act_done done ≔ TRUE
+  end
+
+end

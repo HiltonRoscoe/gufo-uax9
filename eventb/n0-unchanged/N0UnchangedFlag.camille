@@ -1,0 +1,40 @@
+machine N0UnchangedFlag /* The flag is true exactly when the abstract after-state holds. */
+
+refines N0Unchanged
+
+sees N0UnchangedCtx
+
+variables
+  phase
+  noStrong
+  inRun
+  done
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_noStrong noStrong∈BOOL
+  @typing_inRun inRun∈BOOL
+  @typing_done done∈BOOL
+  @glue phase=kept⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_noStrong noStrong ≔ TRUE
+  @init_inRun inRun ≔ TRUE
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Same guards as the abstract event, plus the flag. */
+  refines occur
+  where
+  @grd1 phase=pending
+  @grd2 noStrong=TRUE
+  @grd3 inRun=TRUE
+  then
+  @act1 phase ≔ kept
+  @act_done done ≔ TRUE
+  end
+
+end

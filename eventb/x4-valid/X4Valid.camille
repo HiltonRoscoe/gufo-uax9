@@ -1,0 +1,45 @@
+machine X4Valid /* A valid RLO pushes an entry whose override is right-to-left and whose isolate status is false. */
+
+sees X4ValidCtx
+
+variables
+  validLevel
+  overflowIsolate
+  overflowEmbedding
+  override
+  isolate
+  pushed
+
+invariants
+  @typing_validLevel validLevel∈BOOL
+  @typing_overflowIsolate overflowIsolate∈BOOL
+  @typing_overflowEmbedding overflowEmbedding∈BOOL
+  @typing_override override∈Override
+  @typing_isolate isolate∈BOOL
+  @typing_pushed pushed∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_validLevel validLevel ≔ TRUE
+  @init_overflowIsolate overflowIsolate ≔ FALSE
+  @init_overflowEmbedding overflowEmbedding ≔ FALSE
+  @init_override override ≔ neutral
+  @init_isolate isolate ≔ TRUE
+  @init_pushed pushed ≔ FALSE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 validLevel=TRUE
+  @grd2 overflowIsolate=FALSE
+  @grd3 overflowEmbedding=FALSE
+  @grd4 override=neutral
+  @grd5 pushed=FALSE
+  then
+  @act1 override ≔ rightToLeft
+  @act2 isolate ≔ FALSE
+  @act3 pushed ≔ TRUE
+  end
+
+end

@@ -1,0 +1,33 @@
+machine Bd9Unmatched /* BD9 records no matching PDI when the scan reaches the end of the paragraph without the counter returning to zero. */
+
+sees Bd9UnmatchedCtx
+
+variables
+  scan
+  match
+  counterAtZero
+
+invariants
+  @typing_scan scan∈Scan
+  @typing_match match∈Match
+  @typing_counterAtZero counterAtZero∈BOOL
+  @fix_match match=none
+
+events
+  event INITIALISATION
+  then
+  @init_scan scan ≔ running
+  @init_match match ≔ none
+  @init_counterAtZero counterAtZero ≔ FALSE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 scan=running
+  @grd2 match=none
+  @grd3 counterAtZero=FALSE
+  then
+  @act1 scan ≔ finished
+  end
+
+end

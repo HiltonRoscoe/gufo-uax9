@@ -1,0 +1,17 @@
+context N2EvenLeftCtx /* Machine state for this development. These constants are not OWL individuals. N2 sets a remaining NI to L when its embedding level is even. */
+
+sets
+  CharType
+  Parity
+
+constants
+  typeNI
+  typeL
+  even
+  odd
+
+axioms
+  @cells_CharType partition(CharType,{typeNI},{typeL})
+  @cells_Parity partition(Parity,{even},{odd})
+
+end

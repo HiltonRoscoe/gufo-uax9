@@ -1,0 +1,13 @@
+context L3MarksFollowCtx /* Machine state for this development. These constants are not OWL individuals. L3 places combining marks after their base when the rendering engine expects the marks to follow the base. */
+
+sets
+  Order
+
+constants
+  precede
+  follow
+
+axioms
+  @cells_Order partition(Order,{precede},{follow})
+
+end

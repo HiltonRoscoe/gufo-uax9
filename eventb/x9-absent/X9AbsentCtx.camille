@@ -1,0 +1,13 @@
+context X9AbsentCtx /* Machine state for this development. These constants are not OWL individuals. X9 treats RLE, LRE, RLO, LRO, PDF, and BN as absent for every rule after the explicit pass. */
+
+sets
+  Presence
+
+constants
+  present
+  absent
+
+axioms
+  @cells_Presence partition(Presence,{present},{absent})
+
+end

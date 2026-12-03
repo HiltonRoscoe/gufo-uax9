@@ -1,0 +1,13 @@
+context L4PlainCtx /* Machine state for this development. These constants are not OWL individuals. L4 does not mirror a character when its resolved direction is not R or Bidi_Mirrored is not Yes. */
+
+sets
+  Cause
+
+constants
+  notRight
+  propertyNo
+
+axioms
+  @cells_Cause partition(Cause,{notRight},{propertyNo})
+
+end

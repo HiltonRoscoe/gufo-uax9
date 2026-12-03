@@ -1,0 +1,17 @@
+context X5cAsLriCtx /* Machine state for this development. These constants are not OWL individuals. X5c treats an FSI as an LRI when the characters inside it do not resolve to paragraph level one. */
+
+sets
+  Choice
+  Level
+
+constants
+  pending
+  asLri
+  zero
+  one
+
+axioms
+  @cells_Choice partition(Choice,{pending},{asLri})
+  @cells_Level partition(Level,{zero},{one})
+
+end

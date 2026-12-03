@@ -1,0 +1,18 @@
+context XIsolateValidCtx /* Machine state for this development. These constants are not OWL individuals. A valid RLI or LRI pushes a neutral entry whose isolate status is true when both overflow counts are zero. */
+
+sets
+  Initiator
+  Override
+
+constants
+  rli
+  lri
+  neutral
+  rightToLeft
+  leftToRight
+
+axioms
+  @cells_Initiator partition(Initiator,{rli},{lri})
+  @cells_Override partition(Override,{neutral},{rightToLeft},{leftToRight})
+
+end

@@ -1,0 +1,53 @@
+machine X4ValidFlag /* The flag is true exactly when the abstract after-state holds. */
+
+refines X4Valid
+
+sees X4ValidCtx
+
+variables
+  validLevel
+  overflowIsolate
+  overflowEmbedding
+  override
+  isolate
+  pushed
+  done
+
+invariants
+  @typing_validLevel validLevel∈BOOL
+  @typing_overflowIsolate overflowIsolate∈BOOL
+  @typing_overflowEmbedding overflowEmbedding∈BOOL
+  @typing_override override∈Override
+  @typing_isolate isolate∈BOOL
+  @typing_pushed pushed∈BOOL
+  @typing_done done∈BOOL
+  @glue override=rightToLeft⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_validLevel validLevel ≔ TRUE
+  @init_overflowIsolate overflowIsolate ≔ FALSE
+  @init_overflowEmbedding overflowEmbedding ≔ FALSE
+  @init_override override ≔ neutral
+  @init_isolate isolate ≔ TRUE
+  @init_pushed pushed ≔ FALSE
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Same guards as the abstract event, plus the flag. */
+  refines occur
+  where
+  @grd1 validLevel=TRUE
+  @grd2 overflowIsolate=FALSE
+  @grd3 overflowEmbedding=FALSE
+  @grd4 override=neutral
+  @grd5 pushed=FALSE
+  then
+  @act1 override ≔ rightToLeft
+  @act2 isolate ≔ FALSE
+  @act3 pushed ≔ TRUE
+  @act_done done ≔ TRUE
+  end
+
+end

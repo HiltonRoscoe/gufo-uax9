@@ -1,0 +1,32 @@
+machine P1SplitFlag /* The flag is true exactly when the abstract after-state holds. */
+
+refines P1Split
+
+sees P1SplitCtx
+
+variables
+  phase
+  done
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_done done∈BOOL
+  @glue phase=split⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ joined
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Same guards as the abstract event, plus the flag. */
+  refines occur
+  where
+  @grd1 phase=joined
+  then
+  @act1 phase ≔ split
+  @act_done done ≔ TRUE
+  end
+
+end

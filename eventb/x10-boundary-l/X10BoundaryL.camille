@@ -1,0 +1,32 @@
+machine X10BoundaryL /* X10 sets a start-of-sequence or end-of-sequence type to L when the higher level beside that boundary is even. */
+
+sees X10BoundaryLCtx
+
+variables
+  boundary
+  higherOdd
+  explicitDone
+
+invariants
+  @typing_boundary boundary∈Boundary
+  @typing_higherOdd higherOdd∈BOOL
+  @typing_explicitDone explicitDone∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_boundary boundary ≔ pending
+  @init_higherOdd higherOdd ≔ FALSE
+  @init_explicitDone explicitDone ≔ TRUE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 boundary=pending
+  @grd2 higherOdd=FALSE
+  @grd3 explicitDone=TRUE
+  then
+  @act1 boundary ≔ boundaryL
+  end
+
+end

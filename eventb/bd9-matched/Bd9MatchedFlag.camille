@@ -1,0 +1,40 @@
+machine Bd9MatchedFlag /* The flag is true exactly when the abstract after-state holds. */
+
+refines Bd9Matched
+
+sees Bd9MatchedCtx
+
+variables
+  match
+  counterAtZero
+  scanning
+  done
+
+invariants
+  @typing_match match∈Match
+  @typing_counterAtZero counterAtZero∈BOOL
+  @typing_scanning scanning∈BOOL
+  @typing_done done∈BOOL
+  @glue match=found⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_match match ≔ none
+  @init_counterAtZero counterAtZero ≔ TRUE
+  @init_scanning scanning ≔ TRUE
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Same guards as the abstract event, plus the flag. */
+  refines occur
+  where
+  @grd1 match=none
+  @grd2 counterAtZero=TRUE
+  @grd3 scanning=TRUE
+  then
+  @act1 match ≔ found
+  @act_done done ≔ TRUE
+  end
+
+end

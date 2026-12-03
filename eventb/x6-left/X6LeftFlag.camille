@@ -1,0 +1,40 @@
+machine X6LeftFlag /* The flag is true exactly when the abstract after-state holds. */
+
+refines X6Left
+
+sees X6LeftCtx
+
+variables
+  override
+  charType
+  eligible
+  done
+
+invariants
+  @typing_override override∈Override
+  @typing_charType charType∈CharType
+  @typing_eligible eligible∈BOOL
+  @typing_done done∈BOOL
+  @glue charType=typeL⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_override override ≔ leftToRight
+  @init_charType charType ≔ other
+  @init_eligible eligible ≔ TRUE
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Same guards as the abstract event, plus the flag. */
+  refines occur
+  where
+  @grd1 override=leftToRight
+  @grd2 charType=other
+  @grd3 eligible=TRUE
+  then
+  @act1 charType ≔ typeL
+  @act_done done ≔ TRUE
+  end
+
+end

@@ -1,0 +1,36 @@
+machine XOverflowHoldFlag /* The flag is true exactly when the abstract after-state holds. */
+
+refines XOverflowHold
+
+sees XOverflowHoldCtx
+
+variables
+  phase
+  overflowing
+  done
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_overflowing overflowing∈BOOL
+  @typing_done done∈BOOL
+  @glue phase=held⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_overflowing overflowing ≔ TRUE
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Same guards as the abstract event, plus the flag. */
+  refines occur
+  where
+  @grd1 phase=pending
+  @grd2 overflowing=TRUE
+  then
+  @act1 phase ≔ held
+  @act_done done ≔ TRUE
+  end
+
+end

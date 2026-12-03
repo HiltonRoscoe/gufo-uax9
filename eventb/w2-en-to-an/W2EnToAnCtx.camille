@@ -1,0 +1,14 @@
+context W2EnToAnCtx /* Machine state for this development. These constants are not OWL individuals. W2 changes EN to AN when the strong type found before it is AL. */
+
+sets
+  CharType
+
+constants
+  typeEN
+  typeAN
+  typeAL
+
+axioms
+  @cells_CharType partition(CharType,{typeEN},{typeAN},{typeAL})
+
+end

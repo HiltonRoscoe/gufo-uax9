@@ -1,0 +1,40 @@
+machine W2EnToAnFlag /* The flag is true exactly when the abstract after-state holds. */
+
+refines W2EnToAn
+
+sees W2EnToAnCtx
+
+variables
+  charType
+  prevStrong
+  inRun
+  done
+
+invariants
+  @typing_charType charType∈CharType
+  @typing_prevStrong prevStrong∈CharType
+  @typing_inRun inRun∈BOOL
+  @typing_done done∈BOOL
+  @glue charType=typeAN⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_charType charType ≔ typeEN
+  @init_prevStrong prevStrong ≔ typeAL
+  @init_inRun inRun ≔ TRUE
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Same guards as the abstract event, plus the flag. */
+  refines occur
+  where
+  @grd1 charType=typeEN
+  @grd2 prevStrong=typeAL
+  @grd3 inRun=TRUE
+  then
+  @act1 charType ≔ typeAN
+  @act_done done ≔ TRUE
+  end
+
+end

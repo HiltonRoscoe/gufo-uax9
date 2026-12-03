@@ -1,0 +1,13 @@
+context P1SplitCtx /* Machine state for this development. These constants are not OWL individuals. P1 separates the text into paragraphs so the later rules run inside one paragraph. */
+
+sets
+  Phase
+
+constants
+  joined
+  split
+
+axioms
+  @cells_Phase partition(Phase,{joined},{split})
+
+end

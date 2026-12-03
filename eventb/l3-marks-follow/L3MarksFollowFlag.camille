@@ -1,0 +1,40 @@
+machine L3MarksFollowFlag /* The flag is true exactly when the abstract after-state holds. */
+
+refines L3MarksFollow
+
+sees L3MarksFollowCtx
+
+variables
+  order
+  expectFollow
+  onLine
+  done
+
+invariants
+  @typing_order order∈Order
+  @typing_expectFollow expectFollow∈BOOL
+  @typing_onLine onLine∈BOOL
+  @typing_done done∈BOOL
+  @glue order=follow⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_order order ≔ precede
+  @init_expectFollow expectFollow ≔ TRUE
+  @init_onLine onLine ≔ TRUE
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Same guards as the abstract event, plus the flag. */
+  refines occur
+  where
+  @grd1 order=precede
+  @grd2 expectFollow=TRUE
+  @grd3 onLine=TRUE
+  then
+  @act1 order ≔ follow
+  @act_done done ≔ TRUE
+  end
+
+end

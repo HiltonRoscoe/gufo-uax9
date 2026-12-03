@@ -1,0 +1,36 @@
+machine N0ContextLeft /* N0 sets both brackets to L when the enclosed strong type opposes the embedding direction and the preceding strong type is L. */
+
+sees N0ContextLeftCtx
+
+variables
+  bracket
+  contextDirection
+  contextOpposite
+  inRun
+
+invariants
+  @typing_bracket bracket∈Dir
+  @typing_contextDirection contextDirection∈Dir
+  @typing_contextOpposite contextOpposite∈BOOL
+  @typing_inRun inRun∈BOOL
+  @fix_contextDirection contextDirection=dirL
+
+events
+  event INITIALISATION
+  then
+  @init_bracket bracket ≔ dirR
+  @init_contextDirection contextDirection ≔ dirL
+  @init_contextOpposite contextOpposite ≔ TRUE
+  @init_inRun inRun ≔ TRUE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 contextOpposite=TRUE
+  @grd2 contextDirection=dirL
+  @grd3 inRun=TRUE
+  then
+  @act1 bracket ≔ dirL
+  end
+
+end

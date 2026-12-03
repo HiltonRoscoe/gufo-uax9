@@ -1,0 +1,13 @@
+context N1BothLeftCtx /* Machine state for this development. These constants are not OWL individuals. N1 sets an NI to L when the text on both sides is L. */
+
+sets
+  CharType
+
+constants
+  typeNI
+  typeL
+
+axioms
+  @cells_CharType partition(CharType,{typeNI},{typeL})
+
+end

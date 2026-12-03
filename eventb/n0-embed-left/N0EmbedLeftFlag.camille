@@ -1,0 +1,44 @@
+machine N0EmbedLeftFlag /* The flag is true exactly when the abstract after-state holds. */
+
+refines N0EmbedLeft
+
+sees N0EmbedLeftCtx
+
+variables
+  bracket
+  embeddingDirection
+  matchedStrong
+  inRun
+  done
+
+invariants
+  @typing_bracket bracket∈Dir
+  @typing_embeddingDirection embeddingDirection∈Dir
+  @typing_matchedStrong matchedStrong∈BOOL
+  @typing_inRun inRun∈BOOL
+  @fix_embeddingDirection embeddingDirection=dirL
+  @typing_done done∈BOOL
+  @glue bracket=dirL⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_bracket bracket ≔ dirR
+  @init_embeddingDirection embeddingDirection ≔ dirL
+  @init_matchedStrong matchedStrong ≔ TRUE
+  @init_inRun inRun ≔ TRUE
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Same guards as the abstract event, plus the flag. */
+  refines occur
+  where
+  @grd1 matchedStrong=TRUE
+  @grd2 embeddingDirection=dirL
+  @grd3 inRun=TRUE
+  then
+  @act1 bracket ≔ dirL
+  @act_done done ≔ TRUE
+  end
+
+end

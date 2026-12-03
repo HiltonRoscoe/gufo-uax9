@@ -1,0 +1,36 @@
+machine Bd16EmptyFlag /* The flag is true exactly when the abstract after-state holds. */
+
+refines Bd16Empty
+
+sees Bd16EmptyCtx
+
+variables
+  pairs
+  room
+  done
+
+invariants
+  @typing_pairs pairs∈List
+  @typing_room room∈BOOL
+  @typing_done done∈BOOL
+  @glue pairs=vacant⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_pairs pairs ≔ filled
+  @init_room room ≔ FALSE
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Same guards as the abstract event, plus the flag. */
+  refines occur
+  where
+  @grd1 pairs=filled
+  @grd2 room=FALSE
+  then
+  @act1 pairs ≔ vacant
+  @act_done done ≔ TRUE
+  end
+
+end

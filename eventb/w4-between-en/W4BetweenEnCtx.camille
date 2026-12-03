@@ -1,0 +1,14 @@
+context W4BetweenEnCtx /* Machine state for this development. These constants are not OWL individuals. W4 changes one ES or CS standing between two EN characters into EN. */
+
+sets
+  CharType
+
+constants
+  typeES
+  typeCS
+  typeEN
+
+axioms
+  @cells_CharType partition(CharType,{typeES},{typeCS},{typeEN})
+
+end

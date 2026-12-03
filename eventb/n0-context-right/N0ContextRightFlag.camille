@@ -1,0 +1,44 @@
+machine N0ContextRightFlag /* The flag is true exactly when the abstract after-state holds. */
+
+refines N0ContextRight
+
+sees N0ContextRightCtx
+
+variables
+  bracket
+  contextDirection
+  contextOpposite
+  inRun
+  done
+
+invariants
+  @typing_bracket bracket∈Dir
+  @typing_contextDirection contextDirection∈Dir
+  @typing_contextOpposite contextOpposite∈BOOL
+  @typing_inRun inRun∈BOOL
+  @fix_contextDirection contextDirection=dirR
+  @typing_done done∈BOOL
+  @glue bracket=dirR⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_bracket bracket ≔ dirL
+  @init_contextDirection contextDirection ≔ dirR
+  @init_contextOpposite contextOpposite ≔ TRUE
+  @init_inRun inRun ≔ TRUE
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Same guards as the abstract event, plus the flag. */
+  refines occur
+  where
+  @grd1 contextOpposite=TRUE
+  @grd2 contextDirection=dirR
+  @grd3 inRun=TRUE
+  then
+  @act1 bracket ≔ dirR
+  @act_done done ≔ TRUE
+  end
+
+end

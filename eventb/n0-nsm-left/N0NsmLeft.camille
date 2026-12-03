@@ -1,0 +1,36 @@
+machine N0NsmLeft /* An original NSM that follows a bracket N0 changed to L takes that same L type. */
+
+sees N0NsmLeftCtx
+
+variables
+  charType
+  bracket
+  followsBracket
+  inRun
+
+invariants
+  @typing_charType charType∈Dir
+  @typing_bracket bracket∈Dir
+  @typing_followsBracket followsBracket∈BOOL
+  @typing_inRun inRun∈BOOL
+  @fix_bracket bracket=dirL
+
+events
+  event INITIALISATION
+  then
+  @init_charType charType ≔ dirR
+  @init_bracket bracket ≔ dirL
+  @init_followsBracket followsBracket ≔ TRUE
+  @init_inRun inRun ≔ TRUE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 followsBracket=TRUE
+  @grd2 bracket=dirL
+  @grd3 inRun=TRUE
+  then
+  @act1 charType ≔ dirL
+  end
+
+end

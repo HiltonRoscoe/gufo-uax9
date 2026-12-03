@@ -1,0 +1,28 @@
+machine X5cAsLri /* X5c treats an FSI as an LRI when the characters inside it do not resolve to paragraph level one. */
+
+sees X5cAsLriCtx
+
+variables
+  choice
+  innerLevel
+
+invariants
+  @typing_choice choice∈Choice
+  @typing_innerLevel innerLevel∈Level
+
+events
+  event INITIALISATION
+  then
+  @init_choice choice ≔ pending
+  @init_innerLevel innerLevel ≔ zero
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 choice=pending
+  @grd2 innerLevel=zero
+  then
+  @act1 choice ≔ asLri
+  end
+
+end

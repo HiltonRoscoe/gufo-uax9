@@ -1,0 +1,21 @@
+context X6RetainCtx /* Machine state for this development. These constants are not OWL individuals. X6 leaves an ordinary character's type as it is while the current override is neutral. */
+
+sets
+  Override
+  Phase
+  CharType
+
+constants
+  neutral
+  rightToLeft
+  leftToRight
+  pending
+  kept
+  typeL
+
+axioms
+  @cells_Override partition(Override,{neutral},{rightToLeft},{leftToRight})
+  @cells_Phase partition(Phase,{pending},{kept})
+  @cells_CharType partition(CharType,{typeL})
+
+end

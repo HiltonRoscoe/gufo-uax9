@@ -1,0 +1,28 @@
+machine W6ToOn /* W6 changes an ES, ET, or CS that the earlier number rules left in place into ON. */
+
+sees W6ToOnCtx
+
+variables
+  charType
+  inRun
+
+invariants
+  @typing_charType charType∈CharType
+  @typing_inRun inRun∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_charType charType ≔ typeES
+  @init_inRun inRun ≔ TRUE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 charType∈{typeES,typeET,typeCS}
+  @grd2 inRun=TRUE
+  then
+  @act1 charType ≔ typeON
+  end
+
+end

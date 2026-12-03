@@ -1,0 +1,13 @@
+context XOverflowHoldCtx /* Machine state for this development. These constants are not OWL individuals. An overflow embedding, override, or isolate leaves the current directional entry as it is. */
+
+sets
+  Phase
+
+constants
+  pending
+  held
+
+axioms
+  @cells_Phase partition(Phase,{pending},{held})
+
+end

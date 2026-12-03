@@ -1,0 +1,18 @@
+context X6LeftCtx /* Machine state for this development. These constants are not OWL individuals. X6 changes an ordinary character to L while the current override is left-to-right. */
+
+sets
+  Override
+  CharType
+
+constants
+  neutral
+  rightToLeft
+  leftToRight
+  other
+  typeL
+
+axioms
+  @cells_Override partition(Override,{neutral},{rightToLeft},{leftToRight})
+  @cells_CharType partition(CharType,{other},{typeL})
+
+end

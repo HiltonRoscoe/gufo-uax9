@@ -1,0 +1,41 @@
+machine W1TakePreviousFlag /* The flag is true exactly when the abstract after-state holds. */
+
+refines W1TakePrevious
+
+sees W1TakePreviousCtx
+
+variables
+  charType
+  previous
+  inRun
+  done
+
+invariants
+  @typing_charType charType∈CharType
+  @typing_previous previous∈CharType
+  @typing_inRun inRun∈BOOL
+  @fix_previous previous=earlier
+  @typing_done done∈BOOL
+  @glue charType=earlier⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_charType charType ≔ typeNSM
+  @init_previous previous ≔ earlier
+  @init_inRun inRun ≔ TRUE
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Same guards as the abstract event, plus the flag. */
+  refines occur
+  where
+  @grd1 charType=typeNSM
+  @grd2 previous=earlier
+  @grd3 inRun=TRUE
+  then
+  @act1 charType ≔ earlier
+  @act_done done ≔ TRUE
+  end
+
+end

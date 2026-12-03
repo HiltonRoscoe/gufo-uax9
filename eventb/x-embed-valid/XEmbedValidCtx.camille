@@ -1,0 +1,18 @@
+context XEmbedValidCtx /* Machine state for this development. These constants are not OWL individuals. A valid RLE or LRE pushes a neutral entry whose isolate status is false when both overflow counts are zero. */
+
+sets
+  Initiator
+  Override
+
+constants
+  rle
+  lre
+  neutral
+  rightToLeft
+  leftToRight
+
+axioms
+  @cells_Initiator partition(Initiator,{rle},{lre})
+  @cells_Override partition(Override,{neutral},{rightToLeft},{leftToRight})
+
+end

@@ -1,0 +1,32 @@
+machine X6aNomatch /* X6a leaves the embedding level unchanged when a PDI matches neither an overflow isolate nor a valid isolate. */
+
+sees X6aNomatchCtx
+
+variables
+  phase
+  overflowIsolate
+  validIsolate
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_overflowIsolate overflowIsolate∈BOOL
+  @typing_validIsolate validIsolate∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_overflowIsolate overflowIsolate ≔ FALSE
+  @init_validIsolate validIsolate ≔ FALSE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 phase=pending
+  @grd2 overflowIsolate=FALSE
+  @grd3 validIsolate=FALSE
+  then
+  @act1 phase ≔ unchanged
+  end
+
+end

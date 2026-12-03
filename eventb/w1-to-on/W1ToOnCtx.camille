@@ -1,0 +1,17 @@
+context W1ToOnCtx /* Machine state for this development. These constants are not OWL individuals. W1 changes NSM to ON when the previous character is an isolate initiator or a PDI. */
+
+sets
+  Prev
+  CharType
+
+constants
+  isolateInitiator
+  pdi
+  typeNSM
+  typeON
+
+axioms
+  @cells_Prev partition(Prev,{isolateInitiator},{pdi})
+  @cells_CharType partition(CharType,{typeNSM},{typeON})
+
+end

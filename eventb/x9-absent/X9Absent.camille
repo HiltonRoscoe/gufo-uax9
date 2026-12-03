@@ -1,0 +1,28 @@
+machine X9Absent /* X9 treats RLE, LRE, RLO, LRO, PDF, and BN as absent for every rule after the explicit pass. */
+
+sees X9AbsentCtx
+
+variables
+  presence
+  explicitDone
+
+invariants
+  @typing_presence presence∈Presence
+  @typing_explicitDone explicitDone∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_presence presence ≔ present
+  @init_explicitDone explicitDone ≔ TRUE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 presence=present
+  @grd2 explicitDone=TRUE
+  then
+  @act1 presence ≔ absent
+  end
+
+end

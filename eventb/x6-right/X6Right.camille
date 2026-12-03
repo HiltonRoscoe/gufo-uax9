@@ -1,0 +1,32 @@
+machine X6Right /* X6 changes an ordinary character to R while the current override is right-to-left. */
+
+sees X6RightCtx
+
+variables
+  override
+  charType
+  eligible
+
+invariants
+  @typing_override override∈Override
+  @typing_charType charType∈CharType
+  @typing_eligible eligible∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_override override ≔ rightToLeft
+  @init_charType charType ≔ other
+  @init_eligible eligible ≔ TRUE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 override=rightToLeft
+  @grd2 charType=other
+  @grd3 eligible=TRUE
+  then
+  @act1 charType ≔ typeR
+  end
+
+end

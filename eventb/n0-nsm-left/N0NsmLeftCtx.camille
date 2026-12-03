@@ -1,0 +1,13 @@
+context N0NsmLeftCtx /* Machine state for this development. These constants are not OWL individuals. An original NSM that follows a bracket N0 changed to L takes that same L type. */
+
+sets
+  Dir
+
+constants
+  dirL
+  dirR
+
+axioms
+  @cells_Dir partition(Dir,{dirL},{dirR})
+
+end

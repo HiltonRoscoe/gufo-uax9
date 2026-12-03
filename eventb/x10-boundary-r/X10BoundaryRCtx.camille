@@ -1,0 +1,13 @@
+context X10BoundaryRCtx /* Machine state for this development. These constants are not OWL individuals. X10 sets a start-of-sequence or end-of-sequence type to R when the higher level beside that boundary is odd. */
+
+sets
+  Boundary
+
+constants
+  pending
+  boundaryR
+
+axioms
+  @cells_Boundary partition(Boundary,{pending},{boundaryR})
+
+end

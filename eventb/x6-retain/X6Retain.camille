@@ -1,0 +1,35 @@
+machine X6Retain /* X6 leaves an ordinary character's type as it is while the current override is neutral. */
+
+sees X6RetainCtx
+
+variables
+  override
+  phase
+  charType
+  eligible
+
+invariants
+  @typing_override override∈Override
+  @typing_phase phase∈Phase
+  @typing_charType charType∈CharType
+  @typing_eligible eligible∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_override override ≔ neutral
+  @init_phase phase ≔ pending
+  @init_charType charType ≔ typeL
+  @init_eligible eligible ≔ TRUE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 override=neutral
+  @grd2 phase=pending
+  @grd3 eligible=TRUE
+  then
+  @act1 phase ≔ kept
+  end
+
+end

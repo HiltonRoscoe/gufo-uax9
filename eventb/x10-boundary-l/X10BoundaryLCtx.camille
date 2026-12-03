@@ -1,0 +1,13 @@
+context X10BoundaryLCtx /* Machine state for this development. These constants are not OWL individuals. X10 sets a start-of-sequence or end-of-sequence type to L when the higher level beside that boundary is even. */
+
+sets
+  Boundary
+
+constants
+  pending
+  boundaryL
+
+axioms
+  @cells_Boundary partition(Boundary,{pending},{boundaryL})
+
+end

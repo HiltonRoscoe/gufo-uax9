@@ -1,0 +1,20 @@
+context P3LevelOneCtx /* Machine state for this development. These constants are not OWL individuals. P3 sets the paragraph embedding level to one when the first strong character is AL or R. */
+
+sets
+  Found
+  Level
+
+constants
+  foundNone
+  foundL
+  foundAL
+  foundR
+  unset
+  zero
+  one
+
+axioms
+  @cells_Found partition(Found,{foundNone},{foundL},{foundAL},{foundR})
+  @cells_Level partition(Level,{unset},{zero},{one})
+
+end

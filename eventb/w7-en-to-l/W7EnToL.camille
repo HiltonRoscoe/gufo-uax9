@@ -1,0 +1,32 @@
+machine W7EnToL /* W7 changes EN to L when the strong type found before it is L. */
+
+sees W7EnToLCtx
+
+variables
+  charType
+  prevStrong
+  inRun
+
+invariants
+  @typing_charType charType∈CharType
+  @typing_prevStrong prevStrong∈CharType
+  @typing_inRun inRun∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_charType charType ≔ typeEN
+  @init_prevStrong prevStrong ≔ typeL
+  @init_inRun inRun ≔ TRUE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 charType=typeEN
+  @grd2 prevStrong=typeL
+  @grd3 inRun=TRUE
+  then
+  @act1 charType ≔ typeL
+  end
+
+end

@@ -1,0 +1,19 @@
+context X1LevelZeroCtx /* Machine state for this development. These constants are not OWL individuals. X1 opens a paragraph of level zero with a neutral non-isolate entry and all three counters clear. */
+
+sets
+  Level
+  Override
+
+constants
+  unset
+  zero
+  one
+  neutral
+  rightToLeft
+  leftToRight
+
+axioms
+  @cells_Level partition(Level,{unset},{zero},{one})
+  @cells_Override partition(Override,{neutral},{rightToLeft},{leftToRight})
+
+end

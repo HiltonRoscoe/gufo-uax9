@@ -1,0 +1,13 @@
+context W5EtToEnCtx /* Machine state for this development. These constants are not OWL individuals. W5 changes an ET that is adjacent to an EN into EN. */
+
+sets
+  CharType
+
+constants
+  typeET
+  typeEN
+
+axioms
+  @cells_CharType partition(CharType,{typeET},{typeEN})
+
+end

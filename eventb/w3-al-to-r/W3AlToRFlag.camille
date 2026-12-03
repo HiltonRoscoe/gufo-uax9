@@ -1,0 +1,36 @@
+machine W3AlToRFlag /* The flag is true exactly when the abstract after-state holds. */
+
+refines W3AlToR
+
+sees W3AlToRCtx
+
+variables
+  charType
+  inRun
+  done
+
+invariants
+  @typing_charType charType∈CharType
+  @typing_inRun inRun∈BOOL
+  @typing_done done∈BOOL
+  @glue charType=typeR⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_charType charType ≔ typeAL
+  @init_inRun inRun ≔ TRUE
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Same guards as the abstract event, plus the flag. */
+  refines occur
+  where
+  @grd1 charType=typeAL
+  @grd2 inRun=TRUE
+  then
+  @act1 charType ≔ typeR
+  @act_done done ≔ TRUE
+  end
+
+end

@@ -1,0 +1,13 @@
+context N0ContextLeftCtx /* Machine state for this development. These constants are not OWL individuals. N0 sets both brackets to L when the enclosed strong type opposes the embedding direction and the preceding strong type is L. */
+
+sets
+  Dir
+
+constants
+  dirL
+  dirR
+
+axioms
+  @cells_Dir partition(Dir,{dirL},{dirR})
+
+end

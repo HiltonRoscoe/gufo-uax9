@@ -1,0 +1,17 @@
+context L1LevelOneCtx /* Machine state for this development. These constants are not OWL individuals. L1 resets a segment separator or a paragraph separator on a resolved line to paragraph level one. */
+
+sets
+  Kind
+  Level
+
+constants
+  separator
+  other
+  zero
+  one
+
+axioms
+  @cells_Kind partition(Kind,{separator},{other})
+  @cells_Level partition(Level,{zero},{one})
+
+end

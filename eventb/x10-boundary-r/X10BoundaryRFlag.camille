@@ -1,0 +1,40 @@
+machine X10BoundaryRFlag /* The flag is true exactly when the abstract after-state holds. */
+
+refines X10BoundaryR
+
+sees X10BoundaryRCtx
+
+variables
+  boundary
+  higherOdd
+  explicitDone
+  done
+
+invariants
+  @typing_boundary boundary∈Boundary
+  @typing_higherOdd higherOdd∈BOOL
+  @typing_explicitDone explicitDone∈BOOL
+  @typing_done done∈BOOL
+  @glue boundary=boundaryR⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_boundary boundary ≔ pending
+  @init_higherOdd higherOdd ≔ TRUE
+  @init_explicitDone explicitDone ≔ TRUE
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Same guards as the abstract event, plus the flag. */
+  refines occur
+  where
+  @grd1 boundary=pending
+  @grd2 higherOdd=TRUE
+  @grd3 explicitDone=TRUE
+  then
+  @act1 boundary ≔ boundaryR
+  @act_done done ≔ TRUE
+  end
+
+end

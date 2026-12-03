@@ -1,0 +1,24 @@
+machine P1Split /* P1 separates the text into paragraphs so the later rules run inside one paragraph. */
+
+sees P1SplitCtx
+
+variables
+  phase
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ joined
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 phase=joined
+  then
+  @act1 phase ≔ split
+  end
+
+end
