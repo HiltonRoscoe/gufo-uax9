@@ -1,0 +1,29 @@
+context L3MarksCtx /* L3 reverses one or more combining marks so they follow their base when the rendering engine needs that order. The sequence at the offset is rewritten by that reversal. */
+
+sets
+  CharacterSequence
+  Offset
+  Phase
+
+constants
+  initialSequence
+  initialOffset
+  covers
+  advance
+  marksPrecede
+  marksAfter
+  scanning
+  reordered
+
+axioms
+  @mem_initialSequence initialSequence∈CharacterSequence
+  @mem_initialOffset initialOffset∈Offset
+  @fn_covers covers∈CharacterSequence×Offset→BOOL
+  @fn_advance advance∈CharacterSequence×Offset→Offset
+  @g0 covers(initialSequence ↦ initialOffset)=TRUE
+  @fn_marksPrecede marksPrecede∈CharacterSequence×Offset→BOOL
+  @fn_marksAfter marksAfter∈CharacterSequence×Offset→CharacterSequence
+  @g1 marksPrecede(initialSequence ↦ initialOffset)=TRUE
+  @cells_Phase partition(Phase,{scanning},{reordered})
+
+end

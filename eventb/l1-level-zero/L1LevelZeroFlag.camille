@@ -1,0 +1,47 @@
+machine L1LevelZeroFlag /* The flag is true exactly when the abstract after-state holds. */
+
+refines L1LevelZero
+
+sees L1LevelZeroCtx
+
+variables
+  kind
+  level
+  paragraphLevel
+  onLine
+  levelsResolved
+  done
+
+invariants
+  @typing_kind kind∈Kind
+  @typing_level level∈Level
+  @typing_paragraphLevel paragraphLevel∈Level
+  @typing_onLine onLine∈BOOL
+  @typing_levelsResolved levelsResolved∈BOOL
+  @typing_done done∈BOOL
+  @glue level=zero⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_kind kind ≔ separator
+  @init_level level ≔ one
+  @init_paragraphLevel paragraphLevel ≔ zero
+  @init_onLine onLine ≔ TRUE
+  @init_levelsResolved levelsResolved ≔ TRUE
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Same guards as the abstract event, plus the flag. */
+  refines occur
+  where
+  @grd1 kind=separator
+  @grd2 paragraphLevel=zero
+  @grd3 onLine=TRUE
+  @grd4 levelsResolved=TRUE
+  then
+  @act1 level ≔ zero
+  @act_done done ≔ TRUE
+  end
+
+end

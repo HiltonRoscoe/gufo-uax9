@@ -1,0 +1,34 @@
+context BackwardScanCtx /* W2, W7, and the N0 context test search backward from the offset to the first strong type. The retreat function is that search, and the found value is the strong type it stops on. */
+
+sets
+  Strong
+  CharacterSequence
+  Offset
+  Phase
+
+constants
+  foundNone
+  foundL
+  foundAL
+  foundR
+  initialSequence
+  initialOffset
+  covers
+  advance
+  retreat
+  strongBefore
+  scanning
+  decided
+
+axioms
+  @cells_Strong partition(Strong,{foundNone},{foundL},{foundAL},{foundR})
+  @mem_initialSequence initialSequence∈CharacterSequence
+  @mem_initialOffset initialOffset∈Offset
+  @fn_covers covers∈CharacterSequence×Offset→BOOL
+  @fn_advance advance∈CharacterSequence×Offset→Offset
+  @g0 covers(initialSequence ↦ initialOffset)=TRUE
+  @fn_retreat retreat∈CharacterSequence×Offset→Offset
+  @fn_strongBefore strongBefore∈CharacterSequence×Offset→Strong
+  @cells_Phase partition(Phase,{scanning},{decided})
+
+end

@@ -1,0 +1,49 @@
+machine EmbedCountUpFlag /* X2, X3, X4, and X5 increment the overflow embedding count by one when the overflow isolate count is zero and the new level is not a valid push. At 125 an odd step is past max_depth. At 124 or 125 an even step would be max_depth+1, which is not a valid embedding level. The count goes from 0 to 1. */
+
+refines EmbedCountUp
+
+sees EmbedCountUpCtx
+
+variables
+  phase
+  level
+  kind
+  overflowIsolate
+  overflowEmbedding
+  done
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_level level∈Level
+  @typing_kind kind∈Kind
+  @typing_overflowIsolate overflowIsolate∈Count
+  @typing_overflowEmbedding overflowEmbedding∈Count
+  @typing_done done∈BOOL
+  @glue phase=stepped⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_level level ≔ l125
+  @init_kind kind ≔ oddStep
+  @init_overflowIsolate overflowIsolate ≔ c0
+  @init_overflowEmbedding overflowEmbedding ≔ c0
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  refines occur
+  where
+  @grd1 phase=pending
+  @grd2 kind∈{oddStep,evenStep}
+  @grd3 overflowIsolate=c0
+  @grd4 overflowEmbedding=c0
+  @grd5 pushAllowed(level ↦ kind)=FALSE
+  then
+  @act1 phase ≔ stepped
+  @act2 overflowEmbedding ≔ c1
+  @act_done done ≔ TRUE
+  end
+
+end

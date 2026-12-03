@@ -1,0 +1,40 @@
+machine P3LevelZeroFlag /* The flag is true exactly when the abstract after-state holds. */
+
+refines P3LevelZero
+
+sees P3LevelZeroCtx
+
+variables
+  found
+  level
+  split
+  done
+
+invariants
+  @typing_found found∈Found
+  @typing_level level∈Level
+  @typing_split split∈BOOL
+  @typing_done done∈BOOL
+  @glue level=zero⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_found found ≔ foundNone
+  @init_level level ≔ unset
+  @init_split split ≔ TRUE
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Same guards as the abstract event, plus the flag. */
+  refines occur
+  where
+  @grd1 level=unset
+  @grd2 found∈{foundNone,foundL}
+  @grd3 split=TRUE
+  then
+  @act1 level ≔ zero
+  @act_done done ≔ TRUE
+  end
+
+end

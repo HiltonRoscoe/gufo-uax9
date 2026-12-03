@@ -1,0 +1,48 @@
+machine XIsolateValid /* A valid RLI or LRI pushes a neutral entry whose isolate status is true when both overflow counts are zero. */
+
+sees XIsolateValidCtx
+
+variables
+  initiator
+  validLevel
+  overflowIsolate
+  overflowEmbedding
+  override
+  isolate
+  pushed
+
+invariants
+  @typing_initiator initiator∈Initiator
+  @typing_validLevel validLevel∈BOOL
+  @typing_overflowIsolate overflowIsolate∈BOOL
+  @typing_overflowEmbedding overflowEmbedding∈BOOL
+  @typing_override override∈Override
+  @typing_isolate isolate∈BOOL
+  @typing_pushed pushed∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_initiator initiator ≔ rli
+  @init_validLevel validLevel ≔ TRUE
+  @init_overflowIsolate overflowIsolate ≔ FALSE
+  @init_overflowEmbedding overflowEmbedding ≔ FALSE
+  @init_override override ≔ rightToLeft
+  @init_isolate isolate ≔ FALSE
+  @init_pushed pushed ≔ FALSE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 initiator∈{rli,lri}
+  @grd2 validLevel=TRUE
+  @grd3 overflowIsolate=FALSE
+  @grd4 overflowEmbedding=FALSE
+  @grd5 pushed=FALSE
+  then
+  @act1 override ≔ neutral
+  @act2 isolate ≔ TRUE
+  @act3 pushed ≔ TRUE
+  end
+
+end

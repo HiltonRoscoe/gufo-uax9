@@ -1,0 +1,35 @@
+context EmbedCountUpCtx /* X2, X3, X4, and X5 increment the overflow embedding count by one when the overflow isolate count is zero and the new level is not a valid push. At 125 an odd step is past max_depth. At 124 or 125 an even step would be max_depth+1, which is not a valid embedding level. The count goes from 0 to 1. */
+
+sets
+  Unit
+  Level
+  Count
+  Kind
+  Phase
+
+constants
+  u
+  l124
+  l125
+  c0
+  c1
+  c2
+  oddStep
+  evenStep
+  pushAllowed
+  pending
+  stepped
+
+axioms
+  @cells_Unit partition(Unit,{u})
+  @cells_Level partition(Level,{l124},{l125})
+  @cells_Count partition(Count,{c0},{c1},{c2})
+  @cells_Kind partition(Kind,{oddStep},{evenStep})
+  @fn_pushAllowed pushAllowed∈Level×Kind→BOOL
+  @g0 pushAllowed(l124 ↦ oddStep)=TRUE
+  @g1 pushAllowed(l124 ↦ evenStep)=FALSE
+  @g2 pushAllowed(l125 ↦ oddStep)=FALSE
+  @g3 pushAllowed(l125 ↦ evenStep)=FALSE
+  @cells_Phase partition(Phase,{pending},{stepped})
+
+end

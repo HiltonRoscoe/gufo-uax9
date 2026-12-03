@@ -1,0 +1,36 @@
+machine EmbedCountClear /* X6a, on a PDI that matches a valid isolate, sets the overflow embedding count back to zero. That ends overflow embeddings inside the isolate. */
+
+sees EmbedCountClearCtx
+
+variables
+  overflowIsolate
+  overflowEmbedding
+  validIsolate
+  phase
+
+invariants
+  @typing_overflowIsolate overflowIsolate∈Count
+  @typing_overflowEmbedding overflowEmbedding∈Count
+  @typing_validIsolate validIsolate∈Count
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_overflowIsolate overflowIsolate ≔ c0
+  @init_overflowEmbedding overflowEmbedding ≔ c1
+  @init_validIsolate validIsolate ≔ c1
+  @init_phase phase ≔ pending
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 overflowIsolate=c0
+  @grd2 zeroOf(validIsolate ↦ u)=nonzero
+  @grd3 phase=pending
+  then
+  @act1 overflowEmbedding ≔ c0
+  @act2 phase ≔ cleared
+  end
+
+end

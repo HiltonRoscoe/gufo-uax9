@@ -1,0 +1,13 @@
+context N0EmbedLeftCtx /* Machine state for this development. These constants are not OWL individuals. N0 sets both brackets of a pair to L when a strong type inside the pair matches an L embedding direction. */
+
+sets
+  Dir
+
+constants
+  dirL
+  dirR
+
+axioms
+  @cells_Dir partition(Dir,{dirL},{dirR})
+
+end

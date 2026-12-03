@@ -1,0 +1,40 @@
+machine N2EvenLeftFlag /* The flag is true exactly when the abstract after-state holds. */
+
+refines N2EvenLeft
+
+sees N2EvenLeftCtx
+
+variables
+  charType
+  parity
+  inRun
+  done
+
+invariants
+  @typing_charType charType∈CharType
+  @typing_parity parity∈Parity
+  @typing_inRun inRun∈BOOL
+  @typing_done done∈BOOL
+  @glue charType=typeL⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_charType charType ≔ typeNI
+  @init_parity parity ≔ even
+  @init_inRun inRun ≔ TRUE
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Same guards as the abstract event, plus the flag. */
+  refines occur
+  where
+  @grd1 charType=typeNI
+  @grd2 parity=even
+  @grd3 inRun=TRUE
+  then
+  @act1 charType ≔ typeL
+  @act_done done ≔ TRUE
+  end
+
+end

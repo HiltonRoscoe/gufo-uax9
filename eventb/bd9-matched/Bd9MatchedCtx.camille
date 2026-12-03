@@ -1,0 +1,13 @@
+context Bd9MatchedCtx /* Machine state for this development. These constants are not OWL individuals. BD9 takes the PDI that brings the nesting counter back to zero as the matching PDI. */
+
+sets
+  Match
+
+constants
+  none
+  found
+
+axioms
+  @cells_Match partition(Match,{none},{found})
+
+end

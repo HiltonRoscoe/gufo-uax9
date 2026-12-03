@@ -1,0 +1,36 @@
+machine L4Plain /* L4 does not mirror a character when its resolved direction is not R or Bidi_Mirrored is not Yes. */
+
+sees L4PlainCtx
+
+variables
+  cause
+  glyphMirrored
+  onLine
+  levelsResolved
+
+invariants
+  @typing_cause cause∈Cause
+  @typing_glyphMirrored glyphMirrored∈BOOL
+  @typing_onLine onLine∈BOOL
+  @typing_levelsResolved levelsResolved∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_cause cause ≔ notRight
+  @init_glyphMirrored glyphMirrored ≔ TRUE
+  @init_onLine onLine ≔ TRUE
+  @init_levelsResolved levelsResolved ≔ TRUE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 cause∈{notRight,propertyNo}
+  @grd2 glyphMirrored=TRUE
+  @grd3 onLine=TRUE
+  @grd4 levelsResolved=TRUE
+  then
+  @act1 glyphMirrored ≔ FALSE
+  end
+
+end

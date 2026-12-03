@@ -1,0 +1,44 @@
+machine N0NsmRightFlag /* The flag is true exactly when the abstract after-state holds. */
+
+refines N0NsmRight
+
+sees N0NsmRightCtx
+
+variables
+  charType
+  bracket
+  followsBracket
+  inRun
+  done
+
+invariants
+  @typing_charType charType∈Dir
+  @typing_bracket bracket∈Dir
+  @typing_followsBracket followsBracket∈BOOL
+  @typing_inRun inRun∈BOOL
+  @fix_bracket bracket=dirR
+  @typing_done done∈BOOL
+  @glue charType=dirR⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_charType charType ≔ dirL
+  @init_bracket bracket ≔ dirR
+  @init_followsBracket followsBracket ≔ TRUE
+  @init_inRun inRun ≔ TRUE
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Same guards as the abstract event, plus the flag. */
+  refines occur
+  where
+  @grd1 followsBracket=TRUE
+  @grd2 bracket=dirR
+  @grd3 inRun=TRUE
+  then
+  @act1 charType ≔ dirR
+  @act_done done ≔ TRUE
+  end
+
+end

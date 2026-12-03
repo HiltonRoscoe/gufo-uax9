@@ -1,0 +1,36 @@
+machine Bd11Match /* BD11 walks the text after an embedding initiator, skipping an isolate by its BD9 match, and yields the matching PDF or none. The counter steps are the match-count developments. */
+
+sees Bd11MatchCtx
+
+variables
+  sequence
+  offset
+  phase
+  match
+
+invariants
+  @typing_sequence sequence∈CharacterSequence
+  @typing_offset offset∈Offset
+  @typing_phase phase∈Phase
+  @typing_match match∈Match
+
+events
+  event INITIALISATION
+  then
+  @init_sequence sequence ≔ initialSequence
+  @init_offset offset ≔ initialOffset
+  @init_phase phase ≔ scanning
+  @init_match match ≔ unmatched
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 covers(sequence ↦ offset)=TRUE
+  @grd2 phase=scanning
+  then
+  @act1 phase ≔ decided
+  @act2 match ≔ matchedPdf(sequence ↦ offset)
+  @act3 offset ≔ advance(sequence ↦ offset)
+  end
+
+end

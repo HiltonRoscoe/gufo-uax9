@@ -1,0 +1,15 @@
+context W6ToOnCtx /* Machine state for this development. These constants are not OWL individuals. W6 changes an ES, ET, or CS that the earlier number rules left in place into ON. */
+
+sets
+  CharType
+
+constants
+  typeES
+  typeET
+  typeCS
+  typeON
+
+axioms
+  @cells_CharType partition(CharType,{typeES},{typeET},{typeCS},{typeON})
+
+end

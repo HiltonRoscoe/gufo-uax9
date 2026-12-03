@@ -1,0 +1,28 @@
+machine XOverflowHold /* An overflow embedding, override, or isolate leaves the current directional entry as it is. */
+
+sees XOverflowHoldCtx
+
+variables
+  phase
+  overflowing
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_overflowing overflowing∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_overflowing overflowing ≔ TRUE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 phase=pending
+  @grd2 overflowing=TRUE
+  then
+  @act1 phase ≔ held
+  end
+
+end

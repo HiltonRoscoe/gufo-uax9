@@ -1,0 +1,52 @@
+context XEvenPushCtx /* X3's example pushes the least even level above 0 or 1, which is 2, when both overflow counts are zero. The new entry is neutral and not an isolate. */
+
+sets
+  Unit
+  Level
+  Override
+  Count
+  Phase
+  Stack
+  Entry
+  Height
+
+constants
+  u
+  l0
+  l1
+  l2
+  neutral
+  leftToRight
+  c0
+  c1
+  c2
+  pushedLevel
+  ready
+  pushed
+  initialStack
+  pushedEntry
+  push
+  h1
+  h2
+  h127
+  belowFull
+
+axioms
+  @cells_Unit partition(Unit,{u})
+  @cells_Level partition(Level,{l0},{l1},{l2})
+  @cells_Override partition(Override,{neutral},{leftToRight})
+  @cells_Count partition(Count,{c0},{c1},{c2})
+  @fn_pushedLevel pushedLevel∈Level×Unit→Level
+  @g0 pushedLevel(l0 ↦ u)=l2
+  @g1 pushedLevel(l1 ↦ u)=l2
+  @cells_Phase partition(Phase,{ready},{pushed})
+  @mem_initialStack initialStack∈Stack
+  @fn_pushedEntry pushedEntry∈Level×Unit→Entry
+  @fn_push push∈Stack×Entry→Stack
+  @cells_Height partition(Height,{h1},{h2},{h127})
+  @fn_belowFull belowFull∈Height×Unit→BOOL
+  @g2 belowFull(h1 ↦ u)=TRUE
+  @g3 belowFull(h2 ↦ u)=TRUE
+  @g4 belowFull(h127 ↦ u)=FALSE
+
+end

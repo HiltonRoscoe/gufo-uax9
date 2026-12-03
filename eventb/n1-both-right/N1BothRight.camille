@@ -1,0 +1,38 @@
+machine N1BothRight /* N1 sets an NI to R when both sides have R influence. EN and AN count as R for this rule. */
+
+sees N1BothRightCtx
+
+variables
+  charType
+  left
+  right
+  inRun
+
+invariants
+  @typing_charType charType∈CharType
+  @typing_left left∈CharType
+  @typing_right right∈CharType
+  @typing_inRun inRun∈BOOL
+  @fix_left left=typeR
+  @fix_right right=typeR
+
+events
+  event INITIALISATION
+  then
+  @init_charType charType ≔ typeNI
+  @init_left left ≔ typeR
+  @init_right right ≔ typeR
+  @init_inRun inRun ≔ TRUE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 charType=typeNI
+  @grd2 left=typeR
+  @grd3 right=typeR
+  @grd4 inRun=TRUE
+  then
+  @act1 charType ≔ typeR
+  end
+
+end

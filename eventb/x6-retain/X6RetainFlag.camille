@@ -1,0 +1,43 @@
+machine X6RetainFlag /* The flag is true exactly when the abstract after-state holds. */
+
+refines X6Retain
+
+sees X6RetainCtx
+
+variables
+  override
+  phase
+  charType
+  eligible
+  done
+
+invariants
+  @typing_override override∈Override
+  @typing_phase phase∈Phase
+  @typing_charType charType∈CharType
+  @typing_eligible eligible∈BOOL
+  @typing_done done∈BOOL
+  @glue phase=kept⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_override override ≔ neutral
+  @init_phase phase ≔ pending
+  @init_charType charType ≔ typeL
+  @init_eligible eligible ≔ TRUE
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Same guards as the abstract event, plus the flag. */
+  refines occur
+  where
+  @grd1 override=neutral
+  @grd2 phase=pending
+  @grd3 eligible=TRUE
+  then
+  @act1 phase ≔ kept
+  @act_done done ≔ TRUE
+  end
+
+end

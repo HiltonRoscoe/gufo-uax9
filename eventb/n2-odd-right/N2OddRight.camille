@@ -1,0 +1,32 @@
+machine N2OddRight /* N2 sets a remaining NI to R when its embedding level is odd. */
+
+sees N2OddRightCtx
+
+variables
+  charType
+  parity
+  inRun
+
+invariants
+  @typing_charType charType∈CharType
+  @typing_parity parity∈Parity
+  @typing_inRun inRun∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_charType charType ≔ typeNI
+  @init_parity parity ≔ odd
+  @init_inRun inRun ≔ TRUE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 charType=typeNI
+  @grd2 parity=odd
+  @grd3 inRun=TRUE
+  then
+  @act1 charType ≔ typeR
+  end
+
+end

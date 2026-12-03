@@ -1,0 +1,30 @@
+context Bd9MatchCtx /* BD9 walks the text after an isolate initiator and yields the matching PDI, or none. The counter steps of that walk are the match-count developments. The advance function stops at the match. */
+
+sets
+  Match
+  CharacterSequence
+  Offset
+  Phase
+
+constants
+  matched
+  unmatched
+  initialSequence
+  initialOffset
+  covers
+  advance
+  matchedPdi
+  scanning
+  decided
+
+axioms
+  @cells_Match partition(Match,{matched},{unmatched})
+  @mem_initialSequence initialSequence∈CharacterSequence
+  @mem_initialOffset initialOffset∈Offset
+  @fn_covers covers∈CharacterSequence×Offset→BOOL
+  @fn_advance advance∈CharacterSequence×Offset→Offset
+  @g0 covers(initialSequence ↦ initialOffset)=TRUE
+  @fn_matchedPdi matchedPdi∈CharacterSequence×Offset→Match
+  @cells_Phase partition(Phase,{scanning},{decided})
+
+end

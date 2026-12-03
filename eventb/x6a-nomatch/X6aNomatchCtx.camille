@@ -1,0 +1,13 @@
+context X6aNomatchCtx /* Machine state for this development. These constants are not OWL individuals. X6a leaves the embedding level unchanged when a PDI matches neither an overflow isolate nor a valid isolate. */
+
+sets
+  Phase
+
+constants
+  pending
+  unchanged
+
+axioms
+  @cells_Phase partition(Phase,{pending},{unchanged})
+
+end

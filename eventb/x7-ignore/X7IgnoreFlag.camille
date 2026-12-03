@@ -1,0 +1,36 @@
+machine X7IgnoreFlag /* The flag is true exactly when the abstract after-state holds. */
+
+refines X7Ignore
+
+sees X7IgnoreCtx
+
+variables
+  phase
+  overflowIsolate
+  done
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_overflowIsolate overflowIsolate∈BOOL
+  @typing_done done∈BOOL
+  @glue phase=ignored⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_overflowIsolate overflowIsolate ≔ TRUE
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Same guards as the abstract event, plus the flag. */
+  refines occur
+  where
+  @grd1 phase=pending
+  @grd2 overflowIsolate=TRUE
+  then
+  @act1 phase ≔ ignored
+  @act_done done ≔ TRUE
+  end
+
+end

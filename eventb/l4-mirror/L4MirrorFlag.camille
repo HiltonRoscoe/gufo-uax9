@@ -1,0 +1,48 @@
+machine L4MirrorFlag /* The flag is true exactly when the abstract after-state holds. */
+
+refines L4Mirror
+
+sees L4MirrorCtx
+
+variables
+  resolved
+  mirroredProperty
+  glyphMirrored
+  onLine
+  levelsResolved
+  done
+
+invariants
+  @typing_resolved resolved∈Dir
+  @typing_mirroredProperty mirroredProperty∈BOOL
+  @typing_glyphMirrored glyphMirrored∈BOOL
+  @typing_onLine onLine∈BOOL
+  @typing_levelsResolved levelsResolved∈BOOL
+  @typing_done done∈BOOL
+  @glue glyphMirrored=TRUE⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_resolved resolved ≔ right
+  @init_mirroredProperty mirroredProperty ≔ TRUE
+  @init_glyphMirrored glyphMirrored ≔ FALSE
+  @init_onLine onLine ≔ TRUE
+  @init_levelsResolved levelsResolved ≔ TRUE
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Same guards as the abstract event, plus the flag. */
+  refines occur
+  where
+  @grd1 resolved=right
+  @grd2 mirroredProperty=TRUE
+  @grd3 glyphMirrored=FALSE
+  @grd4 onLine=TRUE
+  @grd5 levelsResolved=TRUE
+  then
+  @act1 glyphMirrored ≔ TRUE
+  @act_done done ≔ TRUE
+  end
+
+end

@@ -1,0 +1,46 @@
+machine W4CsBetweenAnFlag /* The flag is true exactly when the abstract after-state holds. */
+
+refines W4CsBetweenAn
+
+sees W4CsBetweenAnCtx
+
+variables
+  charType
+  left
+  right
+  inRun
+  done
+
+invariants
+  @typing_charType charType∈CharType
+  @typing_left left∈CharType
+  @typing_right right∈CharType
+  @typing_inRun inRun∈BOOL
+  @fix_left left=typeAN
+  @fix_right right=typeAN
+  @typing_done done∈BOOL
+  @glue charType=typeAN⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_charType charType ≔ typeCS
+  @init_left left ≔ typeAN
+  @init_right right ≔ typeAN
+  @init_inRun inRun ≔ TRUE
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Same guards as the abstract event, plus the flag. */
+  refines occur
+  where
+  @grd1 charType=typeCS
+  @grd2 left=typeAN
+  @grd3 right=typeAN
+  @grd4 inRun=TRUE
+  then
+  @act1 charType ≔ typeAN
+  @act_done done ≔ TRUE
+  end
+
+end

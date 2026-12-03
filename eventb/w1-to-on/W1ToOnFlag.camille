@@ -1,0 +1,40 @@
+machine W1ToOnFlag /* The flag is true exactly when the abstract after-state holds. */
+
+refines W1ToOn
+
+sees W1ToOnCtx
+
+variables
+  prev
+  charType
+  inRun
+  done
+
+invariants
+  @typing_prev prev∈Prev
+  @typing_charType charType∈CharType
+  @typing_inRun inRun∈BOOL
+  @typing_done done∈BOOL
+  @glue charType=typeON⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_prev prev ≔ isolateInitiator
+  @init_charType charType ≔ typeNSM
+  @init_inRun inRun ≔ TRUE
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Same guards as the abstract event, plus the flag. */
+  refines occur
+  where
+  @grd1 charType=typeNSM
+  @grd2 prev∈{isolateInitiator,pdi}
+  @grd3 inRun=TRUE
+  then
+  @act1 charType ≔ typeON
+  @act_done done ≔ TRUE
+  end
+
+end

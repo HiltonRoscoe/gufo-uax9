@@ -1,0 +1,40 @@
+machine X8LevelOne /* X8 terminates embeddings, overrides, and isolates at the end of a level-one paragraph and assigns that level to the paragraph separator. */
+
+sees X8LevelOneCtx
+
+variables
+  scope
+  separatorLevel
+  paragraphLevel
+  override
+  isolate
+
+invariants
+  @typing_scope scope∈Scope
+  @typing_separatorLevel separatorLevel∈Level
+  @typing_paragraphLevel paragraphLevel∈Level
+  @typing_override override∈Override
+  @typing_isolate isolate∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_scope scope ≔ open
+  @init_separatorLevel separatorLevel ≔ zero
+  @init_paragraphLevel paragraphLevel ≔ one
+  @init_override override ≔ rightToLeft
+  @init_isolate isolate ≔ TRUE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 scope=open
+  @grd2 paragraphLevel=one
+  then
+  @act1 scope ≔ closed
+  @act2 separatorLevel ≔ one
+  @act3 override ≔ neutral
+  @act4 isolate ≔ FALSE
+  end
+
+end

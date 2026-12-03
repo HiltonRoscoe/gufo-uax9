@@ -1,0 +1,50 @@
+context XOddPushCtx /* X2's example pushes the least odd level above 0, which is 1, when both overflow counts are zero. The new entry is neutral and not an isolate. The height goes from the paragraph entry to two entries. Height max_depth+2 is full. */
+
+sets
+  Unit
+  Level
+  Override
+  Count
+  Phase
+  Stack
+  Entry
+  Height
+
+constants
+  u
+  l0
+  l1
+  neutral
+  rightToLeft
+  c0
+  c1
+  c2
+  pushedLevel
+  ready
+  pushed
+  initialStack
+  pushedEntry
+  push
+  h1
+  h2
+  h127
+  belowFull
+
+axioms
+  @cells_Unit partition(Unit,{u})
+  @cells_Level partition(Level,{l0},{l1})
+  @cells_Override partition(Override,{neutral},{rightToLeft})
+  @cells_Count partition(Count,{c0},{c1},{c2})
+  @fn_pushedLevel pushedLevel∈Level×Unit→Level
+  @g0 pushedLevel(l0 ↦ u)=l1
+  @cells_Phase partition(Phase,{ready},{pushed})
+  @mem_initialStack initialStack∈Stack
+  @fn_pushedEntry pushedEntry∈Level×Unit→Entry
+  @fn_push push∈Stack×Entry→Stack
+  @cells_Height partition(Height,{h1},{h2},{h127})
+  @fn_belowFull belowFull∈Height×Unit→BOOL
+  @g1 belowFull(h1 ↦ u)=TRUE
+  @g2 belowFull(h2 ↦ u)=TRUE
+  @g3 belowFull(h127 ↦ u)=FALSE
+
+end

@@ -1,0 +1,28 @@
+machine X7Ignore /* X7 ignores a PDF encountered while an overflow isolate is open. */
+
+sees X7IgnoreCtx
+
+variables
+  phase
+  overflowIsolate
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_overflowIsolate overflowIsolate∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_overflowIsolate overflowIsolate ≔ TRUE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 phase=pending
+  @grd2 overflowIsolate=TRUE
+  then
+  @act1 phase ≔ ignored
+  end
+
+end

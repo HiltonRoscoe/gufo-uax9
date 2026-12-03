@@ -1,0 +1,38 @@
+machine N1BothLeft /* N1 sets an NI to L when the text on both sides is L. */
+
+sees N1BothLeftCtx
+
+variables
+  charType
+  left
+  right
+  inRun
+
+invariants
+  @typing_charType charType∈CharType
+  @typing_left left∈CharType
+  @typing_right right∈CharType
+  @typing_inRun inRun∈BOOL
+  @fix_left left=typeL
+  @fix_right right=typeL
+
+events
+  event INITIALISATION
+  then
+  @init_charType charType ≔ typeNI
+  @init_left left ≔ typeL
+  @init_right right ≔ typeL
+  @init_inRun inRun ≔ TRUE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 charType=typeNI
+  @grd2 left=typeL
+  @grd3 right=typeL
+  @grd4 inRun=TRUE
+  then
+  @act1 charType ≔ typeL
+  end
+
+end

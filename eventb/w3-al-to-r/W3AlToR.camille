@@ -1,0 +1,28 @@
+machine W3AlToR /* W3 changes every AL to R. */
+
+sees W3AlToRCtx
+
+variables
+  charType
+  inRun
+
+invariants
+  @typing_charType charType∈CharType
+  @typing_inRun inRun∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_charType charType ≔ typeAL
+  @init_inRun inRun ≔ TRUE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 charType=typeAL
+  @grd2 inRun=TRUE
+  then
+  @act1 charType ≔ typeR
+  end
+
+end

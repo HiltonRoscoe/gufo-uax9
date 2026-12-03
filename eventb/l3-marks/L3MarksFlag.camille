@@ -1,0 +1,41 @@
+machine L3MarksFlag /* L3 reverses one or more combining marks so they follow their base when the rendering engine needs that order. The sequence at the offset is rewritten by that reversal. */
+
+refines L3Marks
+
+sees L3MarksCtx
+
+variables
+  sequence
+  offset
+  phase
+  done
+
+invariants
+  @typing_sequence sequence∈CharacterSequence
+  @typing_offset offset∈Offset
+  @typing_phase phase∈Phase
+  @typing_done done∈BOOL
+  @glue phase=reordered⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_sequence sequence ≔ initialSequence
+  @init_offset offset ≔ initialOffset
+  @init_phase phase ≔ scanning
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  refines occur
+  where
+  @grd1 covers(sequence ↦ offset)=TRUE
+  @grd2 marksPrecede(sequence ↦ offset)=TRUE
+  @grd3 phase=scanning
+  then
+  @act1 sequence ≔ marksAfter(sequence ↦ offset)
+  @act2 phase ≔ reordered
+  @act_done done ≔ TRUE
+  end
+
+end

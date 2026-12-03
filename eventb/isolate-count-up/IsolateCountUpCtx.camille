@@ -1,0 +1,32 @@
+context IsolateCountUpCtx /* X5a and X5b increment the overflow isolate count by one when the new level is not valid. The count goes from 1 to 2. The same increment is the step from 0 to 1 in the embedding-count development. */
+
+sets
+  Unit
+  Level
+  Count
+  Kind
+  Phase
+
+constants
+  u
+  l125
+  c0
+  c1
+  c2
+  oddStep
+  evenStep
+  pushAllowed
+  pending
+  stepped
+
+axioms
+  @cells_Unit partition(Unit,{u})
+  @cells_Level partition(Level,{l125})
+  @cells_Count partition(Count,{c0},{c1},{c2})
+  @cells_Kind partition(Kind,{oddStep},{evenStep})
+  @fn_pushAllowed pushAllowed∈Level×Kind→BOOL
+  @g0 pushAllowed(l125 ↦ oddStep)=FALSE
+  @g1 pushAllowed(l125 ↦ evenStep)=FALSE
+  @cells_Phase partition(Phase,{pending},{stepped})
+
+end

@@ -1,0 +1,70 @@
+context XOddIsolateCtx /* X5a stores the current stack-top level on the RLI and resolves its type from the neutral override, then pushes the least odd level above 0, which is 1, and increments the valid isolate count from 0 to 1. */
+
+sets
+  Unit
+  Level
+  Override
+  Count
+  Phase
+  CharType
+  Stack
+  Entry
+  Height
+
+constants
+  u
+  l0
+  l1
+  neutral
+  rightToLeft
+  leftToRight
+  c0
+  c1
+  c2
+  pushedLevel
+  ready
+  pushed
+  typeRLI
+  typeL
+  typeR
+  initialStack
+  pushedEntry
+  push
+  h1
+  h2
+  h127
+  belowFull
+  topLevel
+  topOverride
+  typeFromTop
+  resolved
+
+axioms
+  @cells_Unit partition(Unit,{u})
+  @cells_Level partition(Level,{l0},{l1})
+  @cells_Override partition(Override,{neutral},{rightToLeft},{leftToRight})
+  @cells_Count partition(Count,{c0},{c1},{c2})
+  @fn_pushedLevel pushedLevel∈Level×Unit→Level
+  @g0 pushedLevel(l0 ↦ u)=l1
+  @cells_Phase partition(Phase,{ready},{pushed})
+  @cells_CharType partition(CharType,{typeRLI},{typeL},{typeR})
+  @mem_initialStack initialStack∈Stack
+  @fn_pushedEntry pushedEntry∈Level×Unit→Entry
+  @fn_push push∈Stack×Entry→Stack
+  @cells_Height partition(Height,{h1},{h2},{h127})
+  @fn_belowFull belowFull∈Height×Unit→BOOL
+  @g1 belowFull(h1 ↦ u)=TRUE
+  @g2 belowFull(h2 ↦ u)=TRUE
+  @g3 belowFull(h127 ↦ u)=FALSE
+  @fn_topLevel topLevel∈Stack×Unit→Level
+  @fn_topOverride topOverride∈Stack×Unit→Override
+  @fn_typeFromTop typeFromTop∈Stack×Unit→CharType
+  @fn_resolved resolved∈Override×Unit→CharType
+  @g4 topLevel(initialStack ↦ u)=l0
+  @g5 topOverride(initialStack ↦ u)=neutral
+  @g6 typeFromTop(initialStack ↦ u)=typeRLI
+  @g7 resolved(neutral ↦ u)=typeRLI
+  @g8 resolved(leftToRight ↦ u)=typeL
+  @g9 resolved(rightToLeft ↦ u)=typeR
+
+end

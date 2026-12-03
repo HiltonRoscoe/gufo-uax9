@@ -1,0 +1,39 @@
+machine L1LevelZero /* L1 resets a segment separator or a paragraph separator on a resolved line to paragraph level zero. */
+
+sees L1LevelZeroCtx
+
+variables
+  kind
+  level
+  paragraphLevel
+  onLine
+  levelsResolved
+
+invariants
+  @typing_kind kind∈Kind
+  @typing_level level∈Level
+  @typing_paragraphLevel paragraphLevel∈Level
+  @typing_onLine onLine∈BOOL
+  @typing_levelsResolved levelsResolved∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_kind kind ≔ separator
+  @init_level level ≔ one
+  @init_paragraphLevel paragraphLevel ≔ zero
+  @init_onLine onLine ≔ TRUE
+  @init_levelsResolved levelsResolved ≔ TRUE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 kind=separator
+  @grd2 paragraphLevel=zero
+  @grd3 onLine=TRUE
+  @grd4 levelsResolved=TRUE
+  then
+  @act1 level ≔ zero
+  end
+
+end

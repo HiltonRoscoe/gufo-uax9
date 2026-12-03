@@ -1,0 +1,44 @@
+context L2PassCtx /* L2 reverses each contiguous sequence at the cursor's level or higher, then steps the cursor to the next lower level. On levels 0, 1, and 2 the downward step is 2 to 1, 1 to 0, and 0 stays. Level 1, the lowest odd level, is still reversed. The same predecessor is the rule above level 2. */
+
+sets
+  Unit
+  Level
+  Text
+  Offset
+  Phase
+
+constants
+  u
+  l0
+  l1
+  l2
+  lower
+  stillReversing
+  initialText
+  initialOffset
+  covers
+  advance
+  reverseRun
+  reversing
+  stepped
+
+axioms
+  @cells_Unit partition(Unit,{u})
+  @cells_Level partition(Level,{l0},{l1},{l2})
+  @fn_lower lower∈Level×Unit→Level
+  @fn_stillReversing stillReversing∈Level×Unit→BOOL
+  @g0 lower(l0 ↦ u)=l0
+  @g1 lower(l1 ↦ u)=l0
+  @g2 lower(l2 ↦ u)=l1
+  @g3 stillReversing(l0 ↦ u)=FALSE
+  @g4 stillReversing(l1 ↦ u)=TRUE
+  @g5 stillReversing(l2 ↦ u)=TRUE
+  @mem_initialText initialText∈Text
+  @mem_initialOffset initialOffset∈Offset
+  @fn_covers covers∈Text×Offset→BOOL
+  @fn_advance advance∈Text×Offset→Offset
+  @fn_reverseRun reverseRun∈Text×Level→Text
+  @g6 covers(initialText ↦ initialOffset)=TRUE
+  @cells_Phase partition(Phase,{reversing},{stepped})
+
+end

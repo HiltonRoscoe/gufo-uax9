@@ -1,0 +1,37 @@
+context X6CopyLevelCtx /* X6 sets the current character's embedding level to the level of the last directional-status entry. The character is the sequence at the offset. The override's effect on the type stays the X6 flag developments. */
+
+sets
+  Unit
+  Level
+  CharacterSequence
+  Offset
+  Stack
+  Phase
+
+constants
+  u
+  l0
+  l126
+  initialSequence
+  initialOffset
+  covers
+  advance
+  initialStack
+  topLevel
+  scanning
+  copied
+
+axioms
+  @cells_Unit partition(Unit,{u})
+  @cells_Level partition(Level,{l0},{l126})
+  @mem_initialSequence initialSequence∈CharacterSequence
+  @mem_initialOffset initialOffset∈Offset
+  @fn_covers covers∈CharacterSequence×Offset→BOOL
+  @fn_advance advance∈CharacterSequence×Offset→Offset
+  @g0 covers(initialSequence ↦ initialOffset)=TRUE
+  @mem_initialStack initialStack∈Stack
+  @fn_topLevel topLevel∈Stack×Unit→Level
+  @g1 topLevel(initialStack ↦ u)=l0
+  @cells_Phase partition(Phase,{scanning},{copied})
+
+end

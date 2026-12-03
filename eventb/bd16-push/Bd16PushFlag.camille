@@ -1,0 +1,51 @@
+machine Bd16PushFlag /* BD16 pushes an opening bracket and its position while the stack of 63 elements has room. This step goes from the empty stack to height 1. Height 63 is full and has no room. */
+
+refines Bd16Push
+
+sees Bd16PushCtx
+
+variables
+  sequence
+  offset
+  stack
+  height
+  phase
+  done
+
+invariants
+  @typing_sequence sequence∈CharacterSequence
+  @typing_offset offset∈Offset
+  @typing_stack stack∈Stack
+  @typing_height height∈Height
+  @typing_phase phase∈Phase
+  @typing_done done∈BOOL
+  @glue phase=pushed⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_sequence sequence ≔ initialSequence
+  @init_offset offset ≔ initialOffset
+  @init_stack stack ≔ initialStack
+  @init_height height ≔ b0
+  @init_phase phase ≔ scanning
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  refines occur
+  where
+  @grd1 covers(sequence ↦ offset)=TRUE
+  @grd2 atOpen(sequence ↦ offset)=TRUE
+  @grd3 height=b0
+  @grd4 room(height ↦ u)=TRUE
+  @grd5 phase=scanning
+  then
+  @act1 stack ≔ push(stack ↦ bracketAt(sequence ↦ offset))
+  @act2 height ≔ b1
+  @act3 offset ≔ advance(sequence ↦ offset)
+  @act4 phase ≔ pushed
+  @act_done done ≔ TRUE
+  end
+
+end

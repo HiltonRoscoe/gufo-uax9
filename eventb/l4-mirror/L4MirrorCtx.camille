@@ -1,0 +1,13 @@
+context L4MirrorCtx /* Machine state for this development. These constants are not OWL individuals. L4 depicts a character with a mirrored glyph when its resolved direction is R and Bidi_Mirrored is Yes. */
+
+sets
+  Dir
+
+constants
+  right
+  other
+
+axioms
+  @cells_Dir partition(Dir,{right},{other})
+
+end

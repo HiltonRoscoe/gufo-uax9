@@ -1,0 +1,33 @@
+machine W1TakePrevious /* W1 changes NSM to the previous character's type when that character is not an isolate initiator or a PDI. */
+
+sees W1TakePreviousCtx
+
+variables
+  charType
+  previous
+  inRun
+
+invariants
+  @typing_charType charType∈CharType
+  @typing_previous previous∈CharType
+  @typing_inRun inRun∈BOOL
+  @fix_previous previous=earlier
+
+events
+  event INITIALISATION
+  then
+  @init_charType charType ≔ typeNSM
+  @init_previous previous ≔ earlier
+  @init_inRun inRun ≔ TRUE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 charType=typeNSM
+  @grd2 previous=earlier
+  @grd3 inRun=TRUE
+  then
+  @act1 charType ≔ earlier
+  end
+
+end

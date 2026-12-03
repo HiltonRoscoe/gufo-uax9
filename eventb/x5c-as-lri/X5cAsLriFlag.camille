@@ -1,0 +1,36 @@
+machine X5cAsLriFlag /* The flag is true exactly when the abstract after-state holds. */
+
+refines X5cAsLri
+
+sees X5cAsLriCtx
+
+variables
+  choice
+  innerLevel
+  done
+
+invariants
+  @typing_choice choice∈Choice
+  @typing_innerLevel innerLevel∈Level
+  @typing_done done∈BOOL
+  @glue choice=asLri⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_choice choice ≔ pending
+  @init_innerLevel innerLevel ≔ zero
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Same guards as the abstract event, plus the flag. */
+  refines occur
+  where
+  @grd1 choice=pending
+  @grd2 innerLevel=zero
+  then
+  @act1 choice ≔ asLri
+  @act_done done ≔ TRUE
+  end
+
+end

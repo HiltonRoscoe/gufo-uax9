@@ -1,0 +1,50 @@
+machine MatchCountDownFlag /* BD9 decrements its counter at a PDI, and BD11 decrements its counter at a PDF, while the counter is still above zero. The counter goes from 2 to 1. */
+
+refines MatchCountDown
+
+sees MatchCountDownCtx
+
+variables
+  sequence
+  offset
+  phase
+  kind
+  counter
+  done
+
+invariants
+  @typing_sequence sequence∈CharacterSequence
+  @typing_offset offset∈Offset
+  @typing_phase phase∈Phase
+  @typing_kind kind∈Kind
+  @typing_counter counter∈Count
+  @typing_done done∈BOOL
+  @glue phase=stepped⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_sequence sequence ≔ initialSequence
+  @init_offset offset ≔ initialOffset
+  @init_phase phase ≔ pending
+  @init_kind kind ≔ pdi
+  @init_counter counter ≔ c2
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  refines occur
+  where
+  @grd1 covers(sequence ↦ offset)=TRUE
+  @grd2 phase=pending
+  @grd3 kind∈{pdi,pdf}
+  @grd4 counter=c2
+  @grd5 zeroOf(counter ↦ u)=nonzero
+  then
+  @act1 phase ≔ stepped
+  @act2 counter ≔ c1
+  @act3 offset ≔ advance(sequence ↦ offset)
+  @act_done done ≔ TRUE
+  end
+
+end

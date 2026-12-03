@@ -1,0 +1,36 @@
+machine N0EmbedRight /* N0 sets both brackets of a pair to R when a strong type inside the pair matches an R embedding direction. */
+
+sees N0EmbedRightCtx
+
+variables
+  bracket
+  embeddingDirection
+  matchedStrong
+  inRun
+
+invariants
+  @typing_bracket bracket∈Dir
+  @typing_embeddingDirection embeddingDirection∈Dir
+  @typing_matchedStrong matchedStrong∈BOOL
+  @typing_inRun inRun∈BOOL
+  @fix_embeddingDirection embeddingDirection=dirR
+
+events
+  event INITIALISATION
+  then
+  @init_bracket bracket ≔ dirL
+  @init_embeddingDirection embeddingDirection ≔ dirR
+  @init_matchedStrong matchedStrong ≔ TRUE
+  @init_inRun inRun ≔ TRUE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 matchedStrong=TRUE
+  @grd2 embeddingDirection=dirR
+  @grd3 inRun=TRUE
+  then
+  @act1 bracket ≔ dirR
+  end
+
+end

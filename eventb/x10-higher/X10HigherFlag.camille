@@ -1,0 +1,46 @@
+machine X10HigherFlag /* X10 sets sos or eos from the higher of the two levels beside a run boundary. On levels 0, 1, and 2 every pair is tabulated. The direction is the parity of that greater level: an odd result is R and an even result is L. */
+
+refines X10Higher
+
+sees X10HigherCtx
+
+variables
+  phase
+  left
+  right
+  chosen
+  boundary
+  done
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_left left∈Level
+  @typing_right right∈Level
+  @typing_chosen chosen∈Level
+  @typing_boundary boundary∈Dir
+  @typing_done done∈BOOL
+  @glue phase=set⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_left left ≔ l0
+  @init_right right ≔ l1
+  @init_chosen chosen ≔ l0
+  @init_boundary boundary ≔ dirL
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  refines occur
+  where
+  @grd1 phase=pending
+  then
+  @act1 phase ≔ set
+  @act2 chosen ≔ higher(left ↦ right)
+  @act3 boundary ≔ boundaryOf(left ↦ right)
+  @act_done done ≔ TRUE
+  end
+
+end

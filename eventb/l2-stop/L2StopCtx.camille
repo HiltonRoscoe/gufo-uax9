@@ -1,0 +1,29 @@
+context L2StopCtx /* L2 stops when the cursor has moved below the lowest odd level. That stop is level 0. Level 1 is still a reversal step, not the stop. */
+
+sets
+  Unit
+  Level
+  Text
+  Phase
+
+constants
+  u
+  l0
+  l1
+  l2
+  stillReversing
+  initialText
+  reversing
+  reversed
+
+axioms
+  @cells_Unit partition(Unit,{u})
+  @cells_Level partition(Level,{l0},{l1},{l2})
+  @fn_stillReversing stillReversing∈Level×Unit→BOOL
+  @g0 stillReversing(l0 ↦ u)=FALSE
+  @g1 stillReversing(l1 ↦ u)=TRUE
+  @g2 stillReversing(l2 ↦ u)=TRUE
+  @mem_initialText initialText∈Text
+  @cells_Phase partition(Phase,{reversing},{reversed})
+
+end

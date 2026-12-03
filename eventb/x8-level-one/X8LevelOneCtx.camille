@@ -1,0 +1,22 @@
+context X8LevelOneCtx /* Machine state for this development. These constants are not OWL individuals. X8 terminates embeddings, overrides, and isolates at the end of a level-one paragraph and assigns that level to the paragraph separator. */
+
+sets
+  Scope
+  Level
+  Override
+
+constants
+  open
+  closed
+  zero
+  one
+  neutral
+  rightToLeft
+  leftToRight
+
+axioms
+  @cells_Scope partition(Scope,{open},{closed})
+  @cells_Level partition(Level,{zero},{one})
+  @cells_Override partition(Override,{neutral},{rightToLeft},{leftToRight})
+
+end

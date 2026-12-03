@@ -1,0 +1,49 @@
+machine W5RunFlag /* W5 changes a whole adjacent run of European terminators to European numbers when the run is adjacent to a European number. The run is the sequence at the offset, not a single terminator. */
+
+refines W5Run
+
+sees W5RunCtx
+
+variables
+  sequence
+  offset
+  mark
+  run
+  phase
+  done
+
+invariants
+  @typing_sequence sequence∈CharacterSequence
+  @typing_offset offset∈Offset
+  @typing_mark mark∈Mark
+  @typing_run run∈Run
+  @typing_phase phase∈Phase
+  @typing_done done∈BOOL
+  @glue mark=en⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_sequence sequence ≔ initialSequence
+  @init_offset offset ≔ initialOffset
+  @init_mark mark ≔ et
+  @init_run run ≔ initialRun
+  @init_phase phase ≔ scanning
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  refines occur
+  where
+  @grd1 covers(sequence ↦ offset)=TRUE
+  @grd2 adjacentEn(sequence ↦ offset)=TRUE
+  @grd3 phase=scanning
+  then
+  @act1 mark ≔ en
+  @act2 run ≔ etRun(sequence ↦ offset)
+  @act3 offset ≔ advance(sequence ↦ offset)
+  @act4 phase ≔ decided
+  @act_done done ≔ TRUE
+  end
+
+end

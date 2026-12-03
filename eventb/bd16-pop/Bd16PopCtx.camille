@@ -1,0 +1,53 @@
+context Bd16PopCtx /* BD16 pops through the matching opening bracket when a closing bracket matches the current stack element, and records the pair. This step goes from height 1 to the empty stack. An empty stack does not pop. Height 63 is full and is not empty. */
+
+sets
+  Unit
+  Height
+  Stack
+  PairList
+  CharacterSequence
+  Offset
+  Phase
+
+constants
+  u
+  b0
+  b1
+  b63
+  empty
+  initialStack
+  pop
+  initialPairs
+  record
+  atClose
+  closesTop
+  initialSequence
+  initialOffset
+  covers
+  advance
+  scanning
+  popped
+
+axioms
+  @cells_Unit partition(Unit,{u})
+  @cells_Height partition(Height,{b0},{b1},{b63})
+  @fn_empty empty∈Height×Unit→BOOL
+  @g0 empty(b0 ↦ u)=TRUE
+  @g1 empty(b1 ↦ u)=FALSE
+  @g2 empty(b63 ↦ u)=FALSE
+  @mem_initialStack initialStack∈Stack
+  @fn_pop pop∈Stack×Unit→Stack
+  @mem_initialPairs initialPairs∈PairList
+  @fn_record record∈PairList×Offset→PairList
+  @fn_atClose atClose∈CharacterSequence×Offset→BOOL
+  @fn_closesTop closesTop∈Stack×Offset→BOOL
+  @g3 atClose(initialSequence ↦ initialOffset)=TRUE
+  @g4 closesTop(initialStack ↦ initialOffset)=TRUE
+  @mem_initialSequence initialSequence∈CharacterSequence
+  @mem_initialOffset initialOffset∈Offset
+  @fn_covers covers∈CharacterSequence×Offset→BOOL
+  @fn_advance advance∈CharacterSequence×Offset→Offset
+  @g5 covers(initialSequence ↦ initialOffset)=TRUE
+  @cells_Phase partition(Phase,{scanning},{popped})
+
+end

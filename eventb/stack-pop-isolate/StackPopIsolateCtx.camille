@@ -1,0 +1,49 @@
+context StackPopIsolateCtx /* X6a pops the matching isolate entry, decrements the valid isolate count, and clears the overflow embedding count. The pop leaves the paragraph entry in place. */
+
+sets
+  Count
+  ZeroFlag
+  Phase
+  Unit
+  Stack
+  Entry
+  Height
+
+constants
+  c0
+  c1
+  c2
+  zero
+  nonzero
+  zeroOf
+  open
+  popped
+  u
+  initialStack
+  isolateOfTop
+  pop
+  h1
+  h2
+  h127
+  atLeastTwo
+
+axioms
+  @cells_Count partition(Count,{c0},{c1},{c2})
+  @cells_ZeroFlag partition(ZeroFlag,{zero},{nonzero})
+  @fn_zeroOf zeroOf∈Count×Unit→ZeroFlag
+  @g0 zeroOf(c0 ↦ u)=zero
+  @g1 zeroOf(c1 ↦ u)=nonzero
+  @g2 zeroOf(c2 ↦ u)=nonzero
+  @cells_Phase partition(Phase,{open},{popped})
+  @cells_Unit partition(Unit,{u})
+  @mem_initialStack initialStack∈Stack
+  @fn_isolateOfTop isolateOfTop∈Stack×Unit→BOOL
+  @fn_pop pop∈Stack×Unit→Stack
+  @g3 isolateOfTop(initialStack ↦ u)=TRUE
+  @cells_Height partition(Height,{h1},{h2},{h127})
+  @fn_atLeastTwo atLeastTwo∈Height×Unit→BOOL
+  @g4 atLeastTwo(h1 ↦ u)=FALSE
+  @g5 atLeastTwo(h2 ↦ u)=TRUE
+  @g6 atLeastTwo(h127 ↦ u)=TRUE
+
+end

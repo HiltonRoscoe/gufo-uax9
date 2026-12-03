@@ -1,0 +1,44 @@
+machine L4PlainFlag /* The flag is true exactly when the abstract after-state holds. */
+
+refines L4Plain
+
+sees L4PlainCtx
+
+variables
+  cause
+  glyphMirrored
+  onLine
+  levelsResolved
+  done
+
+invariants
+  @typing_cause cause∈Cause
+  @typing_glyphMirrored glyphMirrored∈BOOL
+  @typing_onLine onLine∈BOOL
+  @typing_levelsResolved levelsResolved∈BOOL
+  @typing_done done∈BOOL
+  @glue glyphMirrored=FALSE⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_cause cause ≔ notRight
+  @init_glyphMirrored glyphMirrored ≔ TRUE
+  @init_onLine onLine ≔ TRUE
+  @init_levelsResolved levelsResolved ≔ TRUE
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Same guards as the abstract event, plus the flag. */
+  refines occur
+  where
+  @grd1 cause∈{notRight,propertyNo}
+  @grd2 glyphMirrored=TRUE
+  @grd3 onLine=TRUE
+  @grd4 levelsResolved=TRUE
+  then
+  @act1 glyphMirrored ≔ FALSE
+  @act_done done ≔ TRUE
+  end
+
+end

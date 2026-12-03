@@ -1,0 +1,75 @@
+machine XOddIsolateFlag /* X5a stores the current stack-top level on the RLI and resolves its type from the neutral override, then pushes the least odd level above 0, which is 1, and increments the valid isolate count from 0 to 1. */
+
+refines XOddIsolate
+
+sees XOddIsolateCtx
+
+variables
+  phase
+  level
+  override
+  isolate
+  overflowIsolate
+  overflowEmbedding
+  initiatorLevel
+  charType
+  validIsolate
+  stack
+  height
+  done
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_level level∈Level
+  @typing_override override∈Override
+  @typing_isolate isolate∈BOOL
+  @typing_overflowIsolate overflowIsolate∈Count
+  @typing_overflowEmbedding overflowEmbedding∈Count
+  @typing_initiatorLevel initiatorLevel∈Level
+  @typing_charType charType∈CharType
+  @typing_validIsolate validIsolate∈Count
+  @typing_stack stack∈Stack
+  @typing_height height∈Height
+  @typing_done done∈BOOL
+  @glue phase=pushed⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ ready
+  @init_level level ≔ l0
+  @init_override override ≔ rightToLeft
+  @init_isolate isolate ≔ FALSE
+  @init_overflowIsolate overflowIsolate ≔ c0
+  @init_overflowEmbedding overflowEmbedding ≔ c0
+  @init_initiatorLevel initiatorLevel ≔ l1
+  @init_charType charType ≔ typeL
+  @init_validIsolate validIsolate ≔ c0
+  @init_stack stack ≔ initialStack
+  @init_height height ≔ h1
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  refines occur
+  where
+  @grd1 phase=ready
+  @grd2 level=l0
+  @grd3 overflowIsolate=c0
+  @grd4 overflowEmbedding=c0
+  @grd5 belowFull(height ↦ u)=TRUE
+  @grd6 height=h1
+  then
+  @act1 phase ≔ pushed
+  @act2 level ≔ l1
+  @act3 override ≔ neutral
+  @act4 isolate ≔ TRUE
+  @act5 initiatorLevel ≔ topLevel(stack ↦ u)
+  @act6 charType ≔ typeFromTop(stack ↦ u)
+  @act7 stack ≔ push(stack ↦ pushedEntry(level ↦ u))
+  @act8 height ≔ h2
+  @act9 validIsolate ≔ c1
+  @act_done done ≔ TRUE
+  end
+
+end

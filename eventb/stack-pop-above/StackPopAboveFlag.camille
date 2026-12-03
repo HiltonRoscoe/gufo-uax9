@@ -1,0 +1,51 @@
+machine StackPopAboveFlag /* X6a pops one non-isolate entry while a valid isolate is still open and the overflow isolate count is zero. The height goes from 2 back to 1. The paragraph entry at height 1 is not popped, and height max_depth+2 still has at least two entries. */
+
+refines StackPopAbove
+
+sees StackPopAboveCtx
+
+variables
+  phase
+  overflowIsolate
+  validIsolate
+  stack
+  height
+  done
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_overflowIsolate overflowIsolate∈Count
+  @typing_validIsolate validIsolate∈Count
+  @typing_stack stack∈Stack
+  @typing_height height∈Height
+  @typing_done done∈BOOL
+  @glue phase=popped⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ open
+  @init_overflowIsolate overflowIsolate ≔ c0
+  @init_validIsolate validIsolate ≔ c1
+  @init_stack stack ≔ initialStack
+  @init_height height ≔ h2
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  refines occur
+  where
+  @grd1 phase=open
+  @grd2 overflowIsolate=c0
+  @grd3 zeroOf(validIsolate ↦ u)=nonzero
+  @grd4 isolateOfTop(stack ↦ u)=FALSE
+  @grd5 height=h2
+  @grd6 atLeastTwo(height ↦ u)=TRUE
+  then
+  @act1 phase ≔ popped
+  @act2 stack ≔ pop(stack ↦ u)
+  @act3 height ≔ h1
+  @act_done done ≔ TRUE
+  end
+
+end

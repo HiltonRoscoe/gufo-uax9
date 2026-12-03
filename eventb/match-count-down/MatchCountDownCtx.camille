@@ -1,0 +1,45 @@
+context MatchCountDownCtx /* BD9 decrements its counter at a PDI, and BD11 decrements its counter at a PDF, while the counter is still above zero. The counter goes from 2 to 1. */
+
+sets
+  Unit
+  Count
+  Kind
+  ZeroFlag
+  CharacterSequence
+  Offset
+  Phase
+
+constants
+  u
+  c0
+  c1
+  c2
+  pdi
+  pdf
+  zero
+  nonzero
+  zeroOf
+  initialSequence
+  initialOffset
+  covers
+  advance
+  pending
+  stepped
+
+axioms
+  @cells_Unit partition(Unit,{u})
+  @cells_Count partition(Count,{c0},{c1},{c2})
+  @cells_Kind partition(Kind,{pdi},{pdf})
+  @cells_ZeroFlag partition(ZeroFlag,{zero},{nonzero})
+  @fn_zeroOf zeroOf∈Count×Unit→ZeroFlag
+  @g0 zeroOf(c0 ↦ u)=zero
+  @g1 zeroOf(c1 ↦ u)=nonzero
+  @g2 zeroOf(c2 ↦ u)=nonzero
+  @mem_initialSequence initialSequence∈CharacterSequence
+  @mem_initialOffset initialOffset∈Offset
+  @fn_covers covers∈CharacterSequence×Offset→BOOL
+  @fn_advance advance∈CharacterSequence×Offset→Offset
+  @g3 covers(initialSequence ↦ initialOffset)=TRUE
+  @cells_Phase partition(Phase,{pending},{stepped})
+
+end

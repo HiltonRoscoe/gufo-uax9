@@ -1,0 +1,41 @@
+machine W5EtToEnFlag /* The flag is true exactly when the abstract after-state holds. */
+
+refines W5EtToEn
+
+sees W5EtToEnCtx
+
+variables
+  charType
+  neighbor
+  inRun
+  done
+
+invariants
+  @typing_charType charType∈CharType
+  @typing_neighbor neighbor∈CharType
+  @typing_inRun inRun∈BOOL
+  @fix_neighbor neighbor=typeEN
+  @typing_done done∈BOOL
+  @glue charType=typeEN⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_charType charType ≔ typeET
+  @init_neighbor neighbor ≔ typeEN
+  @init_inRun inRun ≔ TRUE
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Same guards as the abstract event, plus the flag. */
+  refines occur
+  where
+  @grd1 charType=typeET
+  @grd2 neighbor=typeEN
+  @grd3 inRun=TRUE
+  then
+  @act1 charType ≔ typeEN
+  @act_done done ≔ TRUE
+  end
+
+end

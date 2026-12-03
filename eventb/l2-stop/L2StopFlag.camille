@@ -1,0 +1,39 @@
+machine L2StopFlag /* L2 stops when the cursor has moved below the lowest odd level. That stop is level 0. Level 1 is still a reversal step, not the stop. */
+
+refines L2Stop
+
+sees L2StopCtx
+
+variables
+  phase
+  text
+  cursor
+  done
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_text text∈Text
+  @typing_cursor cursor∈Level
+  @typing_done done∈BOOL
+  @glue phase=reversed⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ reversing
+  @init_text text ≔ initialText
+  @init_cursor cursor ≔ l0
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  refines occur
+  where
+  @grd1 phase=reversing
+  @grd2 stillReversing(cursor ↦ u)=FALSE
+  then
+  @act1 phase ≔ reversed
+  @act_done done ≔ TRUE
+  end
+
+end

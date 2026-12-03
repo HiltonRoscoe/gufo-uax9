@@ -1,0 +1,48 @@
+context IRaiseTopCtx /* I1 at the highest even explicit level, 124, raises R by one to 125. That is the last odd level at or below max_depth. */
+
+sets
+  Unit
+  Level
+  Parity
+  CharType
+  CharacterSequence
+  Offset
+  Phase
+
+constants
+  u
+  l124
+  l125
+  even
+  odd
+  typeR
+  typeL
+  typeEN
+  typeAN
+  parityOf
+  initialSequence
+  initialOffset
+  covers
+  advance
+  charAt
+  pending
+  raised
+
+axioms
+  @cells_Unit partition(Unit,{u})
+  @cells_Level partition(Level,{l124},{l125})
+  @cells_Parity partition(Parity,{even},{odd})
+  @cells_CharType partition(CharType,{typeR},{typeL},{typeEN},{typeAN})
+  @fn_parityOf parityOf∈Level×Unit→Parity
+  @g0 parityOf(l124 ↦ u)=even
+  @g1 parityOf(l125 ↦ u)=odd
+  @mem_initialSequence initialSequence∈CharacterSequence
+  @mem_initialOffset initialOffset∈Offset
+  @fn_covers covers∈CharacterSequence×Offset→BOOL
+  @fn_advance advance∈CharacterSequence×Offset→Offset
+  @g2 covers(initialSequence ↦ initialOffset)=TRUE
+  @fn_charAt charAt∈CharacterSequence×Offset→CharType
+  @g3 charAt(initialSequence ↦ initialOffset)=typeR
+  @cells_Phase partition(Phase,{pending},{raised})
+
+end

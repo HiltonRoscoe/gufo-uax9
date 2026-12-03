@@ -1,0 +1,13 @@
+context X7IgnoreCtx /* Machine state for this development. These constants are not OWL individuals. X7 ignores a PDF encountered while an overflow isolate is open. */
+
+sets
+  Phase
+
+constants
+  pending
+  ignored
+
+axioms
+  @cells_Phase partition(Phase,{pending},{ignored})
+
+end

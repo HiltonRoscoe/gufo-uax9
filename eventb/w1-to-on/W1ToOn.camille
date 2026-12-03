@@ -1,0 +1,32 @@
+machine W1ToOn /* W1 changes NSM to ON when the previous character is an isolate initiator or a PDI. */
+
+sees W1ToOnCtx
+
+variables
+  prev
+  charType
+  inRun
+
+invariants
+  @typing_prev prev∈Prev
+  @typing_charType charType∈CharType
+  @typing_inRun inRun∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_prev prev ≔ isolateInitiator
+  @init_charType charType ≔ typeNSM
+  @init_inRun inRun ≔ TRUE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 charType=typeNSM
+  @grd2 prev∈{isolateInitiator,pdi}
+  @grd3 inRun=TRUE
+  then
+  @act1 charType ≔ typeON
+  end
+
+end

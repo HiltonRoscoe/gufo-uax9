@@ -1,0 +1,40 @@
+context StackPopEmbeddingCtx /* X7 pops one embedding or override entry when both overflow counts are zero, the top entry is not an isolate, and the stack still has the paragraph entry beneath it. The height goes from 2 back to the paragraph entry at 1. */
+
+sets
+  Count
+  Phase
+  Unit
+  Stack
+  Entry
+  Height
+
+constants
+  c0
+  c1
+  c2
+  open
+  popped
+  u
+  initialStack
+  isolateOfTop
+  pop
+  h1
+  h2
+  h127
+  atLeastTwo
+
+axioms
+  @cells_Count partition(Count,{c0},{c1},{c2})
+  @cells_Phase partition(Phase,{open},{popped})
+  @cells_Unit partition(Unit,{u})
+  @mem_initialStack initialStack∈Stack
+  @fn_isolateOfTop isolateOfTop∈Stack×Unit→BOOL
+  @fn_pop pop∈Stack×Unit→Stack
+  @g0 isolateOfTop(initialStack ↦ u)=FALSE
+  @cells_Height partition(Height,{h1},{h2},{h127})
+  @fn_atLeastTwo atLeastTwo∈Height×Unit→BOOL
+  @g1 atLeastTwo(h1 ↦ u)=FALSE
+  @g2 atLeastTwo(h2 ↦ u)=TRUE
+  @g3 atLeastTwo(h127 ↦ u)=TRUE
+
+end

@@ -1,0 +1,30 @@
+context EmbedCountDownCtx /* X7 decrements the overflow embedding count by one when the overflow isolate count is zero and the overflow embedding count is not. The count goes from 1 to 0. */
+
+sets
+  Unit
+  Count
+  ZeroFlag
+  Phase
+
+constants
+  u
+  c0
+  c1
+  c2
+  zero
+  nonzero
+  zeroOf
+  pending
+  stepped
+
+axioms
+  @cells_Unit partition(Unit,{u})
+  @cells_Count partition(Count,{c0},{c1},{c2})
+  @cells_ZeroFlag partition(ZeroFlag,{zero},{nonzero})
+  @fn_zeroOf zeroOf∈Count×Unit→ZeroFlag
+  @g0 zeroOf(c0 ↦ u)=zero
+  @g1 zeroOf(c1 ↦ u)=nonzero
+  @g2 zeroOf(c2 ↦ u)=nonzero
+  @cells_Phase partition(Phase,{pending},{stepped})
+
+end

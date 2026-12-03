@@ -1,0 +1,32 @@
+machine P3LevelOne /* P3 sets the paragraph embedding level to one when the first strong character is AL or R. */
+
+sees P3LevelOneCtx
+
+variables
+  found
+  level
+  split
+
+invariants
+  @typing_found found∈Found
+  @typing_level level∈Level
+  @typing_split split∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_found found ≔ foundAL
+  @init_level level ≔ unset
+  @init_split split ≔ TRUE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 level=unset
+  @grd2 found∈{foundAL,foundR}
+  @grd3 split=TRUE
+  then
+  @act1 level ≔ one
+  end
+
+end

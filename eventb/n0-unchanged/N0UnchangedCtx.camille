@@ -1,0 +1,13 @@
+context N0UnchangedCtx /* Machine state for this development. These constants are not OWL individuals. N0 does not assign a direction to a bracket pair whose enclosed text has no strong type. */
+
+sets
+  Phase
+
+constants
+  pending
+  kept
+
+axioms
+  @cells_Phase partition(Phase,{pending},{kept})
+
+end

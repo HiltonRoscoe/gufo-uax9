@@ -1,0 +1,52 @@
+context XOddRightCtx /* X4's example pushes the least odd level above 1 or 2, which is 3, with a right-to-left override, when both overflow counts are zero. */
+
+sets
+  Unit
+  Level
+  Override
+  Count
+  Phase
+  Stack
+  Entry
+  Height
+
+constants
+  u
+  l1
+  l2
+  l3
+  rightToLeft
+  neutral
+  c0
+  c1
+  c2
+  pushedLevel
+  ready
+  pushed
+  initialStack
+  pushedEntry
+  push
+  h1
+  h2
+  h127
+  belowFull
+
+axioms
+  @cells_Unit partition(Unit,{u})
+  @cells_Level partition(Level,{l1},{l2},{l3})
+  @cells_Override partition(Override,{rightToLeft},{neutral})
+  @cells_Count partition(Count,{c0},{c1},{c2})
+  @fn_pushedLevel pushedLevel∈Level×Unit→Level
+  @g0 pushedLevel(l1 ↦ u)=l3
+  @g1 pushedLevel(l2 ↦ u)=l3
+  @cells_Phase partition(Phase,{ready},{pushed})
+  @mem_initialStack initialStack∈Stack
+  @fn_pushedEntry pushedEntry∈Level×Unit→Entry
+  @fn_push push∈Stack×Entry→Stack
+  @cells_Height partition(Height,{h1},{h2},{h127})
+  @fn_belowFull belowFull∈Height×Unit→BOOL
+  @g2 belowFull(h1 ↦ u)=TRUE
+  @g3 belowFull(h2 ↦ u)=TRUE
+  @g4 belowFull(h127 ↦ u)=FALSE
+
+end

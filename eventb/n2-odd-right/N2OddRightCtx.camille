@@ -1,0 +1,17 @@
+context N2OddRightCtx /* Machine state for this development. These constants are not OWL individuals. N2 sets a remaining NI to R when its embedding level is odd. */
+
+sets
+  CharType
+  Parity
+
+constants
+  typeNI
+  typeR
+  even
+  odd
+
+axioms
+  @cells_CharType partition(CharType,{typeNI},{typeR})
+  @cells_Parity partition(Parity,{even},{odd})
+
+end

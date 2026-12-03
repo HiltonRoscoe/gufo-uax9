@@ -1,0 +1,17 @@
+context Bd9UnmatchedCtx /* Machine state for this development. These constants are not OWL individuals. BD9 records no matching PDI when the scan reaches the end of the paragraph without the counter returning to zero. */
+
+sets
+  Scan
+  Match
+
+constants
+  running
+  finished
+  none
+  found
+
+axioms
+  @cells_Scan partition(Scan,{running},{finished})
+  @cells_Match partition(Match,{none},{found})
+
+end

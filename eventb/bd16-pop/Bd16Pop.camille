@@ -1,0 +1,48 @@
+machine Bd16Pop /* BD16 pops through the matching opening bracket when a closing bracket matches the current stack element, and records the pair. This step goes from height 1 to the empty stack. An empty stack does not pop. Height 63 is full and is not empty. */
+
+sees Bd16PopCtx
+
+variables
+  sequence
+  offset
+  stack
+  height
+  pairs
+  phase
+
+invariants
+  @typing_sequence sequence∈CharacterSequence
+  @typing_offset offset∈Offset
+  @typing_stack stack∈Stack
+  @typing_height height∈Height
+  @typing_pairs pairs∈PairList
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_sequence sequence ≔ initialSequence
+  @init_offset offset ≔ initialOffset
+  @init_stack stack ≔ initialStack
+  @init_height height ≔ b1
+  @init_pairs pairs ≔ initialPairs
+  @init_phase phase ≔ scanning
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 covers(sequence ↦ offset)=TRUE
+  @grd2 atClose(sequence ↦ offset)=TRUE
+  @grd3 height=b1
+  @grd4 empty(height ↦ u)=FALSE
+  @grd5 closesTop(stack ↦ offset)=TRUE
+  @grd6 phase=scanning
+  then
+  @act1 stack ≔ pop(stack ↦ u)
+  @act2 height ≔ b0
+  @act3 pairs ≔ record(pairs ↦ offset)
+  @act4 offset ≔ advance(sequence ↦ offset)
+  @act5 phase ≔ popped
+  end
+
+end

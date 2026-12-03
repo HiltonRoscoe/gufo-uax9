@@ -1,0 +1,38 @@
+machine W4CsBetweenAn /* W4 changes one CS standing between two AN characters into AN. */
+
+sees W4CsBetweenAnCtx
+
+variables
+  charType
+  left
+  right
+  inRun
+
+invariants
+  @typing_charType charType∈CharType
+  @typing_left left∈CharType
+  @typing_right right∈CharType
+  @typing_inRun inRun∈BOOL
+  @fix_left left=typeAN
+  @fix_right right=typeAN
+
+events
+  event INITIALISATION
+  then
+  @init_charType charType ≔ typeCS
+  @init_left left ≔ typeAN
+  @init_right right ≔ typeAN
+  @init_inRun inRun ≔ TRUE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 charType=typeCS
+  @grd2 left=typeAN
+  @grd3 right=typeAN
+  @grd4 inRun=TRUE
+  then
+  @act1 charType ≔ typeAN
+  end
+
+end

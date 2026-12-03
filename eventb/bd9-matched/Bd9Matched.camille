@@ -1,0 +1,32 @@
+machine Bd9Matched /* BD9 takes the PDI that brings the nesting counter back to zero as the matching PDI. */
+
+sees Bd9MatchedCtx
+
+variables
+  match
+  counterAtZero
+  scanning
+
+invariants
+  @typing_match match∈Match
+  @typing_counterAtZero counterAtZero∈BOOL
+  @typing_scanning scanning∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_match match ≔ none
+  @init_counterAtZero counterAtZero ≔ TRUE
+  @init_scanning scanning ≔ TRUE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 match=none
+  @grd2 counterAtZero=TRUE
+  @grd3 scanning=TRUE
+  then
+  @act1 match ≔ found
+  end
+
+end

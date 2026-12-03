@@ -1,0 +1,30 @@
+context Bd11MatchCtx /* BD11 walks the text after an embedding initiator, skipping an isolate by its BD9 match, and yields the matching PDF or none. The counter steps are the match-count developments. */
+
+sets
+  Match
+  CharacterSequence
+  Offset
+  Phase
+
+constants
+  matched
+  unmatched
+  initialSequence
+  initialOffset
+  covers
+  advance
+  matchedPdf
+  scanning
+  decided
+
+axioms
+  @cells_Match partition(Match,{matched},{unmatched})
+  @mem_initialSequence initialSequence∈CharacterSequence
+  @mem_initialOffset initialOffset∈Offset
+  @fn_covers covers∈CharacterSequence×Offset→BOOL
+  @fn_advance advance∈CharacterSequence×Offset→Offset
+  @g0 covers(initialSequence ↦ initialOffset)=TRUE
+  @fn_matchedPdf matchedPdf∈CharacterSequence×Offset→Match
+  @cells_Phase partition(Phase,{scanning},{decided})
+
+end

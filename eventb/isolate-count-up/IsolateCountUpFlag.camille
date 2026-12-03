@@ -1,0 +1,45 @@
+machine IsolateCountUpFlag /* X5a and X5b increment the overflow isolate count by one when the new level is not valid. The count goes from 1 to 2. The same increment is the step from 0 to 1 in the embedding-count development. */
+
+refines IsolateCountUp
+
+sees IsolateCountUpCtx
+
+variables
+  phase
+  level
+  kind
+  overflowIsolate
+  done
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_level level∈Level
+  @typing_kind kind∈Kind
+  @typing_overflowIsolate overflowIsolate∈Count
+  @typing_done done∈BOOL
+  @glue phase=stepped⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_level level ≔ l125
+  @init_kind kind ≔ oddStep
+  @init_overflowIsolate overflowIsolate ≔ c1
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  refines occur
+  where
+  @grd1 phase=pending
+  @grd2 kind∈{oddStep,evenStep}
+  @grd3 overflowIsolate=c1
+  @grd4 pushAllowed(level ↦ kind)=FALSE
+  then
+  @act1 phase ≔ stepped
+  @act2 overflowIsolate ≔ c2
+  @act_done done ≔ TRUE
+  end
+
+end

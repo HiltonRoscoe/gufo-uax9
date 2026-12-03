@@ -1,0 +1,13 @@
+context Bd16EmptyCtx /* Machine state for this development. These constants are not OWL individuals. BD16 returns an empty bracket list for the rest of the isolating run when an opening bracket finds the 63-element stack full. */
+
+sets
+  List
+
+constants
+  filled
+  vacant
+
+axioms
+  @cells_List partition(List,{filled},{vacant})
+
+end

@@ -1,0 +1,47 @@
+machine IRaiseTopFlag /* I1 at the highest even explicit level, 124, raises R by one to 125. That is the last odd level at or below max_depth. */
+
+refines IRaiseTop
+
+sees IRaiseTopCtx
+
+variables
+  sequence
+  offset
+  phase
+  level
+  done
+
+invariants
+  @typing_sequence sequence∈CharacterSequence
+  @typing_offset offset∈Offset
+  @typing_phase phase∈Phase
+  @typing_level level∈Level
+  @typing_done done∈BOOL
+  @glue phase=raised⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_sequence sequence ≔ initialSequence
+  @init_offset offset ≔ initialOffset
+  @init_phase phase ≔ pending
+  @init_level level ≔ l124
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  refines occur
+  where
+  @grd1 covers(sequence ↦ offset)=TRUE
+  @grd2 phase=pending
+  @grd3 level=l124
+  @grd4 parityOf(level ↦ u)=even
+  @grd5 charAt(sequence ↦ offset)=typeR
+  then
+  @act1 phase ≔ raised
+  @act2 level ≔ l125
+  @act3 offset ≔ advance(sequence ↦ offset)
+  @act_done done ≔ TRUE
+  end
+
+end

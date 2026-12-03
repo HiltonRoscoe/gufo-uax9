@@ -1,0 +1,13 @@
+context W4CsBetweenAnCtx /* Machine state for this development. These constants are not OWL individuals. W4 changes one CS standing between two AN characters into AN. */
+
+sets
+  CharType
+
+constants
+  typeCS
+  typeAN
+
+axioms
+  @cells_CharType partition(CharType,{typeCS},{typeAN})
+
+end

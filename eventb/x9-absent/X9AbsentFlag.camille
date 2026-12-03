@@ -1,0 +1,36 @@
+machine X9AbsentFlag /* The flag is true exactly when the abstract after-state holds. */
+
+refines X9Absent
+
+sees X9AbsentCtx
+
+variables
+  presence
+  explicitDone
+  done
+
+invariants
+  @typing_presence presence∈Presence
+  @typing_explicitDone explicitDone∈BOOL
+  @typing_done done∈BOOL
+  @glue presence=absent⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_presence presence ≔ present
+  @init_explicitDone explicitDone ≔ TRUE
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Same guards as the abstract event, plus the flag. */
+  refines occur
+  where
+  @grd1 presence=present
+  @grd2 explicitDone=TRUE
+  then
+  @act1 presence ≔ absent
+  @act_done done ≔ TRUE
+  end
+
+end

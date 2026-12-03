@@ -1,0 +1,13 @@
+context W3AlToRCtx /* Machine state for this development. These constants are not OWL individuals. W3 changes every AL to R. */
+
+sets
+  CharType
+
+constants
+  typeAL
+  typeR
+
+axioms
+  @cells_CharType partition(CharType,{typeAL},{typeR})
+
+end

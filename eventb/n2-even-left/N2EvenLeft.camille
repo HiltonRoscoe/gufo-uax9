@@ -1,0 +1,32 @@
+machine N2EvenLeft /* N2 sets a remaining NI to L when its embedding level is even. */
+
+sees N2EvenLeftCtx
+
+variables
+  charType
+  parity
+  inRun
+
+invariants
+  @typing_charType charType∈CharType
+  @typing_parity parity∈Parity
+  @typing_inRun inRun∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_charType charType ≔ typeNI
+  @init_parity parity ≔ even
+  @init_inRun inRun ≔ TRUE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 charType=typeNI
+  @grd2 parity=even
+  @grd3 inRun=TRUE
+  then
+  @act1 charType ≔ typeL
+  end
+
+end

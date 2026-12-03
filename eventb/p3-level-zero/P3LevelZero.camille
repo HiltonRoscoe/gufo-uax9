@@ -1,0 +1,32 @@
+machine P3LevelZero /* P3 sets the paragraph embedding level to zero when the first strong character is L or there is none. */
+
+sees P3LevelZeroCtx
+
+variables
+  found
+  level
+  split
+
+invariants
+  @typing_found found∈Found
+  @typing_level level∈Level
+  @typing_split split∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_found found ≔ foundNone
+  @init_level level ≔ unset
+  @init_split split ≔ TRUE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 level=unset
+  @grd2 found∈{foundNone,foundL}
+  @grd3 split=TRUE
+  then
+  @act1 level ≔ zero
+  end
+
+end

@@ -1,0 +1,36 @@
+context MatchCountStopCtx /* BD9 and BD11 stop at the PDI or PDF that brings the counter from one to zero. That character is the match. The counter goes from 1 to 0. */
+
+sets
+  Unit
+  Count
+  Kind
+  CharacterSequence
+  Offset
+  Phase
+
+constants
+  u
+  c0
+  c1
+  c2
+  pdi
+  pdf
+  initialSequence
+  initialOffset
+  covers
+  advance
+  pending
+  matched
+
+axioms
+  @cells_Unit partition(Unit,{u})
+  @cells_Count partition(Count,{c0},{c1},{c2})
+  @cells_Kind partition(Kind,{pdi},{pdf})
+  @mem_initialSequence initialSequence∈CharacterSequence
+  @mem_initialOffset initialOffset∈Offset
+  @fn_covers covers∈CharacterSequence×Offset→BOOL
+  @fn_advance advance∈CharacterSequence×Offset→Offset
+  @g0 covers(initialSequence ↦ initialOffset)=TRUE
+  @cells_Phase partition(Phase,{pending},{matched})
+
+end

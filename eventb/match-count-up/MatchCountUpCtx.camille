@@ -1,0 +1,36 @@
+context MatchCountUpCtx /* BD9 increments its counter at a nested isolate initiator, and BD11 increments its counter at a nested embedding initiator. Both counters start at one. Both counters start at one. The counter goes from 1 to 2. */
+
+sets
+  Unit
+  Count
+  Kind
+  CharacterSequence
+  Offset
+  Phase
+
+constants
+  u
+  c0
+  c1
+  c2
+  isolateInitiator
+  embeddingInitiator
+  initialSequence
+  initialOffset
+  covers
+  advance
+  pending
+  stepped
+
+axioms
+  @cells_Unit partition(Unit,{u})
+  @cells_Count partition(Count,{c0},{c1},{c2})
+  @cells_Kind partition(Kind,{isolateInitiator},{embeddingInitiator})
+  @mem_initialSequence initialSequence∈CharacterSequence
+  @mem_initialOffset initialOffset∈Offset
+  @fn_covers covers∈CharacterSequence×Offset→BOOL
+  @fn_advance advance∈CharacterSequence×Offset→Offset
+  @g0 covers(initialSequence ↦ initialOffset)=TRUE
+  @cells_Phase partition(Phase,{pending},{stepped})
+
+end

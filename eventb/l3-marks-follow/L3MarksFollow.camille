@@ -1,0 +1,32 @@
+machine L3MarksFollow /* L3 places combining marks after their base when the rendering engine expects the marks to follow the base. */
+
+sees L3MarksFollowCtx
+
+variables
+  order
+  expectFollow
+  onLine
+
+invariants
+  @typing_order order∈Order
+  @typing_expectFollow expectFollow∈BOOL
+  @typing_onLine onLine∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_order order ≔ precede
+  @init_expectFollow expectFollow ≔ TRUE
+  @init_onLine onLine ≔ TRUE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 order=precede
+  @grd2 expectFollow=TRUE
+  @grd3 onLine=TRUE
+  then
+  @act1 order ≔ follow
+  end
+
+end

@@ -1,0 +1,28 @@
+machine Bd16Empty /* BD16 returns an empty bracket list for the rest of the isolating run when an opening bracket finds the 63-element stack full. */
+
+sees Bd16EmptyCtx
+
+variables
+  pairs
+  room
+
+invariants
+  @typing_pairs pairs∈List
+  @typing_room room∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_pairs pairs ≔ filled
+  @init_room room ≔ FALSE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 pairs=filled
+  @grd2 room=FALSE
+  then
+  @act1 pairs ≔ vacant
+  end
+
+end

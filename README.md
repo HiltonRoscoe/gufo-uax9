@@ -47,11 +47,19 @@ docs/clause-map.md                             clause to phase map
 tests are under src/test/java
 skills/ontology-inconsistency-triage/
 skills/ontologize-spec/
+skills/eventb-spec-reading/
 ci/gate.ps1
+eventb/                                        Camille developments and eventb/coverage.ttl
 ```
 
-The twenty-three bidirectional character types, the three override states, the thirty-three named rules, and the six higher-level protocols are abstract individuals. The initiator-matching scans and the bracket pairing table are recorded: they are ordered scans over the character database, and this ontology does not copy that table. Modules of this specification import the spine. Do not add classes to another specification's namespace.
-
-This repository stays in OWL. No Event-B context, machine, or coverage registry is added.
+The twenty-three bidirectional character types, the three override states, the thirty-three named rules, and the six higher-level protocols are abstract individuals. The initiator-matching scans and the bracket pairing table are recorded in the ontology: they are ordered scans over the character database, and this ontology does not copy that table. Modules of this specification import the spine. Do not add classes to another specification's namespace.
 
 Each later phase is one module, one A-box, and one catalog. A normative production is encoded, or recorded with a rationale that names an expressivity limit.
+
+## Event-B
+
+The Bidirectional Algorithm is read as Camille under `eventb/`. Each directory is one development: a context, an abstract machine, and a concrete machine that adds a flag. `eventb/coverage.ttl` is the registry. It imports `https://hiltonroscoe.com/ns/gufo/eventb-coverage#` and the ontology does not import it. Rodin saves are not committed. `.github/workflows/eventb.yml` runs the proof.
+
+A rule name stays an abstract individual. The machines do not reclassify it as an event. Levels, character classes, override state, counters, and bracket results are variables of the machine when the rules document does not import the module that names the corresponding class. Those constants are not the OWL individuals, and they do not add or drop a member of a closed enumeration.
+
+The level steps are the annex's own examples and the max_depth boundary: 0 goes to 1, 1 and 2 go to 3, 0 and 1 go to 2, 2 and 3 go to 4, and 124 and 125 are the overflow edge. I1 and I2 use the same points, including 124 to 125, 124 to 126, and 125 to 126. Counts step among 0, 1, and 2. The bracket stack steps between empty and one, and records that 63 is full. The directional stack steps between one entry and two, and records that max_depth+2 is full. A character sequence and an offset are variables, as in the UAX #29 walks. L2 steps a cursor from 2 to 1 and stops at 0, below the lowest odd level. X10 tabulates the greater level, and its direction, on 0, 1, and 2. HL1 through HL6 stay recorded where the annex allows more than one after-state. The visual placement left open by X9 stays recorded for the same reason.

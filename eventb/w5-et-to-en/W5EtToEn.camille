@@ -1,0 +1,33 @@
+machine W5EtToEn /* W5 changes an ET that is adjacent to an EN into EN. */
+
+sees W5EtToEnCtx
+
+variables
+  charType
+  neighbor
+  inRun
+
+invariants
+  @typing_charType charType∈CharType
+  @typing_neighbor neighbor∈CharType
+  @typing_inRun inRun∈BOOL
+  @fix_neighbor neighbor=typeEN
+
+events
+  event INITIALISATION
+  then
+  @init_charType charType ≔ typeET
+  @init_neighbor neighbor ≔ typeEN
+  @init_inRun inRun ≔ TRUE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 charType=typeET
+  @grd2 neighbor=typeEN
+  @grd3 inRun=TRUE
+  then
+  @act1 charType ≔ typeEN
+  end
+
+end

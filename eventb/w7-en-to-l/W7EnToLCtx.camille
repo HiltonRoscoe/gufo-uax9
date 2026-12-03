@@ -1,0 +1,13 @@
+context W7EnToLCtx /* Machine state for this development. These constants are not OWL individuals. W7 changes EN to L when the strong type found before it is L. */
+
+sets
+  CharType
+
+constants
+  typeEN
+  typeL
+
+axioms
+  @cells_CharType partition(CharType,{typeEN},{typeL})
+
+end

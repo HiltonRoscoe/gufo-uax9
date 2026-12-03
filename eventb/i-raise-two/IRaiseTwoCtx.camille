@@ -1,0 +1,48 @@
+context IRaiseTwoCtx /* I1 raises an even embedding level by two for EN or AN. At level 0 the character level becomes 2. The character is the sequence at the offset. */
+
+sets
+  Unit
+  Level
+  Parity
+  CharType
+  CharacterSequence
+  Offset
+  Phase
+
+constants
+  u
+  l0
+  l2
+  even
+  odd
+  typeR
+  typeL
+  typeEN
+  typeAN
+  parityOf
+  initialSequence
+  initialOffset
+  covers
+  advance
+  charAt
+  pending
+  raised
+
+axioms
+  @cells_Unit partition(Unit,{u})
+  @cells_Level partition(Level,{l0},{l2})
+  @cells_Parity partition(Parity,{even},{odd})
+  @cells_CharType partition(CharType,{typeR},{typeL},{typeEN},{typeAN})
+  @fn_parityOf parityOf∈Level×Unit→Parity
+  @g0 parityOf(l0 ↦ u)=even
+  @g1 parityOf(l2 ↦ u)=even
+  @mem_initialSequence initialSequence∈CharacterSequence
+  @mem_initialOffset initialOffset∈Offset
+  @fn_covers covers∈CharacterSequence×Offset→BOOL
+  @fn_advance advance∈CharacterSequence×Offset→Offset
+  @g2 covers(initialSequence ↦ initialOffset)=TRUE
+  @fn_charAt charAt∈CharacterSequence×Offset→CharType
+  @g3 charAt(initialSequence ↦ initialOffset)=typeEN
+  @cells_Phase partition(Phase,{pending},{raised})
+
+end

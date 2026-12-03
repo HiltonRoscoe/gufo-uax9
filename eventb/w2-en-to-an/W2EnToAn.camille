@@ -1,0 +1,32 @@
+machine W2EnToAn /* W2 changes EN to AN when the strong type found before it is AL. */
+
+sees W2EnToAnCtx
+
+variables
+  charType
+  prevStrong
+  inRun
+
+invariants
+  @typing_charType charType∈CharType
+  @typing_prevStrong prevStrong∈CharType
+  @typing_inRun inRun∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_charType charType ≔ typeEN
+  @init_prevStrong prevStrong ≔ typeAL
+  @init_inRun inRun ≔ TRUE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  where
+  @grd1 charType=typeEN
+  @grd2 prevStrong=typeAL
+  @grd3 inRun=TRUE
+  then
+  @act1 charType ≔ typeAN
+  end
+
+end

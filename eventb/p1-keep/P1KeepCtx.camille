@@ -1,0 +1,31 @@
+context P1KeepCtx /* P1 keeps a paragraph separator with the preceding paragraph. The separator is the sequence at the offset, and the paragraph variable becomes the previous one. */
+
+sets
+  Paragraph
+  CharacterSequence
+  Offset
+  Phase
+
+constants
+  previous
+  following
+  initialSequence
+  initialOffset
+  covers
+  advance
+  atSeparator
+  scanning
+  decided
+
+axioms
+  @cells_Paragraph partition(Paragraph,{previous},{following})
+  @mem_initialSequence initialSequence∈CharacterSequence
+  @mem_initialOffset initialOffset∈Offset
+  @fn_covers covers∈CharacterSequence×Offset→BOOL
+  @fn_advance advance∈CharacterSequence×Offset→Offset
+  @g0 covers(initialSequence ↦ initialOffset)=TRUE
+  @fn_atSeparator atSeparator∈CharacterSequence×Offset→BOOL
+  @g1 atSeparator(initialSequence ↦ initialOffset)=TRUE
+  @cells_Phase partition(Phase,{scanning},{decided})
+
+end

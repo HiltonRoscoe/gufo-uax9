@@ -1,0 +1,44 @@
+machine Bd9MatchFlag /* BD9 walks the text after an isolate initiator and yields the matching PDI, or none. The counter steps of that walk are the match-count developments. The advance function stops at the match. */
+
+refines Bd9Match
+
+sees Bd9MatchCtx
+
+variables
+  sequence
+  offset
+  phase
+  match
+  done
+
+invariants
+  @typing_sequence sequence∈CharacterSequence
+  @typing_offset offset∈Offset
+  @typing_phase phase∈Phase
+  @typing_match match∈Match
+  @typing_done done∈BOOL
+  @glue phase=decided⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_sequence sequence ≔ initialSequence
+  @init_offset offset ≔ initialOffset
+  @init_phase phase ≔ scanning
+  @init_match match ≔ unmatched
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Apply the rule from the enabling state to the after-state. */
+  refines occur
+  where
+  @grd1 covers(sequence ↦ offset)=TRUE
+  @grd2 phase=scanning
+  then
+  @act1 phase ≔ decided
+  @act2 match ≔ matchedPdi(sequence ↦ offset)
+  @act3 offset ≔ advance(sequence ↦ offset)
+  @act_done done ≔ TRUE
+  end
+
+end

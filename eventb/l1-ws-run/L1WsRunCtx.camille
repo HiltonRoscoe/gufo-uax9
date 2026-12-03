@@ -1,0 +1,31 @@
+context L1WsRunCtx /* L1 resets each whitespace or isolate-formatting character in the run before a separator, and at the end of the line, to the paragraph embedding level. The offset walks that run. The original type is what qualifies the character. */
+
+sets
+  Level
+  CharacterSequence
+  Offset
+  Phase
+
+constants
+  l0
+  l2
+  initialSequence
+  initialOffset
+  covers
+  advance
+  inWsRun
+  scanning
+  reset
+
+axioms
+  @cells_Level partition(Level,{l0},{l2})
+  @mem_initialSequence initialSequence∈CharacterSequence
+  @mem_initialOffset initialOffset∈Offset
+  @fn_covers covers∈CharacterSequence×Offset→BOOL
+  @fn_advance advance∈CharacterSequence×Offset→Offset
+  @g0 covers(initialSequence ↦ initialOffset)=TRUE
+  @fn_inWsRun inWsRun∈CharacterSequence×Offset→BOOL
+  @g1 inWsRun(initialSequence ↦ initialOffset)=TRUE
+  @cells_Phase partition(Phase,{scanning},{reset})
+
+end

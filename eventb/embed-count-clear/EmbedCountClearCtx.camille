@@ -1,0 +1,30 @@
+context EmbedCountClearCtx /* X6a, on a PDI that matches a valid isolate, sets the overflow embedding count back to zero. That ends overflow embeddings inside the isolate. */
+
+sets
+  Unit
+  Count
+  ZeroFlag
+  Phase
+
+constants
+  u
+  c0
+  c1
+  c2
+  zero
+  nonzero
+  zeroOf
+  pending
+  cleared
+
+axioms
+  @cells_Unit partition(Unit,{u})
+  @cells_Count partition(Count,{c0},{c1},{c2})
+  @cells_ZeroFlag partition(ZeroFlag,{zero},{nonzero})
+  @fn_zeroOf zeroOf∈Count×Unit→ZeroFlag
+  @g0 zeroOf(c0 ↦ u)=zero
+  @g1 zeroOf(c1 ↦ u)=nonzero
+  @g2 zeroOf(c2 ↦ u)=nonzero
+  @cells_Phase partition(Phase,{pending},{cleared})
+
+end

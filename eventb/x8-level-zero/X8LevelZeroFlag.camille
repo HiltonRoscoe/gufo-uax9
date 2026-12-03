@@ -1,0 +1,48 @@
+machine X8LevelZeroFlag /* The flag is true exactly when the abstract after-state holds. */
+
+refines X8LevelZero
+
+sees X8LevelZeroCtx
+
+variables
+  scope
+  separatorLevel
+  paragraphLevel
+  override
+  isolate
+  done
+
+invariants
+  @typing_scope scope∈Scope
+  @typing_separatorLevel separatorLevel∈Level
+  @typing_paragraphLevel paragraphLevel∈Level
+  @typing_override override∈Override
+  @typing_isolate isolate∈BOOL
+  @typing_done done∈BOOL
+  @glue scope=closed⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_scope scope ≔ open
+  @init_separatorLevel separatorLevel ≔ one
+  @init_paragraphLevel paragraphLevel ≔ zero
+  @init_override override ≔ rightToLeft
+  @init_isolate isolate ≔ TRUE
+  @init_done done ≔ FALSE
+  end
+
+  event occur /* Same guards as the abstract event, plus the flag. */
+  refines occur
+  where
+  @grd1 scope=open
+  @grd2 paragraphLevel=zero
+  then
+  @act1 scope ≔ closed
+  @act2 separatorLevel ≔ zero
+  @act3 override ≔ neutral
+  @act4 isolate ≔ FALSE
+  @act_done done ≔ TRUE
+  end
+
+end
