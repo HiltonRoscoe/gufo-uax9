@@ -76,7 +76,7 @@ constants
   b62
   b63
   room
-  succ
+  stepUp
   initialStack
   bracketAt
   push
@@ -92,7 +92,7 @@ axioms
   @cells_Unit partition(Unit,{u})
   @cells_Height partition(Height,{b0},{b1},{b2},{b3},{b4},{b5},{b6},{b7},{b8},{b9},{b10},{b11},{b12},{b13},{b14},{b15},{b16},{b17},{b18},{b19},{b20},{b21},{b22},{b23},{b24},{b25},{b26},{b27},{b28},{b29},{b30},{b31},{b32},{b33},{b34},{b35},{b36},{b37},{b38},{b39},{b40},{b41},{b42},{b43},{b44},{b45},{b46},{b47},{b48},{b49},{b50},{b51},{b52},{b53},{b54},{b55},{b56},{b57},{b58},{b59},{b60},{b61},{b62},{b63})
   @fn_room room∈Height×Unit→BOOL
-  @fn_succ succ∈Height×Unit→Height
+  @fn_stepUp stepUp∈Height×Unit→Height
   @g0 room(b0 ↦ u)=TRUE
   @g1 room(b1 ↦ u)=TRUE
   @g2 room(b2 ↦ u)=TRUE
@@ -157,70 +157,70 @@ axioms
   @g61 room(b61 ↦ u)=TRUE
   @g62 room(b62 ↦ u)=TRUE
   @g63 room(b63 ↦ u)=FALSE
-  @g64 succ(b0 ↦ u)=b1
-  @g65 succ(b1 ↦ u)=b2
-  @g66 succ(b2 ↦ u)=b3
-  @g67 succ(b3 ↦ u)=b4
-  @g68 succ(b4 ↦ u)=b5
-  @g69 succ(b5 ↦ u)=b6
-  @g70 succ(b6 ↦ u)=b7
-  @g71 succ(b7 ↦ u)=b8
-  @g72 succ(b8 ↦ u)=b9
-  @g73 succ(b9 ↦ u)=b10
-  @g74 succ(b10 ↦ u)=b11
-  @g75 succ(b11 ↦ u)=b12
-  @g76 succ(b12 ↦ u)=b13
-  @g77 succ(b13 ↦ u)=b14
-  @g78 succ(b14 ↦ u)=b15
-  @g79 succ(b15 ↦ u)=b16
-  @g80 succ(b16 ↦ u)=b17
-  @g81 succ(b17 ↦ u)=b18
-  @g82 succ(b18 ↦ u)=b19
-  @g83 succ(b19 ↦ u)=b20
-  @g84 succ(b20 ↦ u)=b21
-  @g85 succ(b21 ↦ u)=b22
-  @g86 succ(b22 ↦ u)=b23
-  @g87 succ(b23 ↦ u)=b24
-  @g88 succ(b24 ↦ u)=b25
-  @g89 succ(b25 ↦ u)=b26
-  @g90 succ(b26 ↦ u)=b27
-  @g91 succ(b27 ↦ u)=b28
-  @g92 succ(b28 ↦ u)=b29
-  @g93 succ(b29 ↦ u)=b30
-  @g94 succ(b30 ↦ u)=b31
-  @g95 succ(b31 ↦ u)=b32
-  @g96 succ(b32 ↦ u)=b33
-  @g97 succ(b33 ↦ u)=b34
-  @g98 succ(b34 ↦ u)=b35
-  @g99 succ(b35 ↦ u)=b36
-  @g100 succ(b36 ↦ u)=b37
-  @g101 succ(b37 ↦ u)=b38
-  @g102 succ(b38 ↦ u)=b39
-  @g103 succ(b39 ↦ u)=b40
-  @g104 succ(b40 ↦ u)=b41
-  @g105 succ(b41 ↦ u)=b42
-  @g106 succ(b42 ↦ u)=b43
-  @g107 succ(b43 ↦ u)=b44
-  @g108 succ(b44 ↦ u)=b45
-  @g109 succ(b45 ↦ u)=b46
-  @g110 succ(b46 ↦ u)=b47
-  @g111 succ(b47 ↦ u)=b48
-  @g112 succ(b48 ↦ u)=b49
-  @g113 succ(b49 ↦ u)=b50
-  @g114 succ(b50 ↦ u)=b51
-  @g115 succ(b51 ↦ u)=b52
-  @g116 succ(b52 ↦ u)=b53
-  @g117 succ(b53 ↦ u)=b54
-  @g118 succ(b54 ↦ u)=b55
-  @g119 succ(b55 ↦ u)=b56
-  @g120 succ(b56 ↦ u)=b57
-  @g121 succ(b57 ↦ u)=b58
-  @g122 succ(b58 ↦ u)=b59
-  @g123 succ(b59 ↦ u)=b60
-  @g124 succ(b60 ↦ u)=b61
-  @g125 succ(b61 ↦ u)=b62
-  @g126 succ(b62 ↦ u)=b63
-  @g127 succ(b63 ↦ u)=b63
+  @g64 stepUp(b0 ↦ u)=b1
+  @g65 stepUp(b1 ↦ u)=b2
+  @g66 stepUp(b2 ↦ u)=b3
+  @g67 stepUp(b3 ↦ u)=b4
+  @g68 stepUp(b4 ↦ u)=b5
+  @g69 stepUp(b5 ↦ u)=b6
+  @g70 stepUp(b6 ↦ u)=b7
+  @g71 stepUp(b7 ↦ u)=b8
+  @g72 stepUp(b8 ↦ u)=b9
+  @g73 stepUp(b9 ↦ u)=b10
+  @g74 stepUp(b10 ↦ u)=b11
+  @g75 stepUp(b11 ↦ u)=b12
+  @g76 stepUp(b12 ↦ u)=b13
+  @g77 stepUp(b13 ↦ u)=b14
+  @g78 stepUp(b14 ↦ u)=b15
+  @g79 stepUp(b15 ↦ u)=b16
+  @g80 stepUp(b16 ↦ u)=b17
+  @g81 stepUp(b17 ↦ u)=b18
+  @g82 stepUp(b18 ↦ u)=b19
+  @g83 stepUp(b19 ↦ u)=b20
+  @g84 stepUp(b20 ↦ u)=b21
+  @g85 stepUp(b21 ↦ u)=b22
+  @g86 stepUp(b22 ↦ u)=b23
+  @g87 stepUp(b23 ↦ u)=b24
+  @g88 stepUp(b24 ↦ u)=b25
+  @g89 stepUp(b25 ↦ u)=b26
+  @g90 stepUp(b26 ↦ u)=b27
+  @g91 stepUp(b27 ↦ u)=b28
+  @g92 stepUp(b28 ↦ u)=b29
+  @g93 stepUp(b29 ↦ u)=b30
+  @g94 stepUp(b30 ↦ u)=b31
+  @g95 stepUp(b31 ↦ u)=b32
+  @g96 stepUp(b32 ↦ u)=b33
+  @g97 stepUp(b33 ↦ u)=b34
+  @g98 stepUp(b34 ↦ u)=b35
+  @g99 stepUp(b35 ↦ u)=b36
+  @g100 stepUp(b36 ↦ u)=b37
+  @g101 stepUp(b37 ↦ u)=b38
+  @g102 stepUp(b38 ↦ u)=b39
+  @g103 stepUp(b39 ↦ u)=b40
+  @g104 stepUp(b40 ↦ u)=b41
+  @g105 stepUp(b41 ↦ u)=b42
+  @g106 stepUp(b42 ↦ u)=b43
+  @g107 stepUp(b43 ↦ u)=b44
+  @g108 stepUp(b44 ↦ u)=b45
+  @g109 stepUp(b45 ↦ u)=b46
+  @g110 stepUp(b46 ↦ u)=b47
+  @g111 stepUp(b47 ↦ u)=b48
+  @g112 stepUp(b48 ↦ u)=b49
+  @g113 stepUp(b49 ↦ u)=b50
+  @g114 stepUp(b50 ↦ u)=b51
+  @g115 stepUp(b51 ↦ u)=b52
+  @g116 stepUp(b52 ↦ u)=b53
+  @g117 stepUp(b53 ↦ u)=b54
+  @g118 stepUp(b54 ↦ u)=b55
+  @g119 stepUp(b55 ↦ u)=b56
+  @g120 stepUp(b56 ↦ u)=b57
+  @g121 stepUp(b57 ↦ u)=b58
+  @g122 stepUp(b58 ↦ u)=b59
+  @g123 stepUp(b59 ↦ u)=b60
+  @g124 stepUp(b60 ↦ u)=b61
+  @g125 stepUp(b61 ↦ u)=b62
+  @g126 stepUp(b62 ↦ u)=b63
+  @g127 stepUp(b63 ↦ u)=b63
   @mem_initialStack initialStack∈Stack
   @fn_bracketAt bracketAt∈CharacterSequence×Offset→Entry
   @fn_push push∈Stack×Entry→Stack

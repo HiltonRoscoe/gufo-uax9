@@ -40,7 +40,7 @@ events
   @grd3 mayPush(pushAllowed(level ↦ kind) ↦ bothZero(zeroOf(overflowIsolate ↦ u) ↦ zeroOf(overflowEmbedding ↦ u)))=FALSE
   then
   @act1 phase ≔ stepped
-  @act2 overflowIsolate ≔ succ(overflowIsolate ↦ u)
+  @act2 overflowIsolate ≔ stepUp(overflowIsolate ↦ u)
   @act_done done ≔ TRUE
   end
 

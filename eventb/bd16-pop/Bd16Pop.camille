@@ -38,7 +38,7 @@ events
   @grd5 phase=scanning
   then
   @act1 stack ≔ pop(stack ↦ u)
-  @act2 height ≔ pred(height ↦ u)
+  @act2 height ≔ stepDown(height ↦ u)
   @act3 pairs ≔ record(pairs ↦ offset)
   @act4 offset ≔ advance(sequence ↦ offset)
   @act5 phase ≔ popped

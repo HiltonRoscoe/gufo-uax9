@@ -77,7 +77,7 @@ constants
   b62
   b63
   empty
-  pred
+  stepDown
   initialStack
   topEntry
   bracketAt
@@ -97,7 +97,7 @@ axioms
   @cells_Unit partition(Unit,{u})
   @cells_Height partition(Height,{b0},{b1},{b2},{b3},{b4},{b5},{b6},{b7},{b8},{b9},{b10},{b11},{b12},{b13},{b14},{b15},{b16},{b17},{b18},{b19},{b20},{b21},{b22},{b23},{b24},{b25},{b26},{b27},{b28},{b29},{b30},{b31},{b32},{b33},{b34},{b35},{b36},{b37},{b38},{b39},{b40},{b41},{b42},{b43},{b44},{b45},{b46},{b47},{b48},{b49},{b50},{b51},{b52},{b53},{b54},{b55},{b56},{b57},{b58},{b59},{b60},{b61},{b62},{b63})
   @fn_empty empty∈Height×Unit→BOOL
-  @fn_pred pred∈Height×Unit→Height
+  @fn_stepDown stepDown∈Height×Unit→Height
   @g0 empty(b0 ↦ u)=TRUE
   @g1 empty(b1 ↦ u)=FALSE
   @g2 empty(b2 ↦ u)=FALSE
@@ -162,70 +162,70 @@ axioms
   @g61 empty(b61 ↦ u)=FALSE
   @g62 empty(b62 ↦ u)=FALSE
   @g63 empty(b63 ↦ u)=FALSE
-  @g64 pred(b0 ↦ u)=b0
-  @g65 pred(b1 ↦ u)=b0
-  @g66 pred(b2 ↦ u)=b1
-  @g67 pred(b3 ↦ u)=b2
-  @g68 pred(b4 ↦ u)=b3
-  @g69 pred(b5 ↦ u)=b4
-  @g70 pred(b6 ↦ u)=b5
-  @g71 pred(b7 ↦ u)=b6
-  @g72 pred(b8 ↦ u)=b7
-  @g73 pred(b9 ↦ u)=b8
-  @g74 pred(b10 ↦ u)=b9
-  @g75 pred(b11 ↦ u)=b10
-  @g76 pred(b12 ↦ u)=b11
-  @g77 pred(b13 ↦ u)=b12
-  @g78 pred(b14 ↦ u)=b13
-  @g79 pred(b15 ↦ u)=b14
-  @g80 pred(b16 ↦ u)=b15
-  @g81 pred(b17 ↦ u)=b16
-  @g82 pred(b18 ↦ u)=b17
-  @g83 pred(b19 ↦ u)=b18
-  @g84 pred(b20 ↦ u)=b19
-  @g85 pred(b21 ↦ u)=b20
-  @g86 pred(b22 ↦ u)=b21
-  @g87 pred(b23 ↦ u)=b22
-  @g88 pred(b24 ↦ u)=b23
-  @g89 pred(b25 ↦ u)=b24
-  @g90 pred(b26 ↦ u)=b25
-  @g91 pred(b27 ↦ u)=b26
-  @g92 pred(b28 ↦ u)=b27
-  @g93 pred(b29 ↦ u)=b28
-  @g94 pred(b30 ↦ u)=b29
-  @g95 pred(b31 ↦ u)=b30
-  @g96 pred(b32 ↦ u)=b31
-  @g97 pred(b33 ↦ u)=b32
-  @g98 pred(b34 ↦ u)=b33
-  @g99 pred(b35 ↦ u)=b34
-  @g100 pred(b36 ↦ u)=b35
-  @g101 pred(b37 ↦ u)=b36
-  @g102 pred(b38 ↦ u)=b37
-  @g103 pred(b39 ↦ u)=b38
-  @g104 pred(b40 ↦ u)=b39
-  @g105 pred(b41 ↦ u)=b40
-  @g106 pred(b42 ↦ u)=b41
-  @g107 pred(b43 ↦ u)=b42
-  @g108 pred(b44 ↦ u)=b43
-  @g109 pred(b45 ↦ u)=b44
-  @g110 pred(b46 ↦ u)=b45
-  @g111 pred(b47 ↦ u)=b46
-  @g112 pred(b48 ↦ u)=b47
-  @g113 pred(b49 ↦ u)=b48
-  @g114 pred(b50 ↦ u)=b49
-  @g115 pred(b51 ↦ u)=b50
-  @g116 pred(b52 ↦ u)=b51
-  @g117 pred(b53 ↦ u)=b52
-  @g118 pred(b54 ↦ u)=b53
-  @g119 pred(b55 ↦ u)=b54
-  @g120 pred(b56 ↦ u)=b55
-  @g121 pred(b57 ↦ u)=b56
-  @g122 pred(b58 ↦ u)=b57
-  @g123 pred(b59 ↦ u)=b58
-  @g124 pred(b60 ↦ u)=b59
-  @g125 pred(b61 ↦ u)=b60
-  @g126 pred(b62 ↦ u)=b61
-  @g127 pred(b63 ↦ u)=b62
+  @g64 stepDown(b0 ↦ u)=b0
+  @g65 stepDown(b1 ↦ u)=b0
+  @g66 stepDown(b2 ↦ u)=b1
+  @g67 stepDown(b3 ↦ u)=b2
+  @g68 stepDown(b4 ↦ u)=b3
+  @g69 stepDown(b5 ↦ u)=b4
+  @g70 stepDown(b6 ↦ u)=b5
+  @g71 stepDown(b7 ↦ u)=b6
+  @g72 stepDown(b8 ↦ u)=b7
+  @g73 stepDown(b9 ↦ u)=b8
+  @g74 stepDown(b10 ↦ u)=b9
+  @g75 stepDown(b11 ↦ u)=b10
+  @g76 stepDown(b12 ↦ u)=b11
+  @g77 stepDown(b13 ↦ u)=b12
+  @g78 stepDown(b14 ↦ u)=b13
+  @g79 stepDown(b15 ↦ u)=b14
+  @g80 stepDown(b16 ↦ u)=b15
+  @g81 stepDown(b17 ↦ u)=b16
+  @g82 stepDown(b18 ↦ u)=b17
+  @g83 stepDown(b19 ↦ u)=b18
+  @g84 stepDown(b20 ↦ u)=b19
+  @g85 stepDown(b21 ↦ u)=b20
+  @g86 stepDown(b22 ↦ u)=b21
+  @g87 stepDown(b23 ↦ u)=b22
+  @g88 stepDown(b24 ↦ u)=b23
+  @g89 stepDown(b25 ↦ u)=b24
+  @g90 stepDown(b26 ↦ u)=b25
+  @g91 stepDown(b27 ↦ u)=b26
+  @g92 stepDown(b28 ↦ u)=b27
+  @g93 stepDown(b29 ↦ u)=b28
+  @g94 stepDown(b30 ↦ u)=b29
+  @g95 stepDown(b31 ↦ u)=b30
+  @g96 stepDown(b32 ↦ u)=b31
+  @g97 stepDown(b33 ↦ u)=b32
+  @g98 stepDown(b34 ↦ u)=b33
+  @g99 stepDown(b35 ↦ u)=b34
+  @g100 stepDown(b36 ↦ u)=b35
+  @g101 stepDown(b37 ↦ u)=b36
+  @g102 stepDown(b38 ↦ u)=b37
+  @g103 stepDown(b39 ↦ u)=b38
+  @g104 stepDown(b40 ↦ u)=b39
+  @g105 stepDown(b41 ↦ u)=b40
+  @g106 stepDown(b42 ↦ u)=b41
+  @g107 stepDown(b43 ↦ u)=b42
+  @g108 stepDown(b44 ↦ u)=b43
+  @g109 stepDown(b45 ↦ u)=b44
+  @g110 stepDown(b46 ↦ u)=b45
+  @g111 stepDown(b47 ↦ u)=b46
+  @g112 stepDown(b48 ↦ u)=b47
+  @g113 stepDown(b49 ↦ u)=b48
+  @g114 stepDown(b50 ↦ u)=b49
+  @g115 stepDown(b51 ↦ u)=b50
+  @g116 stepDown(b52 ↦ u)=b51
+  @g117 stepDown(b53 ↦ u)=b52
+  @g118 stepDown(b54 ↦ u)=b53
+  @g119 stepDown(b55 ↦ u)=b54
+  @g120 stepDown(b56 ↦ u)=b55
+  @g121 stepDown(b57 ↦ u)=b56
+  @g122 stepDown(b58 ↦ u)=b57
+  @g123 stepDown(b59 ↦ u)=b58
+  @g124 stepDown(b60 ↦ u)=b59
+  @g125 stepDown(b61 ↦ u)=b60
+  @g126 stepDown(b62 ↦ u)=b61
+  @g127 stepDown(b63 ↦ u)=b62
   @mem_initialStack initialStack∈Stack
   @fn_topEntry topEntry∈Stack×Unit→Entry
   @fn_bracketAt bracketAt∈CharacterSequence×Offset→Entry

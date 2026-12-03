@@ -67,7 +67,7 @@ events
   @act6 charType ≔ resolved(overrideOf(topEntry(stack ↦ u) ↦ u) ↦ u)
   @act7 stack ≔ push(stack ↦ pushedEntry(level ↦ u))
   @act8 height ≔ next(height ↦ u)
-  @act9 validIsolate ≔ succ(validIsolate ↦ u)
+  @act9 validIsolate ≔ stepUp(validIsolate ↦ u)
   @act_done done ≔ TRUE
   end
 

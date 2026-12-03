@@ -37,7 +37,7 @@ events
   where
   @grd1 covers(sequence ↦ offset)=TRUE
   @grd2 kind∈{pdi,pdf}
-  @grd3 pred(counter ↦ u)=c0
+  @grd3 stepDown(counter ↦ u)=c0
   @grd4 phase=pending
   then
   @act1 counter ≔ c0

@@ -34,7 +34,7 @@ events
   @grd4 held(pushAllowed(level ↦ kind) ↦ zeroOf(overflowEmbedding ↦ u))=FALSE
   then
   @act1 phase ≔ stepped
-  @act2 overflowEmbedding ≔ succ(overflowEmbedding ↦ u)
+  @act2 overflowEmbedding ≔ stepUp(overflowEmbedding ↦ u)
   end
 
 end

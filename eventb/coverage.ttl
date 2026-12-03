@@ -4463,13 +4463,13 @@ uax9:eb_x_odd_isolate_fn_resolved a ebcov:EventBCoverage ;
     ebcov:rationale "event: none; carrier: none; class: Transition; claim: function resolved. Ground axioms state the values the step uses. X5a stores the current stack-top level on the RLI, resolves the RLI's type from the current override, then pushes the least odd level above that top with a neutral override and a true isolate status, and increments the valid isolate count. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
     rdfs:label "eb_x_odd_isolate_fn_resolved"@en .
 
-uax9:eb_x_odd_isolate_fn_succ a ebcov:EventBCoverage ;
+uax9:eb_x_odd_isolate_fn_stepUp a ebcov:EventBCoverage ;
     ebcov:clauseNumber "3.3.2" ;
     ebcov:status "context" ;
     ebcov:rodinComponent "XOddIsolateCtx.buc" ;
-    ebcov:rodinElement "fn_succ" ;
-    ebcov:rationale "event: none; carrier: none; class: Transition; claim: function succ. A ground axiom at each element states the value. X5a stores the current stack-top level on the RLI, resolves the RLI's type from the current override, then pushes the least odd level above that top with a neutral override and a true isolate status, and increments the valid isolate count. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
-    rdfs:label "eb_x_odd_isolate_fn_succ"@en .
+    ebcov:rodinElement "fn_stepUp" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: function stepUp. A ground axiom at each element states the value. X5a stores the current stack-top level on the RLI, resolves the RLI's type from the current override, then pushes the least odd level above that top with a neutral override and a true isolate status, and increments the valid isolate count. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
+    rdfs:label "eb_x_odd_isolate_fn_stepUp"@en .
 
 uax9:eb_x_odd_isolate_occur a ebcov:EventBCoverage ;
     ebcov:clauseNumber "3.3.2" ;
@@ -4489,8 +4489,8 @@ uax9:eb_x_odd_isolate_occur a ebcov:EventBCoverage ;
     ebcov:action "charType ≔ resolved(overrideOf(topEntry(stack ↦ u) ↦ u) ↦ u)" ;
     ebcov:action "stack ≔ push(stack ↦ pushedEntry(level ↦ u))" ;
     ebcov:action "height ≔ next(height ↦ u)" ;
-    ebcov:action "validIsolate ≔ succ(validIsolate ↦ u)" ;
-    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=ready, oddValid(level ↦ u)=TRUE, overflowIsolate=c0, overflowEmbedding=c0, belowFull(height ↦ u)=TRUE, phase ≔ pushed, level ≔ leastOdd(level ↦ u), override ≔ neutral, isolate ≔ TRUE, initiatorLevel ≔ levelOf(topEntry(stack ↦ u) ↦ u), charType ≔ resolved(overrideOf(topEntry(stack ↦ u) ↦ u) ↦ u), stack ≔ push(stack ↦ pushedEntry(level ↦ u)), height ≔ next(height ↦ u), validIsolate ≔ succ(validIsolate ↦ u). X5a stores the current stack-top level on the RLI, resolves the RLI's type from the current override, then pushes the least odd level above that top with a neutral override and a true isolate status, and increments the valid isolate count. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
+    ebcov:action "validIsolate ≔ stepUp(validIsolate ↦ u)" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=ready, oddValid(level ↦ u)=TRUE, overflowIsolate=c0, overflowEmbedding=c0, belowFull(height ↦ u)=TRUE, phase ≔ pushed, level ≔ leastOdd(level ↦ u), override ≔ neutral, isolate ≔ TRUE, initiatorLevel ≔ levelOf(topEntry(stack ↦ u) ↦ u), charType ≔ resolved(overrideOf(topEntry(stack ↦ u) ↦ u) ↦ u), stack ≔ push(stack ↦ pushedEntry(level ↦ u)), height ≔ next(height ↦ u), validIsolate ≔ stepUp(validIsolate ↦ u). X5a stores the current stack-top level on the RLI, resolves the RLI's type from the current override, then pushes the least odd level above that top with a neutral override and a true isolate status, and increments the valid isolate count. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
     rdfs:label "eb_x_odd_isolate_occur"@en .
 
 uax9:eb_x_odd_isolate_occur_flag a ebcov:EventBCoverage ;
@@ -4512,9 +4512,9 @@ uax9:eb_x_odd_isolate_occur_flag a ebcov:EventBCoverage ;
     ebcov:action "charType ≔ resolved(overrideOf(topEntry(stack ↦ u) ↦ u) ↦ u)" ;
     ebcov:action "stack ≔ push(stack ↦ pushedEntry(level ↦ u))" ;
     ebcov:action "height ≔ next(height ↦ u)" ;
-    ebcov:action "validIsolate ≔ succ(validIsolate ↦ u)" ;
+    ebcov:action "validIsolate ≔ stepUp(validIsolate ↦ u)" ;
     ebcov:action "done ≔ TRUE" ;
-    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=ready, oddValid(level ↦ u)=TRUE, overflowIsolate=c0, overflowEmbedding=c0, belowFull(height ↦ u)=TRUE, phase ≔ pushed, level ≔ leastOdd(level ↦ u), override ≔ neutral, isolate ≔ TRUE, initiatorLevel ≔ levelOf(topEntry(stack ↦ u) ↦ u), charType ≔ resolved(overrideOf(topEntry(stack ↦ u) ↦ u) ↦ u), stack ≔ push(stack ↦ pushedEntry(level ↦ u)), height ≔ next(height ↦ u), validIsolate ≔ succ(validIsolate ↦ u), done ≔ TRUE. X5a stores the current stack-top level on the RLI, resolves the RLI's type from the current override, then pushes the least odd level above that top with a neutral override and a true isolate status, and increments the valid isolate count. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=ready, oddValid(level ↦ u)=TRUE, overflowIsolate=c0, overflowEmbedding=c0, belowFull(height ↦ u)=TRUE, phase ≔ pushed, level ≔ leastOdd(level ↦ u), override ≔ neutral, isolate ≔ TRUE, initiatorLevel ≔ levelOf(topEntry(stack ↦ u) ↦ u), charType ≔ resolved(overrideOf(topEntry(stack ↦ u) ↦ u) ↦ u), stack ≔ push(stack ↦ pushedEntry(level ↦ u)), height ≔ next(height ↦ u), validIsolate ≔ stepUp(validIsolate ↦ u), done ≔ TRUE. X5a stores the current stack-top level on the RLI, resolves the RLI's type from the current override, then pushes the least odd level above that top with a neutral override and a true isolate status, and increments the valid isolate count. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
     rdfs:label "eb_x_odd_isolate_occur_flag"@en .
 
 uax9:eb_x_odd_isolate_glue a ebcov:EventBCoverage ;
@@ -4749,13 +4749,13 @@ uax9:eb_x_even_isolate_fn_resolved a ebcov:EventBCoverage ;
     ebcov:rationale "event: none; carrier: none; class: Transition; claim: function resolved. Ground axioms state the values the step uses. X5b stores the current stack-top level on the LRI, resolves the LRI's type from the current override, then pushes the least even level above that top with a neutral override and a true isolate status, and increments the valid isolate count. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
     rdfs:label "eb_x_even_isolate_fn_resolved"@en .
 
-uax9:eb_x_even_isolate_fn_succ a ebcov:EventBCoverage ;
+uax9:eb_x_even_isolate_fn_stepUp a ebcov:EventBCoverage ;
     ebcov:clauseNumber "3.3.2" ;
     ebcov:status "context" ;
     ebcov:rodinComponent "XEvenIsolateCtx.buc" ;
-    ebcov:rodinElement "fn_succ" ;
-    ebcov:rationale "event: none; carrier: none; class: Transition; claim: function succ. A ground axiom at each element states the value. X5b stores the current stack-top level on the LRI, resolves the LRI's type from the current override, then pushes the least even level above that top with a neutral override and a true isolate status, and increments the valid isolate count. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
-    rdfs:label "eb_x_even_isolate_fn_succ"@en .
+    ebcov:rodinElement "fn_stepUp" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: function stepUp. A ground axiom at each element states the value. X5b stores the current stack-top level on the LRI, resolves the LRI's type from the current override, then pushes the least even level above that top with a neutral override and a true isolate status, and increments the valid isolate count. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
+    rdfs:label "eb_x_even_isolate_fn_stepUp"@en .
 
 uax9:eb_x_even_isolate_occur a ebcov:EventBCoverage ;
     ebcov:clauseNumber "3.3.2" ;
@@ -4775,8 +4775,8 @@ uax9:eb_x_even_isolate_occur a ebcov:EventBCoverage ;
     ebcov:action "charType ≔ resolved(overrideOf(topEntry(stack ↦ u) ↦ u) ↦ u)" ;
     ebcov:action "stack ≔ push(stack ↦ pushedEntry(level ↦ u))" ;
     ebcov:action "height ≔ next(height ↦ u)" ;
-    ebcov:action "validIsolate ≔ succ(validIsolate ↦ u)" ;
-    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=ready, evenValid(level ↦ u)=TRUE, overflowIsolate=c0, overflowEmbedding=c0, belowFull(height ↦ u)=TRUE, phase ≔ pushed, level ≔ leastEven(level ↦ u), override ≔ neutral, isolate ≔ TRUE, initiatorLevel ≔ levelOf(topEntry(stack ↦ u) ↦ u), charType ≔ resolved(overrideOf(topEntry(stack ↦ u) ↦ u) ↦ u), stack ≔ push(stack ↦ pushedEntry(level ↦ u)), height ≔ next(height ↦ u), validIsolate ≔ succ(validIsolate ↦ u). X5b stores the current stack-top level on the LRI, resolves the LRI's type from the current override, then pushes the least even level above that top with a neutral override and a true isolate status, and increments the valid isolate count. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
+    ebcov:action "validIsolate ≔ stepUp(validIsolate ↦ u)" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=ready, evenValid(level ↦ u)=TRUE, overflowIsolate=c0, overflowEmbedding=c0, belowFull(height ↦ u)=TRUE, phase ≔ pushed, level ≔ leastEven(level ↦ u), override ≔ neutral, isolate ≔ TRUE, initiatorLevel ≔ levelOf(topEntry(stack ↦ u) ↦ u), charType ≔ resolved(overrideOf(topEntry(stack ↦ u) ↦ u) ↦ u), stack ≔ push(stack ↦ pushedEntry(level ↦ u)), height ≔ next(height ↦ u), validIsolate ≔ stepUp(validIsolate ↦ u). X5b stores the current stack-top level on the LRI, resolves the LRI's type from the current override, then pushes the least even level above that top with a neutral override and a true isolate status, and increments the valid isolate count. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
     rdfs:label "eb_x_even_isolate_occur"@en .
 
 uax9:eb_x_even_isolate_occur_flag a ebcov:EventBCoverage ;
@@ -4798,9 +4798,9 @@ uax9:eb_x_even_isolate_occur_flag a ebcov:EventBCoverage ;
     ebcov:action "charType ≔ resolved(overrideOf(topEntry(stack ↦ u) ↦ u) ↦ u)" ;
     ebcov:action "stack ≔ push(stack ↦ pushedEntry(level ↦ u))" ;
     ebcov:action "height ≔ next(height ↦ u)" ;
-    ebcov:action "validIsolate ≔ succ(validIsolate ↦ u)" ;
+    ebcov:action "validIsolate ≔ stepUp(validIsolate ↦ u)" ;
     ebcov:action "done ≔ TRUE" ;
-    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=ready, evenValid(level ↦ u)=TRUE, overflowIsolate=c0, overflowEmbedding=c0, belowFull(height ↦ u)=TRUE, phase ≔ pushed, level ≔ leastEven(level ↦ u), override ≔ neutral, isolate ≔ TRUE, initiatorLevel ≔ levelOf(topEntry(stack ↦ u) ↦ u), charType ≔ resolved(overrideOf(topEntry(stack ↦ u) ↦ u) ↦ u), stack ≔ push(stack ↦ pushedEntry(level ↦ u)), height ≔ next(height ↦ u), validIsolate ≔ succ(validIsolate ↦ u), done ≔ TRUE. X5b stores the current stack-top level on the LRI, resolves the LRI's type from the current override, then pushes the least even level above that top with a neutral override and a true isolate status, and increments the valid isolate count. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=ready, evenValid(level ↦ u)=TRUE, overflowIsolate=c0, overflowEmbedding=c0, belowFull(height ↦ u)=TRUE, phase ≔ pushed, level ≔ leastEven(level ↦ u), override ≔ neutral, isolate ≔ TRUE, initiatorLevel ≔ levelOf(topEntry(stack ↦ u) ↦ u), charType ≔ resolved(overrideOf(topEntry(stack ↦ u) ↦ u) ↦ u), stack ≔ push(stack ↦ pushedEntry(level ↦ u)), height ≔ next(height ↦ u), validIsolate ≔ stepUp(validIsolate ↦ u), done ≔ TRUE. X5b stores the current stack-top level on the LRI, resolves the LRI's type from the current override, then pushes the least even level above that top with a neutral override and a true isolate status, and increments the valid isolate count. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
     rdfs:label "eb_x_even_isolate_occur_flag"@en .
 
 uax9:eb_x_even_isolate_glue a ebcov:EventBCoverage ;
@@ -4931,13 +4931,13 @@ uax9:eb_embed_count_up_fn_held a ebcov:EventBCoverage ;
     ebcov:rationale "event: none; carrier: none; class: Transition; claim: function held. Ground axioms state the values the step uses. X2, X3, X4, and X5 increment the overflow embedding count by one when the overflow isolate count is zero and the new level is not a valid push. The successor is exact from 0 through 125. A count above 125 is the single top element cAbove, and the successor stays there. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
     rdfs:label "eb_embed_count_up_fn_held"@en .
 
-uax9:eb_embed_count_up_fn_succ a ebcov:EventBCoverage ;
+uax9:eb_embed_count_up_fn_stepUp a ebcov:EventBCoverage ;
     ebcov:clauseNumber "3.3.2" ;
     ebcov:status "context" ;
     ebcov:rodinComponent "EmbedCountUpCtx.buc" ;
-    ebcov:rodinElement "fn_succ" ;
-    ebcov:rationale "event: none; carrier: none; class: Transition; claim: function succ. A ground axiom at each element states the value. X2, X3, X4, and X5 increment the overflow embedding count by one when the overflow isolate count is zero and the new level is not a valid push. The successor is exact from 0 through 125. A count above 125 is the single top element cAbove, and the successor stays there. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
-    rdfs:label "eb_embed_count_up_fn_succ"@en .
+    ebcov:rodinElement "fn_stepUp" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: function stepUp. A ground axiom at each element states the value. X2, X3, X4, and X5 increment the overflow embedding count by one when the overflow isolate count is zero and the new level is not a valid push. The successor is exact from 0 through 125. A count above 125 is the single top element cAbove, and the successor stays there. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
+    rdfs:label "eb_embed_count_up_fn_stepUp"@en .
 
 uax9:eb_embed_count_up_cells_Phase a ebcov:EventBCoverage ;
     ebcov:clauseNumber "3.3.2" ;
@@ -4957,8 +4957,8 @@ uax9:eb_embed_count_up_occur a ebcov:EventBCoverage ;
     ebcov:guard "overflowIsolate=c0" ;
     ebcov:guard "held(pushAllowed(level ↦ kind) ↦ zeroOf(overflowEmbedding ↦ u))=FALSE" ;
     ebcov:action "phase ≔ stepped" ;
-    ebcov:action "overflowEmbedding ≔ succ(overflowEmbedding ↦ u)" ;
-    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=pending, kind∈{oddStep,evenStep}, overflowIsolate=c0, held(pushAllowed(level ↦ kind) ↦ zeroOf(overflowEmbedding ↦ u))=FALSE, phase ≔ stepped, overflowEmbedding ≔ succ(overflowEmbedding ↦ u). X2, X3, X4, and X5 increment the overflow embedding count by one when the overflow isolate count is zero and the new level is not a valid push. The successor is exact from 0 through 125. A count above 125 is the single top element cAbove, and the successor stays there. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
+    ebcov:action "overflowEmbedding ≔ stepUp(overflowEmbedding ↦ u)" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=pending, kind∈{oddStep,evenStep}, overflowIsolate=c0, held(pushAllowed(level ↦ kind) ↦ zeroOf(overflowEmbedding ↦ u))=FALSE, phase ≔ stepped, overflowEmbedding ≔ stepUp(overflowEmbedding ↦ u). X2, X3, X4, and X5 increment the overflow embedding count by one when the overflow isolate count is zero and the new level is not a valid push. The successor is exact from 0 through 125. A count above 125 is the single top element cAbove, and the successor stays there. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
     rdfs:label "eb_embed_count_up_occur"@en .
 
 uax9:eb_embed_count_up_occur_flag a ebcov:EventBCoverage ;
@@ -4972,9 +4972,9 @@ uax9:eb_embed_count_up_occur_flag a ebcov:EventBCoverage ;
     ebcov:guard "overflowIsolate=c0" ;
     ebcov:guard "held(pushAllowed(level ↦ kind) ↦ zeroOf(overflowEmbedding ↦ u))=FALSE" ;
     ebcov:action "phase ≔ stepped" ;
-    ebcov:action "overflowEmbedding ≔ succ(overflowEmbedding ↦ u)" ;
+    ebcov:action "overflowEmbedding ≔ stepUp(overflowEmbedding ↦ u)" ;
     ebcov:action "done ≔ TRUE" ;
-    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=pending, kind∈{oddStep,evenStep}, overflowIsolate=c0, held(pushAllowed(level ↦ kind) ↦ zeroOf(overflowEmbedding ↦ u))=FALSE, phase ≔ stepped, overflowEmbedding ≔ succ(overflowEmbedding ↦ u), done ≔ TRUE. X2, X3, X4, and X5 increment the overflow embedding count by one when the overflow isolate count is zero and the new level is not a valid push. The successor is exact from 0 through 125. A count above 125 is the single top element cAbove, and the successor stays there. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=pending, kind∈{oddStep,evenStep}, overflowIsolate=c0, held(pushAllowed(level ↦ kind) ↦ zeroOf(overflowEmbedding ↦ u))=FALSE, phase ≔ stepped, overflowEmbedding ≔ stepUp(overflowEmbedding ↦ u), done ≔ TRUE. X2, X3, X4, and X5 increment the overflow embedding count by one when the overflow isolate count is zero and the new level is not a valid push. The successor is exact from 0 through 125. A count above 125 is the single top element cAbove, and the successor stays there. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
     rdfs:label "eb_embed_count_up_occur_flag"@en .
 
 uax9:eb_embed_count_up_glue a ebcov:EventBCoverage ;
@@ -5113,13 +5113,13 @@ uax9:eb_isolate_count_up_fn_mayPush a ebcov:EventBCoverage ;
     ebcov:rationale "event: none; carrier: none; class: Transition; claim: function mayPush. Ground axioms state the values the step uses. X5a and X5b increment the overflow isolate count by one when the new level is not valid or either overflow count is already nonzero. The successor is exact from 0 through 125, and a count above 125 stays at cAbove. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
     rdfs:label "eb_isolate_count_up_fn_mayPush"@en .
 
-uax9:eb_isolate_count_up_fn_succ a ebcov:EventBCoverage ;
+uax9:eb_isolate_count_up_fn_stepUp a ebcov:EventBCoverage ;
     ebcov:clauseNumber "3.3.2" ;
     ebcov:status "context" ;
     ebcov:rodinComponent "IsolateCountUpCtx.buc" ;
-    ebcov:rodinElement "fn_succ" ;
-    ebcov:rationale "event: none; carrier: none; class: Transition; claim: function succ. A ground axiom at each element states the value. X5a and X5b increment the overflow isolate count by one when the new level is not valid or either overflow count is already nonzero. The successor is exact from 0 through 125, and a count above 125 stays at cAbove. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
-    rdfs:label "eb_isolate_count_up_fn_succ"@en .
+    ebcov:rodinElement "fn_stepUp" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: function stepUp. A ground axiom at each element states the value. X5a and X5b increment the overflow isolate count by one when the new level is not valid or either overflow count is already nonzero. The successor is exact from 0 through 125, and a count above 125 stays at cAbove. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
+    rdfs:label "eb_isolate_count_up_fn_stepUp"@en .
 
 uax9:eb_isolate_count_up_cells_Phase a ebcov:EventBCoverage ;
     ebcov:clauseNumber "3.3.2" ;
@@ -5138,8 +5138,8 @@ uax9:eb_isolate_count_up_occur a ebcov:EventBCoverage ;
     ebcov:guard "kind∈{oddStep,evenStep}" ;
     ebcov:guard "mayPush(pushAllowed(level ↦ kind) ↦ bothZero(zeroOf(overflowIsolate ↦ u) ↦ zeroOf(overflowEmbedding ↦ u)))=FALSE" ;
     ebcov:action "phase ≔ stepped" ;
-    ebcov:action "overflowIsolate ≔ succ(overflowIsolate ↦ u)" ;
-    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=pending, kind∈{oddStep,evenStep}, mayPush(pushAllowed(level ↦ kind) ↦ bothZero(zeroOf(overflowIsolate ↦ u) ↦ zeroOf(overflowEmbedding ↦ u)))=FALSE, phase ≔ stepped, overflowIsolate ≔ succ(overflowIsolate ↦ u). X5a and X5b increment the overflow isolate count by one when the new level is not valid or either overflow count is already nonzero. The successor is exact from 0 through 125, and a count above 125 stays at cAbove. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
+    ebcov:action "overflowIsolate ≔ stepUp(overflowIsolate ↦ u)" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=pending, kind∈{oddStep,evenStep}, mayPush(pushAllowed(level ↦ kind) ↦ bothZero(zeroOf(overflowIsolate ↦ u) ↦ zeroOf(overflowEmbedding ↦ u)))=FALSE, phase ≔ stepped, overflowIsolate ≔ stepUp(overflowIsolate ↦ u). X5a and X5b increment the overflow isolate count by one when the new level is not valid or either overflow count is already nonzero. The successor is exact from 0 through 125, and a count above 125 stays at cAbove. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
     rdfs:label "eb_isolate_count_up_occur"@en .
 
 uax9:eb_isolate_count_up_occur_flag a ebcov:EventBCoverage ;
@@ -5152,9 +5152,9 @@ uax9:eb_isolate_count_up_occur_flag a ebcov:EventBCoverage ;
     ebcov:guard "kind∈{oddStep,evenStep}" ;
     ebcov:guard "mayPush(pushAllowed(level ↦ kind) ↦ bothZero(zeroOf(overflowIsolate ↦ u) ↦ zeroOf(overflowEmbedding ↦ u)))=FALSE" ;
     ebcov:action "phase ≔ stepped" ;
-    ebcov:action "overflowIsolate ≔ succ(overflowIsolate ↦ u)" ;
+    ebcov:action "overflowIsolate ≔ stepUp(overflowIsolate ↦ u)" ;
     ebcov:action "done ≔ TRUE" ;
-    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=pending, kind∈{oddStep,evenStep}, mayPush(pushAllowed(level ↦ kind) ↦ bothZero(zeroOf(overflowIsolate ↦ u) ↦ zeroOf(overflowEmbedding ↦ u)))=FALSE, phase ≔ stepped, overflowIsolate ≔ succ(overflowIsolate ↦ u), done ≔ TRUE. X5a and X5b increment the overflow isolate count by one when the new level is not valid or either overflow count is already nonzero. The successor is exact from 0 through 125, and a count above 125 stays at cAbove. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=pending, kind∈{oddStep,evenStep}, mayPush(pushAllowed(level ↦ kind) ↦ bothZero(zeroOf(overflowIsolate ↦ u) ↦ zeroOf(overflowEmbedding ↦ u)))=FALSE, phase ≔ stepped, overflowIsolate ≔ stepUp(overflowIsolate ↦ u), done ≔ TRUE. X5a and X5b increment the overflow isolate count by one when the new level is not valid or either overflow count is already nonzero. The successor is exact from 0 through 125, and a count above 125 stays at cAbove. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
     rdfs:label "eb_isolate_count_up_occur_flag"@en .
 
 uax9:eb_isolate_count_up_glue a ebcov:EventBCoverage ;
@@ -5237,13 +5237,13 @@ uax9:eb_embed_count_down_fn_zeroOf a ebcov:EventBCoverage ;
     ebcov:rationale "event: none; carrier: none; class: Transition; claim: function zeroOf. A ground axiom at each element states the value. X7 decrements the overflow embedding count by one when the overflow isolate count is zero and the overflow embedding count is not. The predecessor is exact from 1 through 125. The top element above 125 stays at that element. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
     rdfs:label "eb_embed_count_down_fn_zeroOf"@en .
 
-uax9:eb_embed_count_down_fn_pred a ebcov:EventBCoverage ;
+uax9:eb_embed_count_down_fn_stepDown a ebcov:EventBCoverage ;
     ebcov:clauseNumber "3.3.2" ;
     ebcov:status "context" ;
     ebcov:rodinComponent "EmbedCountDownCtx.buc" ;
-    ebcov:rodinElement "fn_pred" ;
-    ebcov:rationale "event: none; carrier: none; class: Transition; claim: function pred. A ground axiom at each element states the value. X7 decrements the overflow embedding count by one when the overflow isolate count is zero and the overflow embedding count is not. The predecessor is exact from 1 through 125. The top element above 125 stays at that element. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
-    rdfs:label "eb_embed_count_down_fn_pred"@en .
+    ebcov:rodinElement "fn_stepDown" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: function stepDown. A ground axiom at each element states the value. X7 decrements the overflow embedding count by one when the overflow isolate count is zero and the overflow embedding count is not. The predecessor is exact from 1 through 125. The top element above 125 stays at that element. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
+    rdfs:label "eb_embed_count_down_fn_stepDown"@en .
 
 uax9:eb_embed_count_down_cells_Phase a ebcov:EventBCoverage ;
     ebcov:clauseNumber "3.3.2" ;
@@ -5262,8 +5262,8 @@ uax9:eb_embed_count_down_occur a ebcov:EventBCoverage ;
     ebcov:guard "overflowIsolate=c0" ;
     ebcov:guard "zeroOf(overflowEmbedding ↦ u)=nonzero" ;
     ebcov:action "phase ≔ stepped" ;
-    ebcov:action "overflowEmbedding ≔ pred(overflowEmbedding ↦ u)" ;
-    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=pending, overflowIsolate=c0, zeroOf(overflowEmbedding ↦ u)=nonzero, phase ≔ stepped, overflowEmbedding ≔ pred(overflowEmbedding ↦ u). X7 decrements the overflow embedding count by one when the overflow isolate count is zero and the overflow embedding count is not. The predecessor is exact from 1 through 125. The top element above 125 stays at that element. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
+    ebcov:action "overflowEmbedding ≔ stepDown(overflowEmbedding ↦ u)" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=pending, overflowIsolate=c0, zeroOf(overflowEmbedding ↦ u)=nonzero, phase ≔ stepped, overflowEmbedding ≔ stepDown(overflowEmbedding ↦ u). X7 decrements the overflow embedding count by one when the overflow isolate count is zero and the overflow embedding count is not. The predecessor is exact from 1 through 125. The top element above 125 stays at that element. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
     rdfs:label "eb_embed_count_down_occur"@en .
 
 uax9:eb_embed_count_down_occur_flag a ebcov:EventBCoverage ;
@@ -5276,9 +5276,9 @@ uax9:eb_embed_count_down_occur_flag a ebcov:EventBCoverage ;
     ebcov:guard "overflowIsolate=c0" ;
     ebcov:guard "zeroOf(overflowEmbedding ↦ u)=nonzero" ;
     ebcov:action "phase ≔ stepped" ;
-    ebcov:action "overflowEmbedding ≔ pred(overflowEmbedding ↦ u)" ;
+    ebcov:action "overflowEmbedding ≔ stepDown(overflowEmbedding ↦ u)" ;
     ebcov:action "done ≔ TRUE" ;
-    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=pending, overflowIsolate=c0, zeroOf(overflowEmbedding ↦ u)=nonzero, phase ≔ stepped, overflowEmbedding ≔ pred(overflowEmbedding ↦ u), done ≔ TRUE. X7 decrements the overflow embedding count by one when the overflow isolate count is zero and the overflow embedding count is not. The predecessor is exact from 1 through 125. The top element above 125 stays at that element. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=pending, overflowIsolate=c0, zeroOf(overflowEmbedding ↦ u)=nonzero, phase ≔ stepped, overflowEmbedding ≔ stepDown(overflowEmbedding ↦ u), done ≔ TRUE. X7 decrements the overflow embedding count by one when the overflow isolate count is zero and the overflow embedding count is not. The predecessor is exact from 1 through 125. The top element above 125 stays at that element. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
     rdfs:label "eb_embed_count_down_occur_flag"@en .
 
 uax9:eb_embed_count_down_glue a ebcov:EventBCoverage ;
@@ -5361,13 +5361,13 @@ uax9:eb_isolate_count_down_fn_zeroOf a ebcov:EventBCoverage ;
     ebcov:rationale "event: none; carrier: none; class: Transition; claim: function zeroOf. A ground axiom at each element states the value. X6a decrements the overflow isolate count by one when that count is not zero. The predecessor is exact from 1 through 125. The top element above 125 stays there. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
     rdfs:label "eb_isolate_count_down_fn_zeroOf"@en .
 
-uax9:eb_isolate_count_down_fn_pred a ebcov:EventBCoverage ;
+uax9:eb_isolate_count_down_fn_stepDown a ebcov:EventBCoverage ;
     ebcov:clauseNumber "3.3.2" ;
     ebcov:status "context" ;
     ebcov:rodinComponent "IsolateCountDownCtx.buc" ;
-    ebcov:rodinElement "fn_pred" ;
-    ebcov:rationale "event: none; carrier: none; class: Transition; claim: function pred. A ground axiom at each element states the value. X6a decrements the overflow isolate count by one when that count is not zero. The predecessor is exact from 1 through 125. The top element above 125 stays there. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
-    rdfs:label "eb_isolate_count_down_fn_pred"@en .
+    ebcov:rodinElement "fn_stepDown" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: function stepDown. A ground axiom at each element states the value. X6a decrements the overflow isolate count by one when that count is not zero. The predecessor is exact from 1 through 125. The top element above 125 stays there. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
+    rdfs:label "eb_isolate_count_down_fn_stepDown"@en .
 
 uax9:eb_isolate_count_down_cells_Phase a ebcov:EventBCoverage ;
     ebcov:clauseNumber "3.3.2" ;
@@ -5385,8 +5385,8 @@ uax9:eb_isolate_count_down_occur a ebcov:EventBCoverage ;
     ebcov:guard "phase=pending" ;
     ebcov:guard "zeroOf(overflowIsolate ↦ u)=nonzero" ;
     ebcov:action "phase ≔ stepped" ;
-    ebcov:action "overflowIsolate ≔ pred(overflowIsolate ↦ u)" ;
-    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=pending, zeroOf(overflowIsolate ↦ u)=nonzero, phase ≔ stepped, overflowIsolate ≔ pred(overflowIsolate ↦ u). X6a decrements the overflow isolate count by one when that count is not zero. The predecessor is exact from 1 through 125. The top element above 125 stays there. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
+    ebcov:action "overflowIsolate ≔ stepDown(overflowIsolate ↦ u)" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=pending, zeroOf(overflowIsolate ↦ u)=nonzero, phase ≔ stepped, overflowIsolate ≔ stepDown(overflowIsolate ↦ u). X6a decrements the overflow isolate count by one when that count is not zero. The predecessor is exact from 1 through 125. The top element above 125 stays there. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
     rdfs:label "eb_isolate_count_down_occur"@en .
 
 uax9:eb_isolate_count_down_occur_flag a ebcov:EventBCoverage ;
@@ -5398,9 +5398,9 @@ uax9:eb_isolate_count_down_occur_flag a ebcov:EventBCoverage ;
     ebcov:guard "phase=pending" ;
     ebcov:guard "zeroOf(overflowIsolate ↦ u)=nonzero" ;
     ebcov:action "phase ≔ stepped" ;
-    ebcov:action "overflowIsolate ≔ pred(overflowIsolate ↦ u)" ;
+    ebcov:action "overflowIsolate ≔ stepDown(overflowIsolate ↦ u)" ;
     ebcov:action "done ≔ TRUE" ;
-    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=pending, zeroOf(overflowIsolate ↦ u)=nonzero, phase ≔ stepped, overflowIsolate ≔ pred(overflowIsolate ↦ u), done ≔ TRUE. X6a decrements the overflow isolate count by one when that count is not zero. The predecessor is exact from 1 through 125. The top element above 125 stays there. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=pending, zeroOf(overflowIsolate ↦ u)=nonzero, phase ≔ stepped, overflowIsolate ≔ stepDown(overflowIsolate ↦ u), done ≔ TRUE. X6a decrements the overflow isolate count by one when that count is not zero. The predecessor is exact from 1 through 125. The top element above 125 stays there. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
     rdfs:label "eb_isolate_count_down_occur_flag"@en .
 
 uax9:eb_isolate_count_down_glue a ebcov:EventBCoverage ;
@@ -5995,13 +5995,13 @@ uax9:eb_stack_pop_isolate_fn_zeroOf a ebcov:EventBCoverage ;
     ebcov:rationale "event: none; carrier: none; class: Transition; claim: function zeroOf. A ground axiom at each element states the value. X6a pops the matching isolate entry, decrements the valid isolate count, and clears the overflow embedding count. The pop leaves the paragraph entry in place. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
     rdfs:label "eb_stack_pop_isolate_fn_zeroOf"@en .
 
-uax9:eb_stack_pop_isolate_fn_pred a ebcov:EventBCoverage ;
+uax9:eb_stack_pop_isolate_fn_stepDown a ebcov:EventBCoverage ;
     ebcov:clauseNumber "3.3.2" ;
     ebcov:status "context" ;
     ebcov:rodinComponent "StackPopIsolateCtx.buc" ;
-    ebcov:rodinElement "fn_pred" ;
-    ebcov:rationale "event: none; carrier: none; class: Transition; claim: function pred. A ground axiom at each element states the value. X6a pops the matching isolate entry, decrements the valid isolate count, and clears the overflow embedding count. The pop leaves the paragraph entry in place. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
-    rdfs:label "eb_stack_pop_isolate_fn_pred"@en .
+    ebcov:rodinElement "fn_stepDown" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: function stepDown. A ground axiom at each element states the value. X6a pops the matching isolate entry, decrements the valid isolate count, and clears the overflow embedding count. The pop leaves the paragraph entry in place. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
+    rdfs:label "eb_stack_pop_isolate_fn_stepDown"@en .
 
 uax9:eb_stack_pop_isolate_cells_Phase a ebcov:EventBCoverage ;
     ebcov:clauseNumber "3.3.2" ;
@@ -6088,9 +6088,9 @@ uax9:eb_stack_pop_isolate_occur a ebcov:EventBCoverage ;
     ebcov:action "phase ≔ popped" ;
     ebcov:action "stack ≔ pop(stack ↦ u)" ;
     ebcov:action "height ≔ prev(height ↦ u)" ;
-    ebcov:action "validIsolate ≔ pred(validIsolate ↦ u)" ;
+    ebcov:action "validIsolate ≔ stepDown(validIsolate ↦ u)" ;
     ebcov:action "overflowEmbedding ≔ c0" ;
-    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=open, overflowIsolate=c0, zeroOf(validIsolate ↦ u)=nonzero, isolateOf(topEntry(stack ↦ u) ↦ u)=TRUE, atLeastTwo(height ↦ u)=TRUE, phase ≔ popped, stack ≔ pop(stack ↦ u), height ≔ prev(height ↦ u), validIsolate ≔ pred(validIsolate ↦ u), overflowEmbedding ≔ c0. X6a pops the matching isolate entry, decrements the valid isolate count, and clears the overflow embedding count. The pop leaves the paragraph entry in place. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=open, overflowIsolate=c0, zeroOf(validIsolate ↦ u)=nonzero, isolateOf(topEntry(stack ↦ u) ↦ u)=TRUE, atLeastTwo(height ↦ u)=TRUE, phase ≔ popped, stack ≔ pop(stack ↦ u), height ≔ prev(height ↦ u), validIsolate ≔ stepDown(validIsolate ↦ u), overflowEmbedding ≔ c0. X6a pops the matching isolate entry, decrements the valid isolate count, and clears the overflow embedding count. The pop leaves the paragraph entry in place. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
     rdfs:label "eb_stack_pop_isolate_occur"@en .
 
 uax9:eb_stack_pop_isolate_occur_flag a ebcov:EventBCoverage ;
@@ -6107,10 +6107,10 @@ uax9:eb_stack_pop_isolate_occur_flag a ebcov:EventBCoverage ;
     ebcov:action "phase ≔ popped" ;
     ebcov:action "stack ≔ pop(stack ↦ u)" ;
     ebcov:action "height ≔ prev(height ↦ u)" ;
-    ebcov:action "validIsolate ≔ pred(validIsolate ↦ u)" ;
+    ebcov:action "validIsolate ≔ stepDown(validIsolate ↦ u)" ;
     ebcov:action "overflowEmbedding ≔ c0" ;
     ebcov:action "done ≔ TRUE" ;
-    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=open, overflowIsolate=c0, zeroOf(validIsolate ↦ u)=nonzero, isolateOf(topEntry(stack ↦ u) ↦ u)=TRUE, atLeastTwo(height ↦ u)=TRUE, phase ≔ popped, stack ≔ pop(stack ↦ u), height ≔ prev(height ↦ u), validIsolate ≔ pred(validIsolate ↦ u), overflowEmbedding ≔ c0, done ≔ TRUE. X6a pops the matching isolate entry, decrements the valid isolate count, and clears the overflow embedding count. The pop leaves the paragraph entry in place. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=open, overflowIsolate=c0, zeroOf(validIsolate ↦ u)=nonzero, isolateOf(topEntry(stack ↦ u) ↦ u)=TRUE, atLeastTwo(height ↦ u)=TRUE, phase ≔ popped, stack ≔ pop(stack ↦ u), height ≔ prev(height ↦ u), validIsolate ≔ stepDown(validIsolate ↦ u), overflowEmbedding ≔ c0, done ≔ TRUE. X6a pops the matching isolate entry, decrements the valid isolate count, and clears the overflow embedding count. The pop leaves the paragraph entry in place. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
     rdfs:label "eb_stack_pop_isolate_occur_flag"@en .
 
 uax9:eb_stack_pop_isolate_glue a ebcov:EventBCoverage ;
@@ -7603,13 +7603,13 @@ uax9:eb_match_count_up_cells_Kind a ebcov:EventBCoverage ;
     ebcov:rationale "event: none; carrier: none; class: Transition; claim: partition Kind. BD9 increments its counter at a nested isolate initiator, and BD11 increments its counter at a nested embedding initiator. Both counters start at one. The successor is exact from 0 through 125, and a count above 125 stays at cAbove. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
     rdfs:label "eb_match_count_up_cells_Kind"@en .
 
-uax9:eb_match_count_up_fn_succ a ebcov:EventBCoverage ;
+uax9:eb_match_count_up_fn_stepUp a ebcov:EventBCoverage ;
     ebcov:clauseNumber "3.1.2" ;
     ebcov:status "context" ;
     ebcov:rodinComponent "MatchCountUpCtx.buc" ;
-    ebcov:rodinElement "fn_succ" ;
-    ebcov:rationale "event: none; carrier: none; class: Transition; claim: function succ. A ground axiom at each element states the value. BD9 increments its counter at a nested isolate initiator, and BD11 increments its counter at a nested embedding initiator. Both counters start at one. The successor is exact from 0 through 125, and a count above 125 stays at cAbove. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
-    rdfs:label "eb_match_count_up_fn_succ"@en .
+    ebcov:rodinElement "fn_stepUp" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: function stepUp. A ground axiom at each element states the value. BD9 increments its counter at a nested isolate initiator, and BD11 increments its counter at a nested embedding initiator. Both counters start at one. The successor is exact from 0 through 125, and a count above 125 stays at cAbove. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
+    rdfs:label "eb_match_count_up_fn_stepUp"@en .
 
 uax9:eb_match_count_up_mem_initialSequence a ebcov:EventBCoverage ;
     ebcov:clauseNumber "3.1.2" ;
@@ -7660,9 +7660,9 @@ uax9:eb_match_count_up_occur a ebcov:EventBCoverage ;
     ebcov:guard "phase=pending" ;
     ebcov:guard "kind∈{isolateInitiator,embeddingInitiator}" ;
     ebcov:action "phase ≔ stepped" ;
-    ebcov:action "counter ≔ succ(counter ↦ u)" ;
+    ebcov:action "counter ≔ stepUp(counter ↦ u)" ;
     ebcov:action "offset ≔ advance(sequence ↦ offset)" ;
-    ebcov:rationale "event: none; carrier: none; class: Transition; claim: covers(sequence ↦ offset)=TRUE, phase=pending, kind∈{isolateInitiator,embeddingInitiator}, phase ≔ stepped, counter ≔ succ(counter ↦ u), offset ≔ advance(sequence ↦ offset). BD9 increments its counter at a nested isolate initiator, and BD11 increments its counter at a nested embedding initiator. Both counters start at one. The successor is exact from 0 through 125, and a count above 125 stays at cAbove. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: covers(sequence ↦ offset)=TRUE, phase=pending, kind∈{isolateInitiator,embeddingInitiator}, phase ≔ stepped, counter ≔ stepUp(counter ↦ u), offset ≔ advance(sequence ↦ offset). BD9 increments its counter at a nested isolate initiator, and BD11 increments its counter at a nested embedding initiator. Both counters start at one. The successor is exact from 0 through 125, and a count above 125 stays at cAbove. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
     rdfs:label "eb_match_count_up_occur"@en .
 
 uax9:eb_match_count_up_occur_flag a ebcov:EventBCoverage ;
@@ -7675,10 +7675,10 @@ uax9:eb_match_count_up_occur_flag a ebcov:EventBCoverage ;
     ebcov:guard "phase=pending" ;
     ebcov:guard "kind∈{isolateInitiator,embeddingInitiator}" ;
     ebcov:action "phase ≔ stepped" ;
-    ebcov:action "counter ≔ succ(counter ↦ u)" ;
+    ebcov:action "counter ≔ stepUp(counter ↦ u)" ;
     ebcov:action "offset ≔ advance(sequence ↦ offset)" ;
     ebcov:action "done ≔ TRUE" ;
-    ebcov:rationale "event: none; carrier: none; class: Transition; claim: covers(sequence ↦ offset)=TRUE, phase=pending, kind∈{isolateInitiator,embeddingInitiator}, phase ≔ stepped, counter ≔ succ(counter ↦ u), offset ≔ advance(sequence ↦ offset), done ≔ TRUE. BD9 increments its counter at a nested isolate initiator, and BD11 increments its counter at a nested embedding initiator. Both counters start at one. The successor is exact from 0 through 125, and a count above 125 stays at cAbove. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: covers(sequence ↦ offset)=TRUE, phase=pending, kind∈{isolateInitiator,embeddingInitiator}, phase ≔ stepped, counter ≔ stepUp(counter ↦ u), offset ≔ advance(sequence ↦ offset), done ≔ TRUE. BD9 increments its counter at a nested isolate initiator, and BD11 increments its counter at a nested embedding initiator. Both counters start at one. The successor is exact from 0 through 125, and a count above 125 stays at cAbove. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
     rdfs:label "eb_match_count_up_occur_flag"@en .
 
 uax9:eb_match_count_up_glue a ebcov:EventBCoverage ;
@@ -7793,13 +7793,13 @@ uax9:eb_match_count_down_fn_zeroOf a ebcov:EventBCoverage ;
     ebcov:rationale "event: none; carrier: none; class: Transition; claim: function zeroOf. A ground axiom at each element states the value. BD9 decrements its counter at a PDI, and BD11 decrements its counter at a PDF, while the counter is still above zero. The predecessor is exact from 1 through 125. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
     rdfs:label "eb_match_count_down_fn_zeroOf"@en .
 
-uax9:eb_match_count_down_fn_pred a ebcov:EventBCoverage ;
+uax9:eb_match_count_down_fn_stepDown a ebcov:EventBCoverage ;
     ebcov:clauseNumber "3.1.2" ;
     ebcov:status "context" ;
     ebcov:rodinComponent "MatchCountDownCtx.buc" ;
-    ebcov:rodinElement "fn_pred" ;
-    ebcov:rationale "event: none; carrier: none; class: Transition; claim: function pred. A ground axiom at each element states the value. BD9 decrements its counter at a PDI, and BD11 decrements its counter at a PDF, while the counter is still above zero. The predecessor is exact from 1 through 125. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
-    rdfs:label "eb_match_count_down_fn_pred"@en .
+    ebcov:rodinElement "fn_stepDown" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: function stepDown. A ground axiom at each element states the value. BD9 decrements its counter at a PDI, and BD11 decrements its counter at a PDF, while the counter is still above zero. The predecessor is exact from 1 through 125. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
+    rdfs:label "eb_match_count_down_fn_stepDown"@en .
 
 uax9:eb_match_count_down_mem_initialSequence a ebcov:EventBCoverage ;
     ebcov:clauseNumber "3.1.2" ;
@@ -7851,9 +7851,9 @@ uax9:eb_match_count_down_occur a ebcov:EventBCoverage ;
     ebcov:guard "kind∈{pdi,pdf}" ;
     ebcov:guard "zeroOf(counter ↦ u)=nonzero" ;
     ebcov:action "phase ≔ stepped" ;
-    ebcov:action "counter ≔ pred(counter ↦ u)" ;
+    ebcov:action "counter ≔ stepDown(counter ↦ u)" ;
     ebcov:action "offset ≔ advance(sequence ↦ offset)" ;
-    ebcov:rationale "event: none; carrier: none; class: Transition; claim: covers(sequence ↦ offset)=TRUE, phase=pending, kind∈{pdi,pdf}, zeroOf(counter ↦ u)=nonzero, phase ≔ stepped, counter ≔ pred(counter ↦ u), offset ≔ advance(sequence ↦ offset). BD9 decrements its counter at a PDI, and BD11 decrements its counter at a PDF, while the counter is still above zero. The predecessor is exact from 1 through 125. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: covers(sequence ↦ offset)=TRUE, phase=pending, kind∈{pdi,pdf}, zeroOf(counter ↦ u)=nonzero, phase ≔ stepped, counter ≔ stepDown(counter ↦ u), offset ≔ advance(sequence ↦ offset). BD9 decrements its counter at a PDI, and BD11 decrements its counter at a PDF, while the counter is still above zero. The predecessor is exact from 1 through 125. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
     rdfs:label "eb_match_count_down_occur"@en .
 
 uax9:eb_match_count_down_occur_flag a ebcov:EventBCoverage ;
@@ -7867,10 +7867,10 @@ uax9:eb_match_count_down_occur_flag a ebcov:EventBCoverage ;
     ebcov:guard "kind∈{pdi,pdf}" ;
     ebcov:guard "zeroOf(counter ↦ u)=nonzero" ;
     ebcov:action "phase ≔ stepped" ;
-    ebcov:action "counter ≔ pred(counter ↦ u)" ;
+    ebcov:action "counter ≔ stepDown(counter ↦ u)" ;
     ebcov:action "offset ≔ advance(sequence ↦ offset)" ;
     ebcov:action "done ≔ TRUE" ;
-    ebcov:rationale "event: none; carrier: none; class: Transition; claim: covers(sequence ↦ offset)=TRUE, phase=pending, kind∈{pdi,pdf}, zeroOf(counter ↦ u)=nonzero, phase ≔ stepped, counter ≔ pred(counter ↦ u), offset ≔ advance(sequence ↦ offset), done ≔ TRUE. BD9 decrements its counter at a PDI, and BD11 decrements its counter at a PDF, while the counter is still above zero. The predecessor is exact from 1 through 125. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: covers(sequence ↦ offset)=TRUE, phase=pending, kind∈{pdi,pdf}, zeroOf(counter ↦ u)=nonzero, phase ≔ stepped, counter ≔ stepDown(counter ↦ u), offset ≔ advance(sequence ↦ offset), done ≔ TRUE. BD9 decrements its counter at a PDI, and BD11 decrements its counter at a PDF, while the counter is still above zero. The predecessor is exact from 1 through 125. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
     rdfs:label "eb_match_count_down_occur_flag"@en .
 
 uax9:eb_match_count_down_glue a ebcov:EventBCoverage ;
@@ -7961,13 +7961,13 @@ uax9:eb_match_count_stop_cells_Kind a ebcov:EventBCoverage ;
     ebcov:rationale "event: none; carrier: none; class: Transition; claim: partition Kind. BD9 and BD11 stop at the PDI or PDF that brings the counter from one to zero. That character is the match. The predecessor table sends c1 to c0. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
     rdfs:label "eb_match_count_stop_cells_Kind"@en .
 
-uax9:eb_match_count_stop_fn_pred a ebcov:EventBCoverage ;
+uax9:eb_match_count_stop_fn_stepDown a ebcov:EventBCoverage ;
     ebcov:clauseNumber "3.1.2" ;
     ebcov:status "context" ;
     ebcov:rodinComponent "MatchCountStopCtx.buc" ;
-    ebcov:rodinElement "fn_pred" ;
-    ebcov:rationale "event: none; carrier: none; class: Transition; claim: function pred. A ground axiom at each element states the value. BD9 and BD11 stop at the PDI or PDF that brings the counter from one to zero. That character is the match. The predecessor table sends c1 to c0. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
-    rdfs:label "eb_match_count_stop_fn_pred"@en .
+    ebcov:rodinElement "fn_stepDown" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: function stepDown. A ground axiom at each element states the value. BD9 and BD11 stop at the PDI or PDF that brings the counter from one to zero. That character is the match. The predecessor table sends c1 to c0. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
+    rdfs:label "eb_match_count_stop_fn_stepDown"@en .
 
 uax9:eb_match_count_stop_mem_initialSequence a ebcov:EventBCoverage ;
     ebcov:clauseNumber "3.1.2" ;
@@ -8016,12 +8016,12 @@ uax9:eb_match_count_stop_occur a ebcov:EventBCoverage ;
     ebcov:rodinElement "occur" ;
     ebcov:guard "covers(sequence ↦ offset)=TRUE" ;
     ebcov:guard "kind∈{pdi,pdf}" ;
-    ebcov:guard "pred(counter ↦ u)=c0" ;
+    ebcov:guard "stepDown(counter ↦ u)=c0" ;
     ebcov:guard "phase=pending" ;
     ebcov:action "counter ≔ c0" ;
     ebcov:action "offset ≔ advance(sequence ↦ offset)" ;
     ebcov:action "phase ≔ matched" ;
-    ebcov:rationale "event: none; carrier: none; class: Transition; claim: covers(sequence ↦ offset)=TRUE, kind∈{pdi,pdf}, pred(counter ↦ u)=c0, phase=pending, counter ≔ c0, offset ≔ advance(sequence ↦ offset), phase ≔ matched. BD9 and BD11 stop at the PDI or PDF that brings the counter from one to zero. That character is the match. The predecessor table sends c1 to c0. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: covers(sequence ↦ offset)=TRUE, kind∈{pdi,pdf}, stepDown(counter ↦ u)=c0, phase=pending, counter ≔ c0, offset ≔ advance(sequence ↦ offset), phase ≔ matched. BD9 and BD11 stop at the PDI or PDF that brings the counter from one to zero. That character is the match. The predecessor table sends c1 to c0. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
     rdfs:label "eb_match_count_stop_occur"@en .
 
 uax9:eb_match_count_stop_occur_flag a ebcov:EventBCoverage ;
@@ -8032,13 +8032,13 @@ uax9:eb_match_count_stop_occur_flag a ebcov:EventBCoverage ;
     ebcov:refines "occur" ;
     ebcov:guard "covers(sequence ↦ offset)=TRUE" ;
     ebcov:guard "kind∈{pdi,pdf}" ;
-    ebcov:guard "pred(counter ↦ u)=c0" ;
+    ebcov:guard "stepDown(counter ↦ u)=c0" ;
     ebcov:guard "phase=pending" ;
     ebcov:action "counter ≔ c0" ;
     ebcov:action "offset ≔ advance(sequence ↦ offset)" ;
     ebcov:action "phase ≔ matched" ;
     ebcov:action "done ≔ TRUE" ;
-    ebcov:rationale "event: none; carrier: none; class: Transition; claim: covers(sequence ↦ offset)=TRUE, kind∈{pdi,pdf}, pred(counter ↦ u)=c0, phase=pending, counter ≔ c0, offset ≔ advance(sequence ↦ offset), phase ≔ matched, done ≔ TRUE. BD9 and BD11 stop at the PDI or PDF that brings the counter from one to zero. That character is the match. The predecessor table sends c1 to c0. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: covers(sequence ↦ offset)=TRUE, kind∈{pdi,pdf}, stepDown(counter ↦ u)=c0, phase=pending, counter ≔ c0, offset ≔ advance(sequence ↦ offset), phase ≔ matched, done ≔ TRUE. BD9 and BD11 stop at the PDI or PDF that brings the counter from one to zero. That character is the match. The predecessor table sends c1 to c0. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
     rdfs:label "eb_match_count_stop_occur_flag"@en .
 
 uax9:eb_match_count_stop_glue a ebcov:EventBCoverage ;
@@ -8295,13 +8295,13 @@ uax9:eb_bd16_push_fn_room a ebcov:EventBCoverage ;
     ebcov:rationale "event: none; carrier: none; class: Transition; claim: function room. A ground axiom at each element states the value. BD16 pushes an opening bracket and its position while the stack of 63 elements has room. Height 0 is empty and height 63 is full. The successor is exact through 63 and stays there when the stack is full. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
     rdfs:label "eb_bd16_push_fn_room"@en .
 
-uax9:eb_bd16_push_fn_succ a ebcov:EventBCoverage ;
+uax9:eb_bd16_push_fn_stepUp a ebcov:EventBCoverage ;
     ebcov:clauseNumber "3.1.3" ;
     ebcov:status "context" ;
     ebcov:rodinComponent "Bd16PushCtx.buc" ;
-    ebcov:rodinElement "fn_succ" ;
-    ebcov:rationale "event: none; carrier: none; class: Transition; claim: function succ. A ground axiom at each element states the value. BD16 pushes an opening bracket and its position while the stack of 63 elements has room. Height 0 is empty and height 63 is full. The successor is exact through 63 and stays there when the stack is full. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
-    rdfs:label "eb_bd16_push_fn_succ"@en .
+    ebcov:rodinElement "fn_stepUp" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: function stepUp. A ground axiom at each element states the value. BD16 pushes an opening bracket and its position while the stack of 63 elements has room. Height 0 is empty and height 63 is full. The successor is exact through 63 and stays there when the stack is full. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
+    rdfs:label "eb_bd16_push_fn_stepUp"@en .
 
 uax9:eb_bd16_push_mem_initialStack a ebcov:EventBCoverage ;
     ebcov:clauseNumber "3.1.3" ;
@@ -8385,10 +8385,10 @@ uax9:eb_bd16_push_occur a ebcov:EventBCoverage ;
     ebcov:guard "room(height ↦ u)=TRUE" ;
     ebcov:guard "phase=scanning" ;
     ebcov:action "stack ≔ push(stack ↦ bracketAt(sequence ↦ offset))" ;
-    ebcov:action "height ≔ succ(height ↦ u)" ;
+    ebcov:action "height ≔ stepUp(height ↦ u)" ;
     ebcov:action "offset ≔ advance(sequence ↦ offset)" ;
     ebcov:action "phase ≔ pushed" ;
-    ebcov:rationale "event: none; carrier: none; class: Transition; claim: covers(sequence ↦ offset)=TRUE, atOpen(sequence ↦ offset)=TRUE, room(height ↦ u)=TRUE, phase=scanning, stack ≔ push(stack ↦ bracketAt(sequence ↦ offset)), height ≔ succ(height ↦ u), offset ≔ advance(sequence ↦ offset), phase ≔ pushed. BD16 pushes an opening bracket and its position while the stack of 63 elements has room. Height 0 is empty and height 63 is full. The successor is exact through 63 and stays there when the stack is full. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: covers(sequence ↦ offset)=TRUE, atOpen(sequence ↦ offset)=TRUE, room(height ↦ u)=TRUE, phase=scanning, stack ≔ push(stack ↦ bracketAt(sequence ↦ offset)), height ≔ stepUp(height ↦ u), offset ≔ advance(sequence ↦ offset), phase ≔ pushed. BD16 pushes an opening bracket and its position while the stack of 63 elements has room. Height 0 is empty and height 63 is full. The successor is exact through 63 and stays there when the stack is full. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
     rdfs:label "eb_bd16_push_occur"@en .
 
 uax9:eb_bd16_push_occur_flag a ebcov:EventBCoverage ;
@@ -8402,11 +8402,11 @@ uax9:eb_bd16_push_occur_flag a ebcov:EventBCoverage ;
     ebcov:guard "room(height ↦ u)=TRUE" ;
     ebcov:guard "phase=scanning" ;
     ebcov:action "stack ≔ push(stack ↦ bracketAt(sequence ↦ offset))" ;
-    ebcov:action "height ≔ succ(height ↦ u)" ;
+    ebcov:action "height ≔ stepUp(height ↦ u)" ;
     ebcov:action "offset ≔ advance(sequence ↦ offset)" ;
     ebcov:action "phase ≔ pushed" ;
     ebcov:action "done ≔ TRUE" ;
-    ebcov:rationale "event: none; carrier: none; class: Transition; claim: covers(sequence ↦ offset)=TRUE, atOpen(sequence ↦ offset)=TRUE, room(height ↦ u)=TRUE, phase=scanning, stack ≔ push(stack ↦ bracketAt(sequence ↦ offset)), height ≔ succ(height ↦ u), offset ≔ advance(sequence ↦ offset), phase ≔ pushed, done ≔ TRUE. BD16 pushes an opening bracket and its position while the stack of 63 elements has room. Height 0 is empty and height 63 is full. The successor is exact through 63 and stays there when the stack is full. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: covers(sequence ↦ offset)=TRUE, atOpen(sequence ↦ offset)=TRUE, room(height ↦ u)=TRUE, phase=scanning, stack ≔ push(stack ↦ bracketAt(sequence ↦ offset)), height ≔ stepUp(height ↦ u), offset ≔ advance(sequence ↦ offset), phase ≔ pushed, done ≔ TRUE. BD16 pushes an opening bracket and its position while the stack of 63 elements has room. Height 0 is empty and height 63 is full. The successor is exact through 63 and stays there when the stack is full. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
     rdfs:label "eb_bd16_push_occur_flag"@en .
 
 uax9:eb_bd16_push_glue a ebcov:EventBCoverage ;
@@ -8513,13 +8513,13 @@ uax9:eb_bd16_pop_fn_empty a ebcov:EventBCoverage ;
     ebcov:rationale "event: none; carrier: none; class: Transition; claim: function empty. A ground axiom at each element states the value. BD16 pops through the matching opening bracket when a closing bracket matches the current stack element, and records the pair. An empty stack does not pop. The predecessor is exact from 1 through 63. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
     rdfs:label "eb_bd16_pop_fn_empty"@en .
 
-uax9:eb_bd16_pop_fn_pred a ebcov:EventBCoverage ;
+uax9:eb_bd16_pop_fn_stepDown a ebcov:EventBCoverage ;
     ebcov:clauseNumber "3.1.3" ;
     ebcov:status "context" ;
     ebcov:rodinComponent "Bd16PopCtx.buc" ;
-    ebcov:rodinElement "fn_pred" ;
-    ebcov:rationale "event: none; carrier: none; class: Transition; claim: function pred. A ground axiom at each element states the value. BD16 pops through the matching opening bracket when a closing bracket matches the current stack element, and records the pair. An empty stack does not pop. The predecessor is exact from 1 through 63. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
-    rdfs:label "eb_bd16_pop_fn_pred"@en .
+    ebcov:rodinElement "fn_stepDown" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: function stepDown. A ground axiom at each element states the value. BD16 pops through the matching opening bracket when a closing bracket matches the current stack element, and records the pair. An empty stack does not pop. The predecessor is exact from 1 through 63. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
+    rdfs:label "eb_bd16_pop_fn_stepDown"@en .
 
 uax9:eb_bd16_pop_mem_initialStack a ebcov:EventBCoverage ;
     ebcov:clauseNumber "3.1.3" ;
@@ -8636,11 +8636,11 @@ uax9:eb_bd16_pop_occur a ebcov:EventBCoverage ;
     ebcov:guard "matches(topEntry(stack ↦ u) ↦ bracketAt(sequence ↦ offset))=TRUE" ;
     ebcov:guard "phase=scanning" ;
     ebcov:action "stack ≔ pop(stack ↦ u)" ;
-    ebcov:action "height ≔ pred(height ↦ u)" ;
+    ebcov:action "height ≔ stepDown(height ↦ u)" ;
     ebcov:action "pairs ≔ record(pairs ↦ offset)" ;
     ebcov:action "offset ≔ advance(sequence ↦ offset)" ;
     ebcov:action "phase ≔ popped" ;
-    ebcov:rationale "event: none; carrier: none; class: Transition; claim: covers(sequence ↦ offset)=TRUE, atClose(sequence ↦ offset)=TRUE, empty(height ↦ u)=FALSE, matches(topEntry(stack ↦ u) ↦ bracketAt(sequence ↦ offset))=TRUE, phase=scanning, stack ≔ pop(stack ↦ u), height ≔ pred(height ↦ u), pairs ≔ record(pairs ↦ offset), offset ≔ advance(sequence ↦ offset), phase ≔ popped. BD16 pops through the matching opening bracket when a closing bracket matches the current stack element, and records the pair. An empty stack does not pop. The predecessor is exact from 1 through 63. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: covers(sequence ↦ offset)=TRUE, atClose(sequence ↦ offset)=TRUE, empty(height ↦ u)=FALSE, matches(topEntry(stack ↦ u) ↦ bracketAt(sequence ↦ offset))=TRUE, phase=scanning, stack ≔ pop(stack ↦ u), height ≔ stepDown(height ↦ u), pairs ≔ record(pairs ↦ offset), offset ≔ advance(sequence ↦ offset), phase ≔ popped. BD16 pops through the matching opening bracket when a closing bracket matches the current stack element, and records the pair. An empty stack does not pop. The predecessor is exact from 1 through 63. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
     rdfs:label "eb_bd16_pop_occur"@en .
 
 uax9:eb_bd16_pop_occur_flag a ebcov:EventBCoverage ;
@@ -8655,12 +8655,12 @@ uax9:eb_bd16_pop_occur_flag a ebcov:EventBCoverage ;
     ebcov:guard "matches(topEntry(stack ↦ u) ↦ bracketAt(sequence ↦ offset))=TRUE" ;
     ebcov:guard "phase=scanning" ;
     ebcov:action "stack ≔ pop(stack ↦ u)" ;
-    ebcov:action "height ≔ pred(height ↦ u)" ;
+    ebcov:action "height ≔ stepDown(height ↦ u)" ;
     ebcov:action "pairs ≔ record(pairs ↦ offset)" ;
     ebcov:action "offset ≔ advance(sequence ↦ offset)" ;
     ebcov:action "phase ≔ popped" ;
     ebcov:action "done ≔ TRUE" ;
-    ebcov:rationale "event: none; carrier: none; class: Transition; claim: covers(sequence ↦ offset)=TRUE, atClose(sequence ↦ offset)=TRUE, empty(height ↦ u)=FALSE, matches(topEntry(stack ↦ u) ↦ bracketAt(sequence ↦ offset))=TRUE, phase=scanning, stack ≔ pop(stack ↦ u), height ≔ pred(height ↦ u), pairs ≔ record(pairs ↦ offset), offset ≔ advance(sequence ↦ offset), phase ≔ popped, done ≔ TRUE. BD16 pops through the matching opening bracket when a closing bracket matches the current stack element, and records the pair. An empty stack does not pop. The predecessor is exact from 1 through 63. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: covers(sequence ↦ offset)=TRUE, atClose(sequence ↦ offset)=TRUE, empty(height ↦ u)=FALSE, matches(topEntry(stack ↦ u) ↦ bracketAt(sequence ↦ offset))=TRUE, phase=scanning, stack ≔ pop(stack ↦ u), height ≔ stepDown(height ↦ u), pairs ≔ record(pairs ↦ offset), offset ≔ advance(sequence ↦ offset), phase ≔ popped, done ≔ TRUE. BD16 pops through the matching opening bracket when a closing bracket matches the current stack element, and records the pair. An empty stack does not pop. The predecessor is exact from 1 through 63. The state is introduced in the machine. No class in the rules import closure carries it."@en ;
     rdfs:label "eb_bd16_pop_occur_flag"@en .
 
 uax9:eb_bd16_pop_glue a ebcov:EventBCoverage ;

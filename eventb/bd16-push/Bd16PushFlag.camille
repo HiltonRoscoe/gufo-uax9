@@ -41,7 +41,7 @@ events
   @grd4 phase=scanning
   then
   @act1 stack ≔ push(stack ↦ bracketAt(sequence ↦ offset))
-  @act2 height ≔ succ(height ↦ u)
+  @act2 height ≔ stepUp(height ↦ u)
   @act3 offset ≔ advance(sequence ↦ offset)
   @act4 phase ≔ pushed
   @act_done done ≔ TRUE

@@ -27,7 +27,7 @@ events
   @grd3 zeroOf(overflowEmbedding ↦ u)=nonzero
   then
   @act1 phase ≔ stepped
-  @act2 overflowEmbedding ≔ pred(overflowEmbedding ↦ u)
+  @act2 overflowEmbedding ≔ stepDown(overflowEmbedding ↦ u)
   end
 
 end

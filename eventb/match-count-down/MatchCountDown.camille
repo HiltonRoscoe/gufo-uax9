@@ -34,7 +34,7 @@ events
   @grd4 zeroOf(counter ↦ u)=nonzero
   then
   @act1 phase ≔ stepped
-  @act2 counter ≔ pred(counter ↦ u)
+  @act2 counter ≔ stepDown(counter ↦ u)
   @act3 offset ≔ advance(sequence ↦ offset)
   end
 

@@ -40,7 +40,7 @@ events
   @grd3 kind∈{isolateInitiator,embeddingInitiator}
   then
   @act1 phase ≔ stepped
-  @act2 counter ≔ succ(counter ↦ u)
+  @act2 counter ≔ stepUp(counter ↦ u)
   @act3 offset ≔ advance(sequence ↦ offset)
   @act_done done ≔ TRUE
   end

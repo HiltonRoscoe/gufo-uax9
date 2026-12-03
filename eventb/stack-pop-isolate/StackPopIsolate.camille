@@ -40,7 +40,7 @@ events
   @act1 phase ≔ popped
   @act2 stack ≔ pop(stack ↦ u)
   @act3 height ≔ prev(height ↦ u)
-  @act4 validIsolate ≔ pred(validIsolate ↦ u)
+  @act4 validIsolate ≔ stepDown(validIsolate ↦ u)
   @act5 overflowEmbedding ≔ c0
   end
 

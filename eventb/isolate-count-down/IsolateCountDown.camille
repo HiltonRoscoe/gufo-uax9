@@ -23,7 +23,7 @@ events
   @grd2 zeroOf(overflowIsolate ↦ u)=nonzero
   then
   @act1 phase ≔ stepped
-  @act2 overflowIsolate ≔ pred(overflowIsolate ↦ u)
+  @act2 overflowIsolate ≔ stepDown(overflowIsolate ↦ u)
   end
 
 end
